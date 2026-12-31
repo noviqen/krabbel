@@ -342,3 +342,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .emo{font-size:96px;line-height:1;margin-top:14px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.5))}
 .word.sm{font-size:44px;margin-top:12px}
 .vlist .vrow{flex:1;height:auto;min-height:110px}
+
+/* ---------- ieder voor zich ---------- */
+.solo-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.srow{height:72px;display:flex;align-items:center;gap:14px;padding:0 10px 0 18px}
+.srow .sn{font-size:21px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .orb{width:32px;height:32px}
+.kid2{height:44px;padding:0 14px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);box-shadow:0 0 0 1px var(--line) inset}
+.kid2.on{color:#06060C;background:var(--ding);box-shadow:none}
+.sdel{width:44px;height:44px;color:var(--mute);font-size:22px}
+.srow-add{margin:0!important;padding:12px!important;height:72px}
+.srow-add input{height:48px}
+.solo-t{padding:9px 0!important;gap:12px!important}
+.solo-t .rk{font:700 14px Unbounded;color:var(--dim);width:18px}
+.solo-t .nm{font-size:17px!important}
+.solo-t .sc{font-size:24px!important}
+.kidtag{font:800 10px Manrope;letter-spacing:.1em;text-transform:uppercase;color:#06060C;background:var(--ding);padding:2px 6px;vertical-align:3px}
+.steal.many .tb{height:104px}
