@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Krabbel">
+<meta name="theme-color" content="#06060C">
+<meta name="robots" content="noindex">
+<title>Krabbel</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="bgfx"><div class="aurora" id="aurora"></div><div class="gridfx"></div><div class="grain"></div></div>
+<div id="rotate"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><rect x="6" y="2" width="12" height="20"/><path d="M20 9a8 8 0 0 1 0 6M4 9a8 8 0 0 0 0 6"/></svg><b>Draai je iPad</b>Krabbel speel je liggend</div>
+
+<div id="stage">
+
+  <!-- HOME -->
+  <section class="scr" id="home">
+    <div class="home-c">
+      <div class="mark home-mark"></div>
+      <div class="home-title disp gtxt">krabbel</div>
+      <div class="home-sub">Tekenen op het whiteboard. Raden in teams. De iPad houdt alles bij.</div>
+      <div class="home-btns">
+        <button class="btn" id="home-nieuw">Nieuw spel ▶</button>
+        <button class="ghost glass" id="home-verder" style="height:96px">Verder spelen</button>
+        <button class="ghost glass" id="home-regels" style="height:96px">Spelregels</button>
+      </div>
+    </div>
+    <div class="home-foot">2 tot 4 teams · whiteboard + stiften · iPad liggend</div>
+  </section>
+
+  <!-- INSTELLEN -->
+  <section class="scr" id="setup">
+    <div class="top"><div class="logo disp"><div class="mark"></div>krabbel</div></div>
+    <nav class="setup-nav glass" id="setup-nav"></nav>
+    <div class="setup-main"><div class="setup-body" id="setup-body"></div><div class="setup-foot" id="setup-foot"></div></div>
+  </section>
+
+  <!-- BORD -->
+  <section class="scr" id="board">
+    <div class="top"><div class="logo disp"><div class="mark"></div>krabbel</div><div class="pills" id="b-pills"></div></div>
+    <div class="board" id="b-board"></div>
+    <aside class="side glass">
+      <div class="lab">Stand</div>
+      <div id="b-stand" style="margin-top:4px"></div>
+      <div style="height:1px;background:var(--line);margin:12px 0 18px"></div>
+      <div class="lab">Kaarten</div>
+      <div class="legend" id="b-legend"></div>
+      <div class="side-foot"><button class="ghost glass" data-regels>Spelregels</button><button class="ghost glass" id="b-herstel" data-herstelknop>↶ Herstel</button></div>
+    </aside>
+    <div class="next glass"><div class="avatar disp" id="b-avatar"></div><div id="b-next" style="display:contents"></div></div>
+    <div class="toast" id="toast"></div>
+    <div class="dice-wrap" id="dice"><div class="die" id="die"></div><div class="dice-txt" id="dice-txt"></div></div>
+  </section>
+
+  <!-- GEHEIM WOORD -->
+  <section class="scr" id="secret">
+    <button class="ghost glass back-x" id="sc-terug" style="height:56px;font-size:17px">← Bord</button>
+    <div class="center">
+      <div class="kicker" id="sc-kick"></div>
+      <div class="big disp" id="sc-big"></div>
+      <div class="sub">De rest kijkt naar het whiteboard</div>
+      <div class="card glass" id="sc-card"></div>
+      <button class="hold glass" id="sc-hold">Houd vast om je woord te zien</button>
+      <div class="after"><button class="ghost glass" id="sc-wissel" style="height:96px">↻ Ander woord</button><button class="btn mint" id="sc-start">Start de tijd ▶</button></div>
+    </div>
+  </section>
+
+  <!-- AFTELLEN -->
+  <section class="scr" id="count"><div class="count3" id="c3"></div></section>
+
+  <!-- KLOK -->
+  <section class="scr" id="timer">
+    <div class="clock"><div class="ring" id="ring"></div></div>
+    <div class="panel" id="t-panel"></div>
+  </section>
+
+  <!-- UITSLAG -->
+  <section class="scr" id="result">
+    <div class="res-c">
+      <div class="res-big disp" id="r-big"></div>
+      <div class="res-steps" id="r-steps"></div>
+      <div class="res-word" id="r-word"></div>
+      <div id="r-late"></div>
+      <div class="res-btns"><button class="btn" data-verder>Naar het bord →</button></div>
+    </div>
+  </section>
+
+  <!-- WINNAAR -->
+  <section class="scr" id="winner">
+    <canvas id="confetti"></canvas>
+    <div class="win-c">
+      <div class="trophy" id="w-trophy"></div>
+      <div class="win-t disp" id="w-title"></div>
+      <div class="rank glass" id="w-rank"></div>
+      <div class="res-btns"><button class="btn" id="w-again">Nog een keer ▶</button><button class="ghost glass" id="w-new" style="height:96px">Nieuw spel</button></div>
+    </div>
+  </section>
+
+  <!-- MODALS -->
+  <div class="modal" id="menu"><div class="mbox glass">
+    <div class="h2 disp">Menu</div>
+    <div class="mlist">
+      <button class="ghost glass" data-dicht>▶ Verder spelen</button>
+      <button class="ghost glass" data-regels>Spelregels</button>
+      <button class="ghost glass" data-naarhome>Naar het beginscherm (spel blijft bewaard)</button>
+      <button class="ghost glass" data-stop style="color:#FF8FB0">Spel stoppen</button>
+    </div>
+  </div></div>
+  <div class="modal" id="pauze"><div class="mbox glass" style="text-align:center">
+    <div class="h2 disp">Gepauzeerd</div><div class="lead">De klok staat stil.</div>
+    <div class="confirm-row"><button class="ghost glass" id="pauze-stop">Beurt stoppen</button><button class="btn mint" id="pauze-verder">Verder ▶</button></div>
+  </div></div>
+  <div class="modal" id="confirm"><div class="mbox glass">
+    <div class="h2 disp">Spel stoppen?</div><div class="lead">De stand gaat verloren.</div>
+    <div class="confirm-row"><button class="ghost glass" data-nee>Nee, verder</button><button class="btn" data-ja>Ja, stoppen</button></div>
+  </div></div>
+  <div class="modal" id="rules"><div class="rbox glass">
+    <button class="ghost glass rclose sq" data-dicht style="width:56px;height:56px;font-size:24px">×</button>
+    <div class="h2 disp">Spelregels</div>
+    <div class="rcols" id="rules-body"></div>
+  </div></div>
+</div>
+
+<script src="woorden.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
