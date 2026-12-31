@@ -13,6 +13,14 @@ const CATS = {
   plek:   {naam:'Plek',            ic:'▲', c:['#CFE1FF','#5B9BFF','#2340B5']},
   pittig: {naam:'Pittig',          ic:'✦', c:['#E6D3FF','#B07CFF','#5B2BC9']},
 };
+const ICON = {
+  ding:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  dier:'<circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6.5" r="1.8"/><circle cx="14" cy="6.5" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 11.5c-3 0-5.5 3.5-5.5 6 0 1.6 1.3 2.5 2.8 2.5 1 0 1.7-.5 2.7-.5s1.7.5 2.7.5c1.5 0 2.8-.9 2.8-2.5 0-2.5-2.5-6-5.5-6z"/>',
+  doen:'<path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/>',
+  plek:'<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+  pittig:'<path d="M12 22c-4 0-6.5-2.7-6.5-6.3 0-3.8 3-5.7 3.5-9.7 2 1.3 3 3.2 3 5 1-.8 1.6-2.2 1.6-3.6 2.9 1.9 4.9 4.9 4.9 8.3C18.5 19.3 16 22 12 22z"/>',
+  iedereen:'<path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9L12 2.8z"/>',
+};
 const BASIS = ['ding','dier','doen','plek','pittig'];
 const TEAMKLEUR = [
   {c:['#FFD0DC','#FF5C8A','#A3123F'], tekst:'#FF8FB0'},
@@ -100,7 +108,7 @@ function sfeer(naam){
 const orbStijl = (k, glow=28) => { const c = TEAMKLEUR[k].c; return `background:radial-gradient(circle at 30% 25%,${c[0]},${c[1]} 50%,${c[2]});box-shadow:0 0 ${glow}px -4px ${c[1]}`; };
 const catGrad = k => k==='iedereen' ? 'conic-gradient(from 45deg,#FFC15C,#FF5C8A,#B07CFF,#5B9BFF,#3EF0B8,#FFC15C)' : `linear-gradient(135deg,${CATS[k].c[0]},${CATS[k].c[1]} 45%,${CATS[k].c[2]})`;
 const catNaam = k => k==='iedereen' ? 'Iedereen raadt mee' : CATS[k].naam;
-const catIc = k => k==='iedereen' ? '★' : CATS[k].ic;
+const catIc = (k, kl='currentColor') => `<svg viewBox="0 0 24 24" width="18" height="18" style="flex:none;vertical-align:-3px" fill="${k==='iedereen'?kl:'none'}" stroke="${k==='iedereen'?'none':kl}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</svg>`;
 const initiaal = n => { const w = n.replace(/^(team|de|het)\s+/i,'').trim(); return (w[0]||'?').toUpperCase(); };
 const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
 function show(id){ document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id===id)); }
@@ -269,8 +277,8 @@ function bord(){
   // stand
   const volg = st.map((t,i)=>({t,i})).sort((a,b)=>b.t.pos-a.t.pos);
   $('#b-stand').innerHTML = volg.map(({t,i}) => `<div class="team"><span class="orb" style="${orbStijl(i, i===S.cur?40:24)}${i===S.cur?';outline:3px solid rgba(255,255,255,.18);outline-offset:3px':''}"></span><div style="min-width:0"><div class="nm">${esc(t.naam)}</div><div class="pls">${t.spelers.map((p,j)=> (j===t.beurt%t.spelers.length && i===tekenaar().team) ? `<b style="color:#fff">${esc(p.naam)}</b>` : esc(p.naam)).join(' · ')}</div></div><div class="sc disp ${i===S.cur?'gtxt':''}">${Math.min(t.pos+1,S.L)}<small>van ${S.L}</small></div></div>`).join('');
-  $('#b-legend').innerHTML = BASIS.map(k => `<div class="lg"><span style="background:${catGrad(k)}"></span>${CATS[k].naam}</div>`).join('') +
-    (S.mode==='klassiek' || S.opts.iedereen ? `<div class="lg"><span style="background:${catGrad('iedereen')}"></span>${S.mode==='klassiek'?'Iedereen (★)':'Iedereen: na ronde'}</div>` : '');
+  $('#b-legend').innerHTML = BASIS.map(k => `<div class="lg"><span class="lgi" style="color:${CATS[k].c[0]};border-color:${CATS[k].c[1]};box-shadow:0 0 14px -4px ${CATS[k].c[1]}">${catIc(k)}</span>${CATS[k].naam}</div>`).join('') +
+    (S.mode==='klassiek' || S.opts.iedereen ? `<div class="lg"><span class="lgi" style="color:#fff;border-color:#E879F9;box-shadow:0 0 14px -4px #E879F9">${catIc('iedereen')}</span>${S.mode==='klassiek'?'Iedereen (★)':'Iedereen: na ronde'}</div>` : '');
   $('#b-herstel').disabled = !PREV;
   // volgende beurt
   const tk = tekenaar(), tm = S.teams[tk.team], kl = TEAMKLEUR[tm.kleur];
@@ -293,38 +301,73 @@ function bord(){
   $('#b-next').innerHTML = `<div class="who"><small>${small}</small><div class="line disp">${line}</div><div class="chips">${chips}</div></div>${knop}`;
   bewaar();
 }
+const TILT = 24;
+
+const rgba = (hex,a) => { const n = parseInt(hex.slice(1),16); return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`; };
+function bordIndeling(L, W, H){
+  let best = null;
+  for(let C=4; C<=12; C++){
+    let R = 1; while(R*C + (R-1) < L) R++;
+    const s = Math.min(W/C, H/(2*R-1), 124);
+    const leeg = R*C + (R-1) - L;
+    if(!best || s > best.s + .5 || (Math.abs(s-best.s)<=.5 && C > best.C)) best = {C, R, s, leeg};
+  }
+  return best;
+}
 function tekenBord(){
-  const box = $('#b-board'), W = 880, H = 670, L = S.L;
-  const R = Math.max(2, Math.round(Math.sqrt(L*0.62))), C = Math.ceil(L/R);
-  const cw = W/C, ch = H/R, sz = Math.min(76, cw*.56, ch*.5);
-  const pos = [];
-  for(let i=0;i<L;i++){ const r = Math.floor(i/C), k = i%C, col = r%2 ? C-1-k : k; pos.push([cw*(col+.5), ch*(r+.5) + ch*.08]); }
-  ui.pos = pos; ui.sz = sz;
-  let pts = pos.map(p=>p.join(',')).join(' ');
-  let h = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="trk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset=".5" stop-color="#D946EF"/><stop offset="1" stop-color="#FF8A4C"/></linearGradient><filter id="gw" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter></defs>
-    <polyline points="${pts}" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="${sz*1.2}" stroke-linejoin="miter"/>
-    <polyline points="${pts}" fill="none" stroke="url(#trk)" stroke-width="6" opacity=".5" filter="url(#gw)"/>
-    <polyline points="${pts}" fill="none" stroke="url(#trk)" stroke-width="2" opacity=".85"/></svg>`;
+  const box = $('#b-board'), W = 880, H = 690, L = S.L;
+  const {C, R, s} = bordIndeling(L, W, H);
+  const rows = 2*R-1, ox = (W - C*s)/2, oy = (H - rows*s)/2;
+  const pos = []; let r = 0, k = 0;
+  while(pos.length < L){
+    const col = r%2 ? C-1-k : k;
+    pos.push([ox + s*(col+.5), oy + s*(2*r+.5)]);
+    k++;
+    if(k===C && pos.length < L){ pos.push([ox + s*(col+.5), oy + s*(2*r+1.5)]); r++; k = 0; }
+  }
+  ui.pos = pos; ui.sz = s;
+  const t = s - 10, pts = pos.map(p=>p.join(',')).join(' ');
+  const hier = new Set(S.teams.map(x => Math.min(x.pos, L-1)));
+  let h = `<div class="plane" style="transform:rotateX(${TILT}deg)">
+    <svg viewBox="0 0 ${W} ${H}" style="width:${W}px;height:${H}px"><defs>
+      <linearGradient id="trk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset=".5" stop-color="#D946EF"/><stop offset="1" stop-color="#FF8A4C"/></linearGradient>
+      <filter id="gw" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+      <polyline points="${pts}" fill="none" stroke="url(#trk)" stroke-width="${s*.9}" stroke-linejoin="miter" opacity=".22" filter="url(#gw)"/>
+      <polyline points="${pts}" fill="none" stroke="#0B0A16" stroke-width="${s}" stroke-linejoin="miter" stroke-linecap="square"/>
+      <polyline points="${pts}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="${s}" stroke-linejoin="miter" stroke-linecap="square" stroke-dasharray="1 ${s-1}"/>
+      <polyline points="${pts}" fill="none" stroke="url(#trk)" stroke-width="2" opacity=".9"/>
+    </svg>`;
   S.bord.forEach((v,i) => {
-    const [x,y] = pos[i], big = v==='start'||v==='finish', s = big ? sz*1.15 : sz;
-    const bg = big ? 'linear-gradient(180deg,#fff,#CFCBE8)' : catGrad(v);
-    h += `<div class="tile" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px">
-      ${big?'':`<span class="gl" style="background:${bg}"></span>`}<span class="f" style="background:${bg}"></span><span class="hi"></span>
-      ${big ? `<span class="lbl">${v==='start'?'START':'FINISH'}</span>` : v==='iedereen' ? `<span class="ic">★</span>` : `<span class="num">${i+1}</span>`}</div>`;
+    const [x,y] = pos[i];
+    let cls = 'tile2', st = `left:${x}px;top:${y}px;width:${t}px;height:${t}px;animation-delay:${(i*0.07).toFixed(2)}s;`, inner = '';
+    if(v==='start'){ cls += ' t-start'; inner = `<svg viewBox="0 0 24 24" class="ti" style="width:${t*.3}px;height:${t*.3}px;margin-top:${t*.22}px"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#14122A" stroke-width="2.4"/></svg><span class="tl">START</span>`; }
+    else if(v==='finish'){ cls += ' t-finish'; inner = `<span class="tl fl">FINISH</span>`; }
+    else {
+      const c = v==='iedereen' ? ['#FFFFFF','#E879F9','#7C5CFF'] : CATS[v].c;
+      if(v==='iedereen') cls += ' t-all';
+      else st += `background:linear-gradient(155deg,${rgba(c[1],.42)},${rgba(c[2],.14)} 70%),#0E0C1C;border-color:${rgba(c[1],.9)};box-shadow:0 0 26px -8px ${c[1]},inset 0 0 22px -8px ${c[1]};`;
+      if(hier.has(i)) cls += ' here';
+      inner = `<svg viewBox="0 0 24 24" class="ti" style="width:${t*.4}px;height:${t*.4}px;color:${c[0]}" fill="${v==='iedereen'?'url(#)':'none'}">${v==='iedereen'?ICON.iedereen.replace('<path','<path fill="#fff" stroke="none"'):ICON[v]}</svg><span class="tn">${i+1}</span>`;
+    }
+    h += `<div class="${cls}" style="${st}"><i class="c1"></i><i class="c2"></i>${inner}</div>`;
   });
-  box.innerHTML = h;
-  S.teams.forEach((t,i) => { const p = document.createElement('div'); p.className = 'pawn'+(i===S.cur?' now':''); p.id = 'pawn'+i; p.textContent = initiaal(t.naam); p.style.cssText += orbStijl(t.kleur, i===S.cur?38:22); box.appendChild(p); });
+  S.teams.forEach((x,i) => {
+    h += `<div class="pawn3" id="pawn${i}"><span class="shd"></span><span class="fig" style="transform:rotateX(${-TILT}deg)"><span class="orb3 ${i===S.cur?'now':''}" style="${orbStijl(x.kleur, i===S.cur?40:20)}">${initiaal(x.naam)}</span><span class="stem" style="background:linear-gradient(${TEAMKLEUR[x.kleur].c[1]},transparent)"></span></span></div>`;
+  });
+  box.innerHTML = h + '</div>';
   zetPionnen();
 }
 function zetPionnen(){
   const groep = {};
   S.teams.forEach((t,i) => { const k = Math.min(t.pos, S.L-1); (groep[k] = groep[k] || []).push(i); });
   for(const k in groep){ const g = groep[k], [x,y] = ui.pos[k];
-    g.forEach((i,j) => { const el = $('#pawn'+i); if(!el) return; const dx = (j-(g.length-1)/2)*30; el.style.left = (x+dx)+'px'; el.style.top = (y - ui.sz/2 - 26)+'px'; }); }
+    g.forEach((i,j) => { const el = $('#pawn'+i); if(!el) return; const n = g.length, dx = (j-(n-1)/2)*Math.min(34, ui.sz*.36), dy = (n>1 ? (j%2 ? 6 : -6) : 0);
+      el.style.left = (x+dx)+'px'; el.style.top = (y+dy)+'px'; }); }
 }
 async function loop(team, van, naar){
   const stap = naar>van ? 1 : -1;
-  for(let p=van; p!==naar; p+=stap){ S.teams[team].pos = p+stap; zetPionnen(); SND.stap(); await wacht(330); }
+  const fig = $('#pawn'+team+' .fig');
+  for(let p=van; p!==naar; p+=stap){ S.teams[team].pos = p+stap; zetPionnen(); if(fig){ fig.classList.remove('hop'); void fig.offsetWidth; fig.classList.add('hop'); } SND.stap(); await wacht(380); }
 }
 const wacht = ms => new Promise(r => setTimeout(r, ms));
 function toast(txt, team){

@@ -279,3 +279,37 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .rclose{position:absolute;right:24px;top:24px}
 .confirm-row{display:flex;gap:12px;margin-top:28px}
 .confirm-row>*{flex:1}
+
+/* ---------- bord v2: baan van glazen tegels ---------- */
+.board{perspective:1900px;perspective-origin:50% 30%;top:100px!important;height:700px!important}
+.plane{position:absolute;left:0;top:0;width:880px;height:690px;transform-style:preserve-3d;transform-origin:50% 62%}
+.plane svg{position:absolute;left:0;top:0;overflow:visible}
+.tile2{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.2);background:#0E0C1C;animation:scan 6s ease-in-out infinite}
+.tile2 .c1,.tile2 .c2{position:absolute;width:10px;height:10px;border-color:rgba(255,255,255,.55);border-style:solid;pointer-events:none}
+.tile2 .c1{left:4px;top:4px;border-width:1.5px 0 0 1.5px}
+.tile2 .c2{right:4px;bottom:4px;border-width:0 1.5px 1.5px 0}
+.tile2 .ti{position:relative;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 6px currentColor)}
+.tile2 .tn{position:absolute;right:16px;top:6px;font:700 10px Unbounded;color:rgba(255,255,255,.45);letter-spacing:.04em}
+.tile2.here{filter:brightness(1.35) saturate(1.2)}
+@keyframes scan{0%,82%,100%{filter:none}88%{filter:brightness(1.45)}}
+.tile2.here{animation:none}
+.t-all{border:2px solid transparent!important;background:linear-gradient(155deg,rgba(232,121,249,.28),rgba(124,92,255,.12)) padding-box,linear-gradient(#0E0C1C,#0E0C1C) padding-box,conic-gradient(from 45deg,#FFC15C,#FF5C8A,#B07CFF,#5B9BFF,#3EF0B8,#FFC15C) border-box!important;box-shadow:0 0 34px -8px #D946EF}
+.t-start{background:linear-gradient(160deg,#FFFFFF,#CFCBE8)!important;border-color:#fff!important;box-shadow:0 0 40px -8px rgba(255,255,255,.8)}
+.t-start .c1,.t-start .c2{border-color:rgba(20,18,42,.5)}
+.t-finish{background:repeating-conic-gradient(#F4F3FF 0 25%,#15132A 0 50%) 0 0/22px 22px!important;border:2px solid #fff!important;box-shadow:0 0 50px -6px rgba(217,70,239,.9),0 0 0 4px rgba(217,70,239,.35)}
+.tl{position:relative;font:700 13px Unbounded;letter-spacing:.08em;color:#14122A;margin-bottom:4px}
+.t-start{grid-template-rows:auto auto;align-content:center}
+.tl.fl{background:#14122A;color:#fff;padding:6px 8px;box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+.pawn3{position:absolute;width:0;height:0;transform-style:preserve-3d;transition:left .34s cubic-bezier(.3,1.3,.5,1),top .34s cubic-bezier(.3,1.3,.5,1);z-index:3}
+.pawn3 .shd{position:absolute;left:-20px;top:-8px;width:40px;height:16px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.7),transparent 70%)}
+.pawn3 .fig{position:absolute;left:-23px;bottom:0;width:46px;height:78px;transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center}
+.orb3{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 17px Unbounded;color:#fff;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.65) inset;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.orb3.now{animation:bob 1.6s ease-in-out infinite}
+.stem{width:3px;flex:1;opacity:.9}
+.fig.hop .orb3{animation:hop .36s ease-out}
+@keyframes hop{0%{transform:translateY(0)}45%{transform:translateY(-26px) scale(1.06)}100%{transform:translateY(0)}}
+
+.lg .lgi{width:30px;height:30px;display:grid;place-items:center;border:1.5px solid;background:#0E0C1C}
+.lg .lgi svg{width:16px;height:16px}
+.legend{gap:10px 12px!important}
+.cat-band svg,.chip svg{width:17px;height:17px}
