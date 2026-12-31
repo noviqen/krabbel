@@ -40,7 +40,20 @@ const OPTIES = [
   ['iedereen','Iedereen raadt mee',      'Na elke ronde één kaart waarbij alle teams tegelijk raden.'],
   ['wissel',  'Ander woord',             'Eén keer per beurt een ander woord, zonder straf.'],
 ];
-const LENGTE = {solo:{kort:14,normaal:20,lang:30}, klassiek:{kort:22,normaal:34,lang:46}, krabbel:{kort:12,normaal:18,lang:26}, kind:{kort:16,normaal:24,lang:32}, ouderkind:{kort:16,normaal:24,lang:32}};
+const LENGTE = {solo:{kort:14,normaal:20,lang:30}, klassiek3:{kort:16,normaal:22,lang:30}, klassiek:{kort:24,normaal:36,lang:48}, krabbel:{kort:12,normaal:18,lang:26}, kind:{kort:12,normaal:16,lang:22}, ouderkind:{kort:12,normaal:16,lang:22}};
+/* dobbelsteen: klassiek kiesbaar (1-3 of 1-6), kinderspellen altijd 1-3 en om de beurt */
+const dobbelVoor = v => v==='klassiek' ? SET.dobbel : 3;
+const nogEensVoor = v => v==='klassiek' ? SET.nogEens : false;
+/* geschatte speelduur in minuten: kleine simulatie van het echte verloop */
+function schatMin(v, L, n){
+  if(!['klassiek','kind','ouderkind'].includes(v)) return null;
+  const die = dobbelVoor(v), again = nogEensVoor(v), fin = VARIANT[v].finale, p = v==='klassiek' ? .7 : .75;
+  const beurt = (v==='kind' ? SET.tijdK : v==='ouderkind' ? 75 : SET.tijd)/60*.75 + .45;
+  let tot = 0; const N = 400;
+  for(let i=0;i<N;i++){ const pos = Array(n).fill(0); let c = 0;
+    for(;;){ tot++; if(Math.random()<p){ if(fin && pos[c]>=L-1) break; pos[c] = Math.min(L-1, pos[c]+1+Math.floor(Math.random()*die)); if(!fin && pos[c]>=L-1) break; if(!again) c=(c+1)%n; } else c=(c+1)%n; } }
+  return Math.round(tot/N*beurt/5)*5;
+}
 
 /* ---------- woorden ---------- */
 const WOORD = {};
@@ -50,7 +63,7 @@ for (const k of BASIS) WOORD[k] = WOORDEN[k].trim().split('\n').map(r => { const
 let S = null;
 const nieuweInstellingen = () => ({
   stap:1, mode:'klassiek', opts:{stelen:true,snel:true,pittig:true,iedereen:true,wissel:true},
-  niveau:'gezin', duur:'normaal', tijd:60, tijdK:90, aantal:3, solo:[],
+  niveau:'gezin', duur:'normaal', tijd:60, tijdK:90, aantal:3, solo:[], dobbel:3, nogEens:true,
   teams:[0,1,2,3].map(i => ({naam:NAMEN[i], spelers:[]})),
 });
 let SET = nieuweInstellingen();
@@ -131,15 +144,15 @@ function home(){
    ================================================================ */
 const VARIANT = {
   klassiek: {naam:'Klassiek', kort:'De bekende regels, met dobbelsteen', engine:'klassiek', finale:true,
-    regels:['Het vakje waar je pion staat bepaalt de soort kaart','Geraden? Gooi de dobbelsteen en teken meteen weer','Niet geraden: het volgende team is aan de beurt','Sterrenvakje: alle teams raden mee','Op de finish nog één woord raden om te winnen']},
+    regels:['Het vakje waar je pion staat bepaalt de soort kaart','Geraden? Gooi de dobbelsteen en teken meteen weer (of kies: om de beurt)','Dobbelsteen 1 – 3 of 1 – 6, jij kiest','Niet geraden: het volgende team is aan de beurt','Sterrenvakje: alle teams raden mee','Op de finish nog één woord raden om te winnen']},
   krabbel: {naam:'Krabbel-regels', kort:'Nieuwe regels, jij kiest wat meedoet', engine:'krabbel', finale:false,
     regels:['Geen dobbelsteen: geraden = vooruit','Om de beurt, iedereen tekent even vaak','Wie na de ronde het verst voorbij de finish is, wint']},
   kind: {naam:'Kinderen', kort:'Woord mét plaatje, meer tijd, simpel', engine:'klassiek', finale:false,
-    regels:['Bij elk woord een plaatje: ook voor kinderen die nog niet lezen','Alleen makkelijke, bekende woorden','Meer tijd per beurt (standaard 90 seconden)','Geraden? Gooi de dobbelsteen en teken meteen weer','Wie als eerste bij de finish is, wint','Geen Pittig-kaarten, niemand kan stelen','Eén keer per beurt mag je een ander woord kiezen']},
+    regels:['Bij elk woord een plaatje: ook voor kinderen die nog niet lezen','Alleen makkelijke, bekende woorden','Meer tijd per beurt (standaard 90 seconden)','Geraden? Gooi de dobbelsteen (1 – 3), dan is het volgende team','Om de beurt: niemand zit lang te wachten','Wie als eerste bij de finish is, wint','Geen Pittig-kaarten, niemand kan stelen','Eén keer per beurt mag je een ander woord kiezen']},
   solo: {naam:'Ieder voor zich', kort:'3 tot 8 spelers, zonder teams', engine:'solo', finale:false,
     regels:['Geen teams: iedereen speelt voor zichzelf','Om de beurt tekent één speler, alle anderen raden','Wie het eerst raadt: 2 punten, binnen 30 seconden 3','De tekenaar krijgt 1 punt als iemand het raadt','Punten zijn stappen op het bord','Bereikt iemand de finish, dan wordt de ronde afgemaakt: wie het verst is, wint']},
   ouderkind: {naam:'Ouder & kind', kort:'Teams met kinderen én ouders, om en om', engine:'klassiek', finale:false,
-    regels:['Elk team heeft minstens één kind en één ouder','Om de beurt tekent een kind en een ouder','Kind tekent: woord mét plaatje, 90 seconden','Ouder tekent: iets lastiger woord, 60 seconden, maar wel te raden voor het kind','Geraden? Gooi de dobbelsteen en teken meteen weer','Wie als eerste bij de finish is, wint']},
+    regels:['Elk team heeft minstens één kind en één ouder','Om de beurt tekent een kind en een ouder','Kind tekent: woord mét plaatje, 90 seconden','Ouder tekent: iets lastiger woord, 60 seconden, maar wel te raden voor het kind','Geraden? Gooi de dobbelsteen (1 – 3), dan is het volgende team','Wie als eerste bij de finish is, wint']},
 };
 const isKidVar = v => v==='kind' || v==='ouderkind';
 function setup(stap){
@@ -189,6 +202,8 @@ function setup(stap){
   }
   if(st===3){
     const min = vm==='solo' ? {kort:'± 20 min',normaal:'± 30 min',lang:'± 45 min'} : vm==='klassiek' ? {kort:'± 25 min',normaal:'± 45 min',lang:'± 70 min'} : vm==='krabbel' ? {kort:'± 20 min',normaal:'± 35 min',lang:'± 60 min'} : {kort:'± 15 min',normaal:'± 25 min',lang:'± 35 min'};
+    const nn = vm==='solo' ? SET.solo.length : SET.aantal;
+    for(const k of ['kort','normaal','lang']){ const m = schatMin(vm, bordLengte(vm,k,nn), nn); if(m) min[k] = `± ${m} min`; }
     const duur = `<div class="seg-row"><div class="lab">Speelduur</div><div class="seg">
       ${['kort','normaal','lang'].map(k => `<button class="${SET.duur===k?'sel':''}" data-duur="${k}"><b>${k[0].toUpperCase()+k.slice(1)}</b><small>${min[k]} · bord van ${bordLengte(vm,k,SET.aantal)+(vm==='solo'?1:0)} vakjes</small></button>`).join('')}
     </div></div>`;
@@ -210,15 +225,22 @@ function setup(stap){
       </div></div>${duur}
       <div class="seg-row"><div class="lab">Tijd per beurt</div><div class="seg">
         ${[[45,'Snel'],[60,'Standaard'],[90,'Rustig']].map(([k,t]) => `<button class="${SET.tijd===k?'sel':''}" data-tijd="${k}"><b>${k} sec</b><small>${t}</small></button>`).join('')}
-      </div></div>`;
+      </div></div>` + (vm==='klassiek' ? `
+      <div class="seg-row duo"><div><div class="lab">Dobbelsteen</div><div class="seg">
+        ${[[3,'1 – 3','Kleine stappen'],[6,'1 – 6','Zoals het origineel']].map(([k,t,d]) => `<button class="${SET.dobbel===k?'sel':''}" data-dobbel="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}
+      </div></div><div><div class="lab">Na goed geraden</div><div class="seg">
+        ${[[1,'Nog een keer','Zoals het origineel'],[0,'Om de beurt','Daarna volgend team']].map(([k,t,d]) => `<button class="${+SET.nogEens===k?'sel':''}" data-nogeens="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}
+      </div></div>
+      </div></div>` : '');
     }
   }
   $('#setup-body').innerHTML = h;
+  $('#setup-body').classList.toggle('dicht', st===3 && vm==='klassiek');
   $('#setup-foot').innerHTML = `<button class="ghost glass" data-terug>${st===1?'← Terug':'← Vorige'}</button>` +
     (st<3 ? `<button class="btn" data-verder>Volgende: ${['',vm==='solo'?'spelers':'teams',isKidVar(vm)?'speelduur':'niveau en tijd'][st]} →</button>` : `<button class="btn" data-startspel>Start het spel ▶</button>`);
 }
 function bordLengte(mode, duur, n){
-  const b = LENGTE[mode][duur];
+  const b = LENGTE[mode==='klassiek' && SET.dobbel===3 ? 'klassiek3' : mode][duur];
   if(mode==='krabbel'){ return Math.round(b * ({2:1.3,3:1.15,4:1}[n])); }
   return b;
 }
@@ -245,6 +267,8 @@ $('#setup').addEventListener('click', e => {
   else if(d.duur){ SET.duur=d.duur; setup(); }
   else if(d.tijd){ SET.tijd=+d.tijd; setup(); }
   else if(d.tijdk){ SET.tijdK=+d.tijdk; setup(); }
+  else if(d.dobbel){ SET.dobbel=+d.dobbel; setup(); }
+  else if(d.nogeens!==undefined){ SET.nogEens = d.nogeens==='1'; setup(); }
   else if('terug' in d){ if(SET.stap===1) home(); else setup(SET.stap-1); }
   else if('verder' in d){ if(SET.stap===2){ const w=teamsOk(); if(w){ $('#warn').textContent=w; return; } } setup(SET.stap+1); }
   else if('startspel' in d){ startSpel(); }
@@ -279,6 +303,7 @@ function startSpel(){
     bord: maakBord(VARIANT[SET.mode].engine, L, SET.mode),
     teams: solo ? SET.solo.map((p,i) => ({naam:p.naam, kleur:i, spelers:[{...p}], pos:0, beurt:0, klaar:false}))
       : SET.teams.slice(0,n).map((t,i) => ({naam:t.naam.trim(), kleur:i, spelers:ordenSpelers(t.spelers), pos:0, beurt:rnd(t.spelers.length), klaar:false})),
+    dobbel: dobbelVoor(SET.mode), nogEens: nogEensVoor(SET.mode),
     cur: 0, ronde: 1, fase:'beurt', gebruikt:{}, beurtNr:0, pittigGok:false, iedereenBeurt:null, tiebreak:null, klaar:false,
   };
   S.cur = rnd(n);
@@ -455,14 +480,16 @@ function ogen(n){ $('#die').innerHTML = [...Array(9)].map((_,i)=>`<i style="visi
 async function gooi(){
   ui.bezig = true; const w = $('#dice'); w.classList.add('on'); $('#dice-txt').textContent = '';
   const die = $('#die'); die.classList.remove('roll'); void die.offsetWidth; die.classList.add('roll'); SND.dobbel();
-  for(let i=0;i<9;i++){ ogen(1+rnd(6)); await wacht(90); }
-  const n = 1+rnd(6); ogen(n); $('#dice-txt').textContent = `${n} ${n===1?'stap':'stappen'} vooruit`; await wacht(1100);
+  const zijden = S.dobbel || 6;
+  for(let i=0;i<9;i++){ ogen(1+rnd(zijden)); await wacht(90); }
+  const n = 1+rnd(zijden); ogen(n); $('#dice-txt').textContent = `${n} ${n===1?'stap':'stappen'} vooruit`; await wacht(1100);
   w.classList.remove('on');
   const t = S.teams[S.cur], van = t.pos, naar = Math.min(S.L-1, van+n);
   await loop(S.cur, van, naar);
   t.beurt++; S.beurtNr++; S.fase = 'beurt'; ui.bezig = false;
   if(naar>=S.L-1 && !S.finale){ await wacht(400); return winnaar(S.cur); }
   if(naar>=S.L-1) toast('Op de finish! Nu het finalewoord', S.cur);
+  if(S.nogEens===false){ volgendeTeam(); S.beurtNr--; }
   bord();
 }
 
@@ -776,11 +803,11 @@ function regels(){
   </ol>
   <h3 style="margin-top:22px">Kaarten</h3><ul>${BASIS.map(k=>`<li><b>${CATS[k].naam}</b>: ${({ding:'een voorwerp',dier:'een dier, beroep of figuur',doen:'iets wat je doet',plek:'een plek of gebouw',pittig:'lastig of abstract'})[k]}</li>`).join('')}<li><b>Iedereen raadt mee</b>: alle teams tegelijk</li></ul></div>
   <div><h3>Ieder voor zich</h3><ul><li>3 tot 8 spelers zonder teams. Om de beurt tekent er één, <b>alle anderen raden</b>.</li><li>Wie het eerst raadt: <b>2 punten</b>, binnen 30 s <b>3</b>. De tekenaar krijgt <b>1 punt</b>. Punten zijn stappen op het bord.</li></ul>
-  <h3 style="margin-top:22px">Kinderen</h3><ul><li>Elk woord met een <b>plaatje</b>, ook voor kinderen die nog niet lezen.</li><li>Meer tijd, dobbelsteen, wie het eerst bij de finish is wint. Eén keer per beurt een ander woord.</li></ul>
-  <h3 style="margin-top:22px">Ouder &amp; kind</h3><ul><li>Elk team heeft kinderen én ouders. Om de beurt tekent een kind en een ouder.</li><li><b>Kind tekent</b>: woord met plaatje, 90 s. <b>Ouder tekent</b>: iets lastiger woord, 60 s, maar wel te raden voor het kind.</li></ul>
+  <h3 style="margin-top:22px">Kinderen</h3><ul><li>Elk woord met een <b>plaatje</b>, ook voor kinderen die nog niet lezen.</li><li>Meer tijd, dobbelsteen van 1 tot 3, <b>om de beurt</b>: na het gooien is het volgende team. Wie het eerst bij de finish is wint. Eén keer per beurt een ander woord.</li></ul>
+  <h3 style="margin-top:22px">Ouder &amp; kind</h3><ul><li>Elk team heeft kinderen én ouders. Om de beurt tekent een kind en een ouder. Dobbelsteen van 1 tot 3, teams om de beurt.</li><li><b>Kind tekent</b>: woord met plaatje, 90 s. <b>Ouder tekent</b>: iets lastiger woord, 60 s, maar wel te raden voor het kind.</li></ul>
   <h3 style="margin-top:22px">Klassiek</h3><ul>
     <li>Het vakje waar je pion staat bepaalt de soort kaart.</li>
-    <li><b>Geraden</b>: gooi de dobbelsteen, loop vooruit en teken meteen weer (een andere speler van je team).</li>
+    <li><b>Geraden</b>: gooi de dobbelsteen, loop vooruit en teken meteen weer (een andere speler van je team)${S && S.variant==='klassiek' && S.nogEens===false ? '. <b>Dit spel: om de beurt</b>, na het gooien is het volgende team' : ''}.</li><li><b>Dobbelsteen</b>: 1 tot 3 (kleine stappen) of 1 tot 6 (zoals het origineel), te kiezen bij het instellen${S && S.variant==='klassiek' ? `. Dit spel: <b>1 – ${S.dobbel||6}</b>` : ''}.</li>
     <li><b>Niet geraden</b>: het volgende team is aan de beurt.</li>
     <li><b>★-vakje</b>: alle teams raden. Wie het heeft, krijgt de beurt en gooit.</li>
     <li>Op de <b>finish</b> moet je nog één woord raden om te winnen.</li></ul>

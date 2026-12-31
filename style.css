@@ -359,3 +359,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .solo-t .sc{font-size:24px!important}
 .kidtag{font:800 10px Manrope;letter-spacing:.1em;text-transform:uppercase;color:#06060C;background:var(--ding);padding:2px 6px;vertical-align:3px}
 .steal.many .tb{height:104px}
+
+/* klassiek stap 3: vier rijen, compacter */
+#setup-body.dicht .seg-row{margin-top:18px}
+#setup-body.dicht .seg button{height:92px;padding:14px 20px}
+.seg-row.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.seg-row.duo .seg{gap:12px}
