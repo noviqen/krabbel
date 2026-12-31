@@ -313,3 +313,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .lg .lgi svg{width:16px;height:16px}
 .legend{gap:10px 12px!important}
 .cat-band svg,.chip svg{width:17px;height:17px}
+
+/* ---------- spelvorm kiezen: lijst + uitleg ---------- */
+.vwrap{display:grid;grid-template-columns:400px 1fr;gap:20px;margin-top:24px;align-items:stretch}
+.vlist{display:flex;flex-direction:column;gap:12px}
+.vrow{display:flex;align-items:center;gap:18px;padding:0 22px;height:110px;text-align:left;width:100%;transition:background .2s}
+.vrow .vic{width:56px;height:56px;display:grid;place-items:center;font-size:28px;background:rgba(255,255,255,.06);flex:none;color:#fff}
+.vrow .vt{font:700 22px Unbounded;letter-spacing:-.02em}
+.vrow .vd{font-size:15px;color:var(--mute);margin-top:4px}
+.vrow .radio{margin-left:auto;width:28px;height:28px;border:2px solid rgba(255,255,255,.3);display:grid;place-items:center;flex:none}
+.vrow.sel{background:linear-gradient(160deg,rgba(124,92,255,.32),rgba(217,70,239,.14))}
+.vrow.sel .vic{background:var(--g-main)}
+.vrow.sel .radio{border-color:#fff;background:#fff}
+.vrow.sel .radio::after{content:"";width:12px;height:12px;background:#7C5CFF}
+.vdet{padding:26px 30px;overflow:hidden}
+.vdet .mt{font-size:28px;font-weight:700}
+.vul{list-style:none;margin-top:14px;font-size:17px;color:#D8D6EE;line-height:1.5}
+.vul li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line)}
+.vul li:first-child{border-top:0}
+.vul li::before{content:"";position:absolute;left:0;top:18px;width:12px;height:2px;background:var(--g-main)}
+.vdet .opt{padding:9px 0}
+.vdet .opt .ot{font-size:17px}.vdet .opt .od{font-size:14px}
+.vpics{display:flex;gap:12px;margin-top:22px}
+.vpics span{width:64px;height:64px;display:grid;place-items:center;font-size:36px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px var(--line) inset}
+.info{height:118px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.info b{font:700 22px Unbounded;letter-spacing:-.02em}
+.info small{font-size:15px;color:var(--mute);margin-top:6px}
+.emo{font-size:96px;line-height:1;margin-top:14px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.5))}
+.word.sm{font-size:44px;margin-top:12px}
+.vlist .vrow{flex:1;height:auto;min-height:110px}
