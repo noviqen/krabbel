@@ -365,3 +365,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 #setup-body.dicht .seg button{height:92px;padding:14px 20px}
 .seg-row.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .seg-row.duo .seg{gap:12px}
+.seg.vijf button{padding:14px 16px}
+.seg.vijf button b{font-size:18px}
+.seg.vijf button small{font-size:14px}
+
+/* leeftijd kiezen */
+.lbox{width:620px}
+.lft-list{display:grid;gap:10px;margin-top:24px}
+.lft-list button{height:74px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;background:rgba(255,255,255,.04);box-shadow:0 0 0 1px var(--line) inset}
+.lft-list button b{font-family:Unbounded;font-size:20px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.lft-list button small{font-size:14px;color:var(--mute);text-align:right}
+.lft-list button.sel{background:linear-gradient(160deg,rgba(124,92,255,.35),rgba(217,70,239,.18));box-shadow:0 0 0 2px #B07CFF inset}
+.pl button.kid{white-space:nowrap}
+/* onderwerp op de klok, voor iedereen zichtbaar */
+.onderwerp{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:10px 18px;color:#06060C;font-weight:800;font-size:20px}
+.onderwerp svg{width:22px;height:22px}
+.seg.vijf button{padding:12px 14px}
+.seg.vijf button b{font-size:16px;white-space:nowrap}
+.lbox{background:linear-gradient(160deg,#1E1838,#110E1D)!important;backdrop-filter:none!important}

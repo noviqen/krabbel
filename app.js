@@ -55,9 +55,16 @@ function schatMin(v, L, n){
   return Math.round(tot/N*beurt/5)*5;
 }
 
+/* ---------- niveaus ---------- */
+const NIVEAU = [['kind','Kinderen','Makkelijk',[1]], ['gezin','Gezin','Voor iedereen',[1,2]], ['moeilijk','Moeilijk','Meer uitdaging',[2,3]], ['zwaar','Nog moeilijker','Fanatiek',[3,4]], ['extreem','Heel moeilijk','Voor kenners',[4,5]]];
+const NIVNAAM = Object.fromEntries(NIVEAU.map(x=>[x[0],x[1]])); NIVNAAM.volwassen = 'Moeilijk';
+/* ---------- leeftijd per speler ---------- */
+const LFT = [['4','4 – 6 jaar','Woord met plaatje, voor wie nog niet leest'],['7','7 – 9 jaar','Makkelijke woorden met plaatje'],['10','10 – 12 jaar','Makkelijke en gewone woorden'],['13','13 – 17 jaar','Gewone en lastige woorden, nooit de zwaarste'],['18','Volwassen','Het niveau dat je voor het spel kiest']];
+const lftVan = p => p.kind ? (p.lft && p.lft!=='18' ? p.lft : '7') : '18';
+const lftKort = p => ({4:'4-6 jr',7:'7-9 jr',10:'10-12 jr',13:'13-17 jr',18:'18+'})[lftVan(p)];
 /* ---------- woorden ---------- */
 const WOORD = {};
-for (const k of BASIS) WOORD[k] = WOORDEN[k].trim().split('\n').map(r => { const [w,a,n,e] = r.split('|'); return {w, a: a ? a.split(';') : [], n:+n, e:e||''}; });
+for (const k of BASIS) WOORD[k] = WOORDEN[k].trim().split('\n').map(r => { const [w,a,n,e,o] = r.split('|'); return {w, a: a ? a.split(';') : [], n:+n, e:e||'', o:o||''}; });
 
 /* ---------- staat ---------- */
 let S = null;
@@ -72,7 +79,7 @@ let T = null;               // lopende klok
 let ui = {};                // tijdelijke dingen per scherm
 
 function bewaar(){ try{ localStorage.setItem(KEY, JSON.stringify({S,SET})); }catch(e){} }
-function laad(){ try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d){ if(d.SET) SET = Object.assign(nieuweInstellingen(), d.SET); S = d.S || null; if(S && !S.variant){ S.variant = S.mode; S.finale = S.mode==='klassiek'; } } }catch(e){} }
+function laad(){ try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d){ if(d.SET) SET = Object.assign(nieuweInstellingen(), d.SET); S = d.S || null; if(SET.niveau==='volwassen') SET.niveau='moeilijk'; if(S && S.niveau==='volwassen') S.niveau='moeilijk'; if(S && !S.variant){ S.variant = S.mode; S.finale = S.mode==='klassiek'; } } }catch(e){} }
 
 /* ---------- geluid ---------- */
 let AC = null;
@@ -162,7 +169,7 @@ function setup(stap){
   const st = SET.stap, V = VARIANT[SET.mode], vm = SET.mode;
   const s3 = vm==='kind' ? `${({kort:'kort',normaal:'normaal',lang:'lang'})[SET.duur]} · ${SET.tijdK} s`
            : vm==='ouderkind' ? `${({kort:'kort',normaal:'normaal',lang:'lang'})[SET.duur]} · 90 / 60 s`
-           : `${({kind:'Kinderen',gezin:'Gezin',volwassen:'Volwassenen'})[SET.niveau]} · ${({kort:'kort',normaal:'normaal',lang:'lang'})[SET.duur]} · ${SET.tijd} s`;
+           : `${NIVNAAM[SET.niveau]} · ${({kort:'kort',normaal:'normaal',lang:'lang'})[SET.duur]} · ${SET.tijd} s`;
   const nav = [['Spelvorm', V.naam], vm==='solo' ? ['Spelers', `${SET.solo.length} spelers`] : ['Teams', `${SET.aantal} teams`], [isKidVar(vm)?'Speelduur':'Niveau & tijd', s3]];
   $('#setup-nav').innerHTML = `<div class="lab" style="margin-bottom:8px">Nieuw spel</div>` + nav.map((n,i) =>
     `<button class="step ${st===i+1?'on':''} ${st>i+1?'done':''}" data-stap="${i+1}"><span class="n">${st>i+1?'✓':i+1}</span><span><div class="t">${n[0]}</div><div class="d">${esc(n[1])}</div></span></button>`).join('')
@@ -183,20 +190,20 @@ function setup(stap){
     </div>`;
   }
   if(st===2 && vm==='solo'){
-    h = `<div class="h2 disp">Wie spelen er mee?</div><div class="lead">Iedereen speelt voor zichzelf: 3 tot 8 spelers. Tik <b style="color:var(--ding)">KIND</b> aan bij jonge spelers: die krijgen een makkelijk woord met plaatje.</div>
-    <div class="solo-list">` + SET.solo.map((p,j) => `<div class="srow glass"><span class="orb" style="${orbStijl(j)}"></span><span class="sn">${esc(p.naam)}</span><button class="kid2 ${p.kind?'on':''}" data-skind="${j}">Kind</button><button class="sdel" data-sdel="${j}" aria-label="Verwijder">×</button></div>`).join('') +
+    h = `<div class="h2 disp">Wie spelen er mee?</div><div class="lead">Iedereen speelt voor zichzelf: 3 tot 8 spelers. Tik op de <b style="color:var(--ding)">leeftijd</b> naast een naam: kinderen krijgen woorden die bij hun leeftijd passen.</div>
+    <div class="solo-list">` + SET.solo.map((p,j) => `<div class="srow glass"><span class="orb" style="${orbStijl(j)}"></span><span class="sn">${esc(p.naam)}</span><button class="kid2 ${p.kind?'on':''}" data-skind="${j}">${lftKort(p)}</button><button class="sdel" data-sdel="${j}" aria-label="Verwijder">×</button></div>`).join('') +
       (SET.solo.length < 8 ? `<form class="addp srow-add glass" data-soloadd><input placeholder="Naam speler ${SET.solo.length+1}" maxlength="16" enterkeyhint="done"><button>+ Erbij</button></form>` : '') + `</div><div class="warn" id="warn"></div>`;
   }
   if(st===2 && vm!=='solo'){
-    const lead = vm==='kind' ? 'Vul per team de namen van de kinderen in.'
-      : vm==='ouderkind' ? 'Zet in elk team minstens één kind en één ouder. Tik <b style="color:var(--ding)">KIND</b> aan bij de kinderen.'
-      : 'Vul per team de spelers in. Tik <b style="color:var(--ding)">KIND</b> aan bij jonge spelers: die krijgen makkelijkere woorden.';
+    const lead = vm==='kind' ? 'Vul per team de namen van de kinderen in. Tik op de <b style="color:var(--ding)">leeftijd</b> om die aan te passen.'
+      : vm==='ouderkind' ? 'Zet in elk team minstens één kind en één ouder. Tik op <b style="color:var(--ding)">Ouder</b> om aan te geven wie een kind is en hoe oud.'
+      : 'Vul per team de spelers in. Tik op de <b style="color:var(--ding)">leeftijd</b> naast een naam: kinderen krijgen woorden die bij hun leeftijd passen.';
     h = `<div class="h2 disp">Wie spelen er mee?</div><div class="lead">${lead}</div>
     <div class="count">` + [2,3,4].map(n => `<button class="${SET.aantal===n?'sel':''}" data-aantal="${n}">${n}</button>`).join('') + `<span style="align-self:center;margin-left:18px;color:var(--mute);font-size:17px">teams</span></div>
     <div class="teams">` + SET.teams.slice(0,SET.aantal).map((t,i) => `
       <div class="tcard glass">
         <div class="thead"><span class="orb" style="${orbStijl(i)}"></span><input class="tname" data-tnaam="${i}" value="${esc(t.naam)}" maxlength="22" aria-label="Teamnaam"><button class="dice-n" data-shuffle="${i}" aria-label="Andere naam">↻</button></div>
-        <div class="players">${t.spelers.map((p,j) => `<span class="pl"><span>${esc(p.naam)}</span>${vm==='kind'?'':`<button class="kid ${p.kind?'on':''}" data-kind="${i}.${j}">${vm==='ouderkind'?(p.kind?'Kind':'Ouder'):'Kind'}</button>`}<button data-del="${i}.${j}" aria-label="Verwijder">×</button></span>`).join('') || '<span style="color:var(--dim);font-size:16px;padding:10px 0">Nog geen spelers</span>'}</div>
+        <div class="players">${t.spelers.map((p,j) => `<span class="pl"><span>${esc(p.naam)}</span><button class="kid ${p.kind?'on':''}" data-kind="${i}.${j}">${vm==='ouderkind'&&!p.kind?'Ouder':lftKort(p)}</button><button data-del="${i}.${j}" aria-label="Verwijder">×</button></span>`).join('') || '<span style="color:var(--dim);font-size:16px;padding:10px 0">Nog geen spelers</span>'}</div>
         <form class="addp" data-add="${i}"><input placeholder="${vm==='kind'?'Naam kind':'Naam speler'}" maxlength="16" enterkeyhint="done"><button>+ Erbij</button></form>
       </div>`).join('') + `</div><div class="warn" id="warn"></div>`;
   }
@@ -219,9 +226,9 @@ function setup(stap){
         <div class="info glass"><b>Ouder tekent</b><small>Iets lastiger, wel te raden voor een kind · 60 seconden</small></div>
       </div></div>`;
     } else {
-      h = `<div class="h2 disp">Niveau en speelduur</div><div class="lead">Spelers met KIND krijgen altijd kinderwoorden, ook op een ander niveau.</div>
-      <div class="seg-row"><div class="lab">Niveau van de woorden</div><div class="seg">
-        ${[['kind','Kinderen','Makkelijke, bekende woorden'],['gezin','Gezin','Voor iedereen, mix van makkelijk en wat lastiger'],['volwassen','Volwassenen','Meer uitdaging, ook abstracte woorden']].map(([k,t,d]) => `<button class="${SET.niveau===k?'sel':''}" data-niveau="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}
+      h = `<div class="h2 disp">Niveau en speelduur</div><div class="lead">Kinderen krijgen altijd woorden die bij hun leeftijd passen, ook op Heel moeilijk.</div>
+      <div class="seg-row"><div class="lab">Niveau van de woorden</div><div class="seg vijf">
+        ${NIVEAU.map(([k,t,d]) => `<button class="${SET.niveau===k?'sel':''}" data-niveau="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}
       </div></div>${duur}
       <div class="seg-row"><div class="lab">Tijd per beurt</div><div class="seg">
         ${[[45,'Snel'],[60,'Standaard'],[90,'Rustig']].map(([k,t]) => `<button class="${SET.tijd===k?'sel':''}" data-tijd="${k}"><b>${k} sec</b><small>${t}</small></button>`).join('')}
@@ -258,10 +265,10 @@ $('#setup').addEventListener('click', e => {
   else if(d.mode){ SET.mode=d.mode; SND.klik(); setup(); }
   else if(d.opt){ SET.opts[d.opt]=!SET.opts[d.opt]; SND.klik(); setup(); }
   else if(d.aantal){ SET.aantal=+d.aantal; SND.klik(); setup(); }
-  else if(d.skind!==undefined){ const p = SET.solo[+d.skind]; p.kind = !p.kind; setup(); }
+  else if(d.skind!==undefined){ kiesLeeftijd(SET.solo[+d.skind]); return; }
   else if(d.sdel!==undefined){ SET.solo.splice(+d.sdel,1); setup(); }
   else if(d.shuffle){ const i=+d.shuffle; const bezet=SET.teams.map(t=>t.naam); const vrij=NAMEN.filter(n=>!bezet.includes(n)); SET.teams[i].naam = vrij[rnd(vrij.length)]; setup(); }
-  else if(d.kind){ const [i,j]=d.kind.split('.').map(Number); SET.teams[i].spelers[j].kind=!SET.teams[i].spelers[j].kind; setup(); }
+  else if(d.kind){ const [i,j]=d.kind.split('.').map(Number); kiesLeeftijd(SET.teams[i].spelers[j]); return; }
   else if(d.del){ const [i,j]=d.del.split('.').map(Number); SET.teams[i].spelers.splice(j,1); setup(); }
   else if(d.niveau){ SET.niveau=d.niveau; setup(); }
   else if(d.duur){ SET.duur=d.duur; setup(); }
@@ -274,11 +281,24 @@ $('#setup').addEventListener('click', e => {
   else if('startspel' in d){ startSpel(); }
   bewaar();
 });
+/* leeftijd kiezen: klein venster met grote knoppen */
+let lftDoel = null;
+function kiesLeeftijd(p){
+  lftDoel = p; const kids = SET.mode==='kind';
+  $('#lft-titel').textContent = `Hoe oud is ${p.naam}?`;
+  $('#lft-keus').innerHTML = LFT.filter(x => !(kids && ['13','18'].includes(x[0]))).map(([k,t,d]) => `<button class="${lftVan(p)===k?'sel':''}" data-lft="${k}"><b>${k==='18'&&SET.mode==='ouderkind'?'Ouder':t}</b><small>${d}</small></button>`).join('');
+  modal('leeftijd');
+}
+$('#leeftijd').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.lft && lftDoel){ const k = b.dataset.lft; lftDoel.kind = k!=='18'; lftDoel.lft = k; SND.klik(); }
+  modal('leeftijd', false); lftDoel = null; bewaar(); setup();
+});
 $('#setup').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target, inp = f.querySelector('input'), n = inp.value.trim();
-  if('soloadd' in f.dataset){ if(!n || SET.solo.length>=8) return; SET.solo.push({naam:n.slice(0,16), kind:false}); bewaar(); setup(); const nf = document.querySelector('form[data-soloadd] input'); if(nf) nf.focus(); return; }
+  if('soloadd' in f.dataset){ if(!n || SET.solo.length>=8) return; SET.solo.push({naam:n.slice(0,16), kind:false, lft:'18'}); bewaar(); setup(); const nf = document.querySelector('form[data-soloadd] input'); if(nf) nf.focus(); return; }
   const i = +f.dataset.add;
-  if(!n) return; SET.teams[i].spelers.push({naam:n.slice(0,16), kind:SET.mode==='kind' || (SET.mode==='ouderkind' && SET.teams[i].spelers.some(p=>!p.kind) && !SET.teams[i].spelers.some(p=>p.kind))}); bewaar(); setup();
+  if(!n) return; { const kind = SET.mode==='kind' || (SET.mode==='ouderkind' && SET.teams[i].spelers.some(p=>!p.kind) && !SET.teams[i].spelers.some(p=>p.kind)); SET.teams[i].spelers.push({naam:n.slice(0,16), kind, lft: kind ? '7' : '18'}); } bewaar(); setup();
   const nf = document.querySelector(`form[data-add="${i}"] input`); if(nf) nf.focus();
 });
 $('#setup').addEventListener('input', e => { if(e.target.dataset.tnaam!==undefined){ SET.teams[+e.target.dataset.tnaam].naam = e.target.value; bewaar(); } });
@@ -327,19 +347,21 @@ function kaartSoort(){
   return v;
 }
 function ordenSpelers(lijst){
-  const sp = lijst.map(p=>({...p, kind: SET.mode==='kind' ? true : p.kind}));
+  const sp = lijst.map(p=>({...p, kind: SET.mode==='kind' ? true : p.kind, lft: SET.mode==='kind' && (!p.lft || +p.lft>=13) ? '7' : p.lft}));
   if(SET.mode!=='ouderkind') return sp;
   const k = sp.filter(p=>p.kind), o = sp.filter(p=>!p.kind), uit = [];
   while(k.length || o.length){ if(k.length) uit.push(k.shift()); if(o.length) uit.push(o.shift()); }
   return uit;
 }
-function tijdVoor(speler){ return S.variant==='ouderkind' ? (speler.kind ? 90 : 60) : S.tijd; }
-const metPlaatje = speler => S.variant==='kind' || ((S.variant==='ouderkind' || S.variant==='solo') && speler.kind);
+function tijdVoor(speler){ return S.variant==='ouderkind' ? (speler.kind && lftVan(speler)!=='13' ? 90 : 60) : S.tijd; }
+const metPlaatje = speler => speler.kind && ['4','7'].includes(lftVan(speler));
 function niveausVoor(speler){
-  if(S.variant==='kind') return [1];
-  if(S.variant==='ouderkind') return speler.kind ? [1] : [1,2];
-  if(speler.kind) return [1];
-  return {kind:[1], gezin:[1,2], volwassen:[2,3]}[S.niveau];
+  const spel = S.variant==='kind' ? [1,2] : S.variant==='ouderkind' ? [1,2] : (NIVEAU.find(x=>x[0]===S.niveau) || NIVEAU[2])[3];
+  const a = lftVan(speler);
+  if(a==='18') return S.variant==='kind' ? [1] : spel;
+  if(a==='13'){ const f = spel.filter(x=>x<=3); return f.length ? f : [2,3]; }
+  const kl = a==='10' ? [1,2] : [1], max = Math.max(...spel);
+  return kl.filter(x=>x<=max);
 }
 function trekWoord(soort, speler){
   const cat = soort==='iedereen' ? BASIS[rnd(4)] : soort;
@@ -357,11 +379,11 @@ function trekWoord(soort, speler){
 function bord(){
   stopKlok(); show('board'); sfeer('paars');
   const st = S.teams;
-  $('#b-pills').innerHTML = `<div class="pill glass">${VARIANT[S.variant].naam}</div><div class="pill glass">Ronde <b>${S.ronde}</b></div>${isKidVar(S.variant)?'':`<div class="pill glass">Niveau <b>${({kind:'Kinderen',gezin:'Gezin',volwassen:'Volwassenen'})[S.niveau]}</b></div>`}<button class="pill glass sq" data-menu aria-label="Menu" style="color:#fff;font-size:20px">☰</button>`;
+  $('#b-pills').innerHTML = `<div class="pill glass">${VARIANT[S.variant].naam}</div><div class="pill glass">Ronde <b>${S.ronde}</b></div>${isKidVar(S.variant)?'':`<div class="pill glass">Niveau <b>${NIVNAAM[S.niveau]}</b></div>`}<button class="pill glass sq" data-menu aria-label="Menu" style="color:#fff;font-size:20px">☰</button>`;
   tekenBord();
   // stand
   const volg = st.map((t,i)=>({t,i})).sort((a,b)=>b.t.pos-a.t.pos);
-  if(S.mode==='solo') $('#b-stand').innerHTML = volg.map(({t,i},n) => `<div class="team solo-t"><span class="rk">${n+1}</span><span class="orb" style="${orbStijl(t.kleur, i===S.cur?34:16)};width:30px;height:30px${i===S.cur?';outline:3px solid rgba(255,255,255,.18);outline-offset:3px':''}"></span><div class="nm" style="${i===S.cur?'color:#fff':''}">${esc(t.naam)}${t.spelers[0].kind?' <span class="kidtag">kind</span>':''}</div><div class="sc disp ${i===S.cur?'gtxt':''}">${t.pos}<small>${t.pos===1?'punt':'punten'}</small></div></div>`).join('');
+  if(S.mode==='solo') $('#b-stand').innerHTML = volg.map(({t,i},n) => `<div class="team solo-t"><span class="rk">${n+1}</span><span class="orb" style="${orbStijl(t.kleur, i===S.cur?34:16)};width:30px;height:30px${i===S.cur?';outline:3px solid rgba(255,255,255,.18);outline-offset:3px':''}"></span><div class="nm" style="${i===S.cur?'color:#fff':''}">${esc(t.naam)}${t.spelers[0].kind?` <span class="kidtag">${lftKort(t.spelers[0])}</span>`:''}</div><div class="sc disp ${i===S.cur?'gtxt':''}">${t.pos}<small>${t.pos===1?'punt':'punten'}</small></div></div>`).join('');
   else $('#b-stand').innerHTML = volg.map(({t,i}) => `<div class="team"><span class="orb" style="${orbStijl(i, i===S.cur?40:24)}${i===S.cur?';outline:3px solid rgba(255,255,255,.18);outline-offset:3px':''}"></span><div style="min-width:0"><div class="nm">${esc(t.naam)}</div><div class="pls">${t.spelers.map((p,j)=> (j===t.beurt%t.spelers.length && i===tekenaar().team) ? `<b style="color:#fff">${esc(p.naam)}</b>` : esc(p.naam)).join(' · ')}</div></div><div class="sc disp ${i===S.cur?'gtxt':''}">${Math.min(t.pos+1,S.L)}<small>van ${S.L}</small></div></div>`).join('');
   $('#b-legend').innerHTML = BASIS.filter(k => S.bord.includes(k)).map(k => `<div class="lg"><span class="lgi" style="color:${CATS[k].c[0]};border-color:${CATS[k].c[1]};box-shadow:0 0 14px -4px ${CATS[k].c[1]}">${catIc(k)}</span>${CATS[k].naam}</div>`).join('') +
     (S.mode==='klassiek' || (S.mode==='krabbel' && S.opts.iedereen) ? `<div class="lg"><span class="lgi" style="color:#fff;border-color:#E879F9;box-shadow:0 0 14px -4px #E879F9">${catIc('iedereen')}</span>${S.mode==='klassiek'?'Iedereen (★)':'Iedereen: na ronde'}</div>` : '');
@@ -382,7 +404,7 @@ function bord(){
     line = S.mode==='solo' ? `<span style="color:${kl.tekst}">${esc(tk.speler.naam)}</span> tekent, <span class="gtxt">iedereen raadt</span>` : `<span style="color:${kl.tekst}">${esc(tk.speler.naam)}</span> tekent ${soort==='iedereen' ? 'voor <span class="gtxt">iedereen</span>' : 'voor '+esc(tm.naam)}`;
     chips = `<span class="chip" style="color:#06060C;background:${catGrad(soort)}">${catIc(soort)} ${catNaam(soort)}${soort==='iedereen'?'':'-kaart'}</span>`;
     if(S.mode==='krabbel' && S.opts.pittig && !S.iedereenBeurt && !S.tiebreak) chips += `<button class="chip dare ${S.pittigGok?'on':''}" data-gok>${S.pittigGok?'✓ Pittig gekozen: +1 stap':'Durf je Pittig? +1 stap'}</button>`;
-    if(tk.speler.kind) chips += `<span class="chip" style="color:var(--ding);box-shadow:0 0 0 1px rgba(255,193,92,.5) inset">Kinderwoord</span>`;
+    if(tk.speler.kind) chips += `<span class="chip" style="color:var(--ding);box-shadow:0 0 0 1px rgba(255,193,92,.5) inset">Woord voor ${lftKort(tk.speler)}</span>`;
     knop = `<button class="btn" data-geef>Geef de iPad aan ${esc(tk.speler.naam)} →</button>`;
   }
   $('#b-next').innerHTML = `<div class="who"><small>${small}</small><div class="line disp">${line}</div><div class="chips">${chips}</div></div>${knop}`;
@@ -513,7 +535,7 @@ function vulKaart(open){
     card.innerHTML = `<div class="holo"></div><div class="lock"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="4.5" y="10.5" width="15" height="10"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><rect x="11" y="14.5" width="2" height="2" fill="#fff"/></svg></div><div class="dots">${'<i></i>'.repeat(7)}</div>`;
   } else {
     const lang = k.w.length > 16 ? (k.w.length > 22 ? 'xl' : 'l') : '';
-    card.innerHTML = `<div class="holo"></div><span class="cat-band" style="background:${catGrad(k.cat)}">${catIc(soort==='iedereen'?'iedereen':k.cat)} ${soort==='iedereen'?'Iedereen · '+CATS[k.cat].naam:CATS[k.cat].naam}</span>
+    card.innerHTML = `<div class="holo"></div><span class="cat-band" style="background:${catGrad(k.cat)}">${catIc(soort==='iedereen'?'iedereen':k.cat)} ${soort==='iedereen'?'Iedereen · '+CATS[k.cat].naam:CATS[k.cat].naam}${k.o?' · '+k.o:''}</span>
       ${k.pic && k.e ? `<div class="emo">${k.e}</div>` : ''}<div class="word disp ${lang} ${k.pic && k.e ? 'sm' : ''}">${esc(k.w)}</div><div class="hint">${k.a.length ? 'Ook goed: '+k.a.map(esc).join(' · ') : 'Laat los en het woord verdwijnt'}</div>`;
   }
   $('#sc-wissel').style.display = ui.wissel || (S.mode==='krabbel' && S.opts.wissel) || isKidVar(S.variant) || S.mode==='solo' ? '' : 'none';
@@ -553,8 +575,8 @@ function bouwKlok(){
   const kleur = (stealing||alle) ? ['#FFE6B0','#FFC15C','#FF5C8A'] : ['#B8FFE8','#3EF0B8','#5B9BFF'];
   ui.ringKleur = kleur;
   $('#ring').innerHTML = ringSvg(kleur) + `<div class="t"><b class="disp" id="secs" style="background:linear-gradient(180deg,#fff 30%,${kleur[0]});-webkit-background-clip:text;background-clip:text;color:transparent">${ui.tijd}</b><span>seconden</span></div>`;
-  const soortNaam = CATS[ui.kaart.cat].naam;
-  let head = `<div class="who">${esc(tk.speler.naam)} tekent · ${soortNaam}</div>`;
+  const soortNaam = CATS[ui.kaart.cat].naam + (ui.kaart.o ? ' · ' + ui.kaart.o : '');
+  let head = `<div class="who">${esc(tk.speler.naam)} tekent</div><div class="onderwerp" style="background:${catGrad(ui.kaart.cat)}">${catIc(ui.kaart.cat)} Onderwerp: ${soortNaam}</div>`;
   if(alle && S.mode==='solo') head += `<div class="tn disp gtxt">Iedereen raadt!</div><div class="rules">Wie het eerst het goede woord roept: tik op zijn naam.<br>Raden = <b>2 punten</b>, binnen 30 s <b>3</b>. ${esc(tk.speler.naam)} krijgt <b>1 punt</b>.</div>`;
   else if(alle) head += `<div class="tn disp gtxt">Iedereen raadt mee!</div><div class="rules">Wie het eerst het goede woord roept: tik dat team aan.${S.mode==='krabbel'?' Winnaar <b>+1 stap</b>, tekenaar-team ook <b>+1</b>.':' Dat team gooit en gaat verder.'}</div>`;
   else if(stealing) head += `<div class="tn disp" style="background:linear-gradient(120deg,#FFE0A3,#FFC15C 40%,#FF8A4C);-webkit-background-clip:text;background-clip:text;color:transparent">Iedereen mag stelen!</div><div class="rules">Wie het eerst het goede woord roept: tik dat team aan. Stelen = <b>1 stap</b>.</div>`;

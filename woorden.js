@@ -140,6 +140,69 @@ theezakje|thee|3
 koffiezetapparaat|koffiemachine|3
 koekenpan||3
 kapstok||2
+bliksemafleider||4
+scheepswrak||4
+broodrooster||4
+klapschaats||4
+reddingsboei||4
+schotelantenne||4
+vogelverschrikker||4
+handrem||4
+duikbril||4
+flessenpost||4
+slagboom||4
+prikkeldraad||4
+kettingzaag||4
+schuifdeur||4
+sneeuwketting||4
+schommelstoel||4
+windvaan|windwijzer|4
+brandblusser||4
+hondenfluitje||4
+kunstgebit|vals gebit|4
+stijgbeugel||4
+zwemvlies||4
+trekhaak||4
+rookmelder|brandmelder|4
+muizenval||4
+schuimspaan||4
+stoomwals||4
+roltrap||4
+postzegel||4
+puntenslijper||4
+waslijn||4
+knikkerbaan||4
+polsstok||4
+vingerhoed||4
+kruisboog||4
+platenspeler||4
+rad van fortuin||4
+reddingsvest|zwemvest|4
+verkeersdrempel||4
+kogelvrij vest||4
+zwarte doos|vluchtrecorder|5
+seismograaf||5
+automatische piloot||5
+vliegdekschip||5
+stuwdam||5
+luchtkussenvoertuig|hovercraft|5
+persluchtfles|duikfles|5
+prisma||5
+zonnewijzer||5
+periscoop||5
+schietstoel||5
+draaibrug||5
+onderwatercamera||5
+prothese|kunstledemaat|5
+stemvork||5
+watermerk||5
+stamboom||5
+slingeruurwerk|slingerklok|5
+caleidoscoop||5
+gevarendriehoek||5
+remschijf||5
+ruimtecapsule||5
+thermoskan|thermosfles|5
 `,
 dier: `
 kat|poes|1|🐱
@@ -264,6 +327,65 @@ postbode||2
 glazenwasser||3
 schoorsteenveger||3
 imker||3
+hamerhaai||4
+zwaardvis||4
+vogelbekdier||4
+stekelvarken||4
+zeekoe||4
+neushoornvogel||4
+heremietkreeft||4
+zeeduivel||4
+stokstaartje||4
+vliegende vis||4
+waterschildpad||4
+sneeuwuil||4
+zaagvis||4
+bidsprinkhaan||4
+naaktslak||4
+slangenbezweerder||4
+koorddanser|koorddanseres|4
+valkenier||4
+hoefsmid||4
+boswachter||4
+reddingswerker||4
+badmeester|badjuf|4
+verkeersregelaar||4
+portretschilder||4
+taxichauffeur||4
+harpist|harpiste|4
+poppenspeler||4
+buikspreker||4
+archeoloog||4
+bergbeklimmer|alpinist|4
+stuntman|stuntvrouw|4
+straaljagerpiloot||4
+veearts|dierenarts|4
+loodgieter||4
+slotenmaker||4
+goudsmid||4
+vogelspotter|vogelaar|4
+weerwolf||4
+centaur||4
+tandenfee||4
+wandelende tak||5
+bladsnijdermier||5
+schuttersvis||5
+brilbeer||5
+poetsvis||5
+geleidehond|blindengeleidehond|5
+postduif||5
+luchtverkeersleider|verkeersleider|5
+meteoroloog|weerkundige|5
+cartograaf|kaartenmaker|5
+sterrenkundige|astronoom|5
+paleontoloog||5
+landmeter||5
+paardenfluisteraar||5
+kunstrestaurator|restaurator|5
+geluidstechnicus||5
+marathonloper||5
+beschermengel||5
+tijdreiziger||5
 `,
 doen: `
 zwemmen||1|🏊
@@ -350,6 +472,71 @@ solliciteren|sollicitatiegesprek|3
 yoga doen|yoga|3
 fitnessen|sporten|3
 dagdromen||3
+achteruitrijden||4
+een band plakken|band plakken|4
+een tent opzetten|tent opzetten|4
+een knoop doorhakken|de knoop doorhakken|4
+een zeil hijsen|zeil hijsen|4
+een lek dichten||4
+een hond trainen|hond trainen|4
+een boom omhakken|boom omhakken|4
+een brug ophalen|brug openen|4
+een taart aansnijden|taart aansnijden|4
+een koe melken|koe melken;melken|4
+een paard zadelen|paard zadelen|4
+een schip dopen|schip dopen|4
+een kampvuur maken|kampvuur maken|4
+een koffer inpakken|koffer inpakken|4
+een muur behangen|behangen|4
+een foto ontwikkelen|foto ontwikkelen|4
+een bal koppen|koppen|4
+een ei splitsen|ei splitsen|4
+een fles ontkurken|ontkurken|4
+schoenveters strikken|veters strikken|4
+zaklopen||4
+touwtrekken||4
+hinkelen||4
+steltlopen||4
+schoonspringen||4
+polsstokhoogspringen||4
+blindemannetje spelen|blindemannetje|4
+schatgraven||4
+wadlopen||4
+tegen de stroom in roeien||4
+abseilen||4
+carpoolen||4
+overstappen||4
+voordringen||4
+spieken||4
+afluisteren||4
+smokkelen||4
+uitglijden||4
+slaapwandelen||4
+water naar de zee dragen|water naar zee dragen|5||uitdrukking
+de kat uit de boom kijken||5||uitdrukking
+met de deur in huis vallen||5||uitdrukking
+een oogje dichtknijpen||5||uitdrukking
+de kop in het zand steken|je kop in het zand steken|5||uitdrukking
+van een mug een olifant maken||5||uitdrukking
+de koe bij de horens vatten|de koe bij de hoorns vatten|5||uitdrukking
+door de mand vallen||5||uitdrukking
+op eieren lopen||5||uitdrukking
+olie op het vuur gooien||5||uitdrukking
+het roer omgooien||5||uitdrukking
+de boot missen||5||uitdrukking
+twee vliegen in één klap slaan|twee vliegen in één klap|5||uitdrukking
+iets door de vingers zien|door de vingers zien|5||uitdrukking
+iemand aan het lijntje houden|aan het lijntje houden|5||uitdrukking
+een speld in een hooiberg zoeken|een naald in een hooiberg zoeken|5||uitdrukking
+onder één hoedje spelen||5||uitdrukking
+de draad weer oppakken|de draad oppakken|5||uitdrukking
+een balletje opgooien||5||uitdrukking
+een gat in de lucht springen||5||uitdrukking
+met vuur spelen||5||uitdrukking
+alle zeilen bijzetten||5||uitdrukking
+de tijd doden||5||uitdrukking
+het ijs breken||5||uitdrukking
+achter het net vissen||5||uitdrukking
 `,
 plek: `
 strand||1|🏖️
@@ -422,6 +609,68 @@ discotheek|club|3
 wachtkamer||3
 bouwplaats||3
 après-ski|skihut|3
+boomhut||4
+waterput||4
+uitkijktoren||4
+rangeerterrein||4
+jachthaven||4
+scheepswerf||4
+vissersdorp||4
+marktplein||4
+kaasmarkt||4
+bloemenveiling||4
+openluchttheater||4
+concertzaal||4
+pashokje|paskamer|4
+verkeerstoren|controletoren|4
+bagageband||4
+grensovergang||4
+fietsenstalling||4
+parkeergarage||4
+spoorwegovergang|spoorovergang|4
+wegrestaurant||4
+berghut||4
+kabelbaan||4
+gletsjer||4
+koraalrif||4
+oase||4
+zandbank||4
+schiereiland||4
+boomgaard||4
+wijngaard||4
+rijstveld||4
+windpark|windmolenpark|4
+steengroeve||4
+zoutmijn||4
+sterrenwacht|observatorium|4
+doolhof|labyrint|4
+waterpark||4
+skatepark||4
+vogelreservaat||4
+evenaar|equator|5
+datumgrens|internationale datumgrens|5
+niemandsland||5
+oog van de storm|het oog van de storm|5
+epicentrum||5
+rivierdelta|delta|5
+waterscheiding||5
+diepzeetrog|oceaantrog|5
+kratermeer||5
+ondergrondse rivier||5
+atol|koraalatol|5
+archipel|eilandengroep|5
+boomgrens||5
+poolcirkel||5
+ruimtestation||5
+maanbasis||5
+lanceerplatform||5
+kerncentrale|atoomcentrale|5
+waterzuiveringsinstallatie|waterzuivering|5
+graancirkel||5
+archeologische vindplaats|opgravingsplaats|5
+spiegelpaleis|spiegeldoolhof|5
+vluchtheuvel||5
+verkeersknooppunt|knooppunt|5
 `,
 pittig: `
 zomer||1|🌞
@@ -474,5 +723,68 @@ haast||3
 luiheid||3
 afscheid||3
 prijsstijging||3
+hoogtevrees||4
+plankenkoorts||4
+heimwee||4
+liefdesverdriet||4
+eenzaamheid||4
+pech||4
+geluk bij een ongeluk||4||uitdrukking
+slapeloosheid||4
+nachtmerrie||4
+jetlag||4
+wagenziekte|reisziekte|4
+kippenvel||4
+zonnesteek||4
+hooikoorts||4
+geheugenverlies||4
+blind vertrouwen||4||uitdrukking
+evenwicht|balans|4
+tegenwind||4
+windstilte||4
+eb|laagwater|4
+vloed|hoogwater|4
+zonsverduistering|zonneeclips|4
+maansverduistering|maaneclips|4
+noorderlicht|poollicht|4
+poolnacht||4
+luchtspiegeling|fata morgana|4
+gezichtsbedrog|optische illusie|4
+echo||4
+stroomuitval|stroomstoring|4
+kortsluiting||4
+kettingbotsing||4
+spitsuur|spits|4
+wereldrecord||4
+gelijkspel||4
+buitenspel||4
+fotofinish||4
+ruilhandel||4
+koopjesjacht||4
+faalangst||4
+gewichtloosheid||5
+tijdsverschil||5
+oneindigheid||5
+eeuwige jeugd||5
+schijn bedriegt||5||uitdrukking
+stilte voor de storm|de stilte voor de storm|5||uitdrukking
+blinde vlek||5
+vicieuze cirkel||5
+domino-effect||5
+generatiekloof||5
+voedselketen||5
+kringloop van het water|waterkringloop|5
+fotosynthese||5
+evolutie||5
+natuurlijke selectie||5
+magnetisme||5
+geluidssnelheid|snelheid van het geluid|5
+lichtjaar||5
+broeikaseffect||5
+zeespiegelstijging|stijging van de zeespiegel|5
+koopkracht||5
+vraag en aanbod||5
+keuzestress||5
+uitstelgedrag||5
 `
 };

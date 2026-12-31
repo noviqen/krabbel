@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div id="bgfx"><div class="aurora" id="aurora"></div><div class="gridfx"></div><div class="grain"></div></div>
@@ -125,6 +125,10 @@
     <div class="h2 disp">Spel stoppen?</div><div class="lead">De stand gaat verloren.</div>
     <div class="confirm-row"><button class="ghost glass" data-nee>Nee, verder</button><button class="btn" data-ja>Ja, stoppen</button></div>
   </div></div>
+  <div class="modal" id="leeftijd"><div class="mbox glass lbox">
+    <div class="h2 disp" id="lft-titel">Hoe oud?</div><div class="lead">De woorden passen zich aan op de leeftijd.</div>
+    <div class="lft-list" id="lft-keus"></div>
+  </div></div>
   <div class="modal" id="rules"><div class="rbox glass">
     <button class="ghost glass rclose sq" data-dicht style="width:56px;height:56px;font-size:24px">×</button>
     <div class="h2 disp">Spelregels</div>
@@ -132,7 +136,7 @@
   </div></div>
 </div>
 
-<script src="woorden.js?v=2"></script>
-<script src="app.js?v=7"></script>
+<script src="woorden.js?v=3"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
