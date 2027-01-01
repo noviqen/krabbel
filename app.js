@@ -110,9 +110,23 @@ async function wakker(){ try{ if('wakeLock' in navigator && !lock){ lock = await
 document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible' && S) wakker(); });
 
 /* ---------- schalen ---------- */
+// Telefoon: eigen staande indeling (ontwerpbreedte 430, hoogte volgt het scherm). iPad/computer: vast 1366x1024.
+const TEL = Math.min(screen.width, screen.height) < 600;
+const TOESTEL = TEL ? 'telefoon' : 'iPad';
+if(TEL) document.documentElement.classList.add('phone');
 function schaal(){
-  const st = $('#stage'), s = Math.min(innerWidth/1366, innerHeight/1024);
-  st.style.transform = `translate(-50%,-50%) scale(${s})`;
+  const st = $('#stage');
+  if(!TEL){ const s = Math.min(innerWidth/1366, innerHeight/1024); st.style.transform = `translate(-50%,-50%) scale(${s})`; return; }
+  if(innerWidth > innerHeight) return;                       // liggend: draai-melding, niets herschalen
+  const a = document.activeElement;
+  if(a && a.tagName==='INPUT' && ui.telH) return;            // toetsenbord open: indeling laten staan
+  const s = innerWidth/430, H = innerHeight/s;
+  ui.telH = H;
+  const pr = document.createElement('div'); pr.style.cssText = 'position:fixed;top:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';
+  document.body.appendChild(pr); const cs = getComputedStyle(pr), sat = parseFloat(cs.paddingTop)/s || 0, sab = parseFloat(cs.paddingBottom)/s || 0; pr.remove();
+  const bs = Math.min(398/880, (H*0.34)/700);                // bord: zo breed als kan, hooguit ruim een derde van de hoogte
+  const ring = Math.max(220, Math.min(320, H*0.33));
+  st.style.cssText = `width:430px;height:${H}px;transform:translate(-50%,-50%) scale(${s});--sat:${Math.max(sat,10)}px;--sab:${Math.max(sab,0)}px;--bs:${bs};--bw:${880*bs}px;--bh:${700*bs}px;--ring:${ring}px`;
 }
 addEventListener('resize', schaal); addEventListener('orientationchange', () => setTimeout(schaal, 300));
 
@@ -173,7 +187,7 @@ function setup(stap){
   const nav = [['Spelvorm', V.naam], vm==='solo' ? ['Spelers', `${SET.solo.length} spelers`] : ['Teams', `${SET.aantal} teams`], [isKidVar(vm)?'Speelduur':'Niveau & tijd', s3]];
   $('#setup-nav').innerHTML = `<div class="lab" style="margin-bottom:8px">Nieuw spel</div>` + nav.map((n,i) =>
     `<button class="step ${st===i+1?'on':''} ${st>i+1?'done':''}" data-stap="${i+1}"><span class="n">${st>i+1?'✓':i+1}</span><span><div class="t">${n[0]}</div><div class="d">${esc(n[1])}</div></span></button>`).join('')
-    + `<div style="margin-top:auto" class="lab">Tip</div><div style="font-size:15px;color:var(--mute);margin-top:8px;line-height:1.45">Zet de iPad liggend op een standaard naast het whiteboard, met het geluid aan.</div>`;
+    + `<div style="margin-top:auto" class="lab">Tip</div><div style="font-size:15px;color:var(--mute);margin-top:8px;line-height:1.45">${TEL?'Leg de telefoon bij het whiteboard, met het geluid aan. Het scherm blijft aan.':'Zet de iPad liggend op een standaard naast het whiteboard, met het geluid aan.'}</div>`;
 
   let h = '';
   if(st===1){
@@ -405,7 +419,7 @@ function bord(){
     chips = `<span class="chip" style="color:#06060C;background:${catGrad(soort)}">${catIc(soort)} ${catNaam(soort)}${soort==='iedereen'?'':'-kaart'}</span>`;
     if(S.mode==='krabbel' && S.opts.pittig && !S.iedereenBeurt && !S.tiebreak) chips += `<button class="chip dare ${S.pittigGok?'on':''}" data-gok>${S.pittigGok?'✓ Pittig gekozen: +1 stap':'Durf je Pittig? +1 stap'}</button>`;
     if(tk.speler.kind) chips += `<span class="chip" style="color:var(--ding);box-shadow:0 0 0 1px rgba(255,193,92,.5) inset">Woord voor ${lftKort(tk.speler)}</span>`;
-    knop = `<button class="btn" data-geef>Geef de iPad aan ${esc(tk.speler.naam)} →</button>`;
+    knop = `<button class="btn" data-geef>Geef de ${TOESTEL} aan ${esc(tk.speler.naam)} →</button>`;
   }
   $('#b-next').innerHTML = `<div class="who"><small>${small}</small><div class="line disp">${line}</div><div class="chips">${chips}</div></div>${knop}`;
   bewaar();
@@ -816,7 +830,7 @@ $('#w-new').addEventListener('click', () => { S = null; bewaar(); SET.stap = 1; 
 function regels(){
   $('#rules-body').innerHTML = `
   <div><h3>Zo werkt een beurt</h3><ol>
-    <li>Het scherm zegt <b>wie er tekent</b>. Geef die speler de iPad.</li>
+    <li>Het scherm zegt <b>wie er tekent</b>. Geef die speler de ${TOESTEL}.</li>
     <li>Alleen de tekenaar <b>houdt de knop vast</b> en ziet het woord. Loslaten = weg.</li>
     <li>Tik <b>Start de tijd</b>, loop naar het whiteboard. Na 3-2-1 loopt de klok.</li>
     <li>Tekenen zonder letters, cijfers of praten. Het team <b>raadt hardop</b>.</li>
@@ -859,6 +873,11 @@ $('#home-verder').addEventListener('click', () => { audio(); wakker(); if(S.fase
 $('#home-regels').addEventListener('click', () => regels());
 
 /* ---------- start ---------- */
+if(TEL){
+  $('.home-sub').textContent = 'Tekenen op het whiteboard. Raden in teams. Je telefoon houdt alles bij.';
+  $('.home-foot').textContent = '2 tot 4 teams · whiteboard + stiften';
+  $('#rotate').innerHTML = $('#rotate').innerHTML.replace('Draai je iPad','Draai je telefoon').replace('Krabbel speel je liggend','Op de telefoon speel je Krabbel rechtop');
+}
 laad(); schaal(); home();
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.__krabbel = { get S(){ return S; }, get SET(){ return SET; } };

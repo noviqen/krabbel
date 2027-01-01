@@ -383,3 +383,210 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .seg.vijf button{padding:12px 14px}
 .seg.vijf button b{font-size:16px;white-space:nowrap}
 .lbox{background:linear-gradient(160deg,#1E1838,#110E1D)!important;backdrop-filter:none!important}
+
+/* =====================================================================
+   TELEFOON: staand, ontwerpbreedte 430, hoogte = scherm (via JS)
+   ===================================================================== */
+.phone #rotate{display:none}
+@media (orientation:landscape){.phone #rotate{display:flex}}
+.phone #stage{--M:16px}
+.phone .btn{height:60px;padding:0 22px;font-size:18px;gap:10px}
+.phone .ghost{height:56px!important;padding:0 16px;font-size:16px!important}
+.phone .lab{font-size:11px}
+.phone .top{top:calc(var(--sat) + 8px);height:44px}
+.phone .logo{font-size:22px;gap:10px}
+.phone .mark{width:34px;height:34px}
+.phone .mark::before,.phone .mark::after{left:7px;width:20px;height:2.5px}
+.phone .mark::before{top:12px}.phone .mark::after{top:19px}
+.phone .pill{height:40px;padding:0 14px;font-size:14px}
+.phone .pills{gap:8px}
+.phone .pills .pill:first-child:not(:last-child){display:none}
+.phone .sq{width:46px}
+
+/* home */
+.phone .home-c{padding:0 24px}
+.phone .home-mark{width:92px;height:92px}
+.phone .home-mark::before,.phone .home-mark::after{left:19px;width:54px;height:5px}
+.phone .home-mark::before{top:33px}.phone .home-mark::after{top:52px}
+.phone .home-title{font-size:82px;margin-top:26px}
+.phone .home-sub{font-size:17px;line-height:1.4;margin-top:14px;max-width:340px}
+.phone .home-btns{flex-direction:column;align-self:stretch;gap:12px;margin-top:44px}
+.phone .home-btns .btn{height:68px;font-size:20px}
+.phone .home-foot{bottom:calc(var(--sab) + 18px);font-size:13px}
+
+/* instellen: stappen als balk bovenaan, inhoud scrolt */
+.phone .setup-nav{top:calc(var(--sat) + 64px);left:var(--M);right:var(--M);bottom:auto;width:auto;height:52px;padding:0 6px;flex-direction:row;align-items:stretch}
+.phone .setup-nav>.lab,.phone .setup-nav>div{display:none}
+.phone .step{flex:1;padding:0 6px;align-items:center;gap:8px;min-width:0}
+.phone .step+.step{border-top:0;border-left:1px solid var(--line)}
+.phone .step .n{width:26px;height:26px;font-size:12px}
+.phone .step .t{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phone .step>span:last-child{min-width:0}
+.phone .step .d{display:none}
+.phone .setup-main{left:var(--M);right:var(--M);top:calc(var(--sat) + 128px);bottom:calc(var(--sab) + 12px)}
+.phone .setup-body{inset:0 0 72px 0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:16px;overscroll-behavior:contain}
+.phone .setup-foot{height:60px;gap:10px}
+.phone .setup-foot .ghost{flex:none}
+.phone .setup-foot .btn{flex:1;min-width:0;padding:0 14px;font-size:16px;white-space:nowrap;overflow:hidden}
+.phone .h2{font-size:26px}
+.phone .lead{font-size:15px;line-height:1.4}
+.phone .vwrap{grid-template-columns:1fr;gap:12px;margin-top:16px}
+.phone .vlist{gap:8px}
+.phone .vlist .vrow{min-height:68px;padding:10px 14px;gap:12px}
+.phone .vrow .vic{width:42px;height:42px;font-size:21px}
+.phone .vrow .vt{font-size:16px}
+.phone .vrow .vd{font-size:13px}
+.phone .vrow .radio{width:24px;height:24px}
+.phone .vdet{padding:18px 18px}
+.phone .vdet .mt{font-size:21px}
+.phone .vul{font-size:14px}
+.phone .vul li::before{top:16px}
+.phone .opt{gap:14px}
+.phone .vdet .opt .ot{font-size:15px}.phone .vdet .opt .od{font-size:13px}
+.phone .tog{width:54px;height:30px}.phone .tog::after{width:22px;height:22px}
+.phone .on>.tog::after,.phone .tog.on::after{transform:translateX(24px)}
+.phone .vpics span{width:50px;height:50px;font-size:28px}
+.phone .count{margin-top:16px}
+.phone .count button{width:68px;height:52px;font-size:20px}
+.phone .teams{grid-template-columns:1fr;gap:12px;margin-top:16px}
+.phone .tcard{min-height:0;padding:16px}
+.phone .tname{font-size:19px;height:46px}
+.phone .dice-n{width:46px;height:46px}
+.phone .players{margin-top:12px}
+.phone .pl{height:40px;font-size:16px}
+.phone .addp{padding-top:12px}
+.phone .addp input{font-size:17px;height:46px}
+.phone .addp button{width:100px;height:46px;font-size:16px}
+.phone .solo-list{grid-template-columns:1fr;gap:8px;margin-top:16px}
+.phone .srow{height:60px}
+.phone .srow .sn{font-size:18px}
+.phone .srow-add{height:auto}
+.phone .seg-row{margin-top:20px}
+.phone .seg-row .lab{margin-bottom:8px}
+.phone .seg{gap:8px}
+.phone .seg button{height:auto!important;min-height:76px;padding:12px!important}
+.phone .seg button b{font-size:16px}
+.phone .seg button small{font-size:12px;line-height:1.3;margin-top:4px}
+.phone .seg.vijf{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.phone .seg.vijf button b{font-size:15px!important}
+.phone .seg.vijf button small{font-size:12px!important}
+.phone .seg-row.duo{grid-template-columns:1fr;gap:0}
+.phone .seg-row.duo>div+div{margin-top:20px}
+.phone .info{height:auto;min-height:76px;padding:12px}
+.phone .info b{font-size:15px}.phone .info small{font-size:12px}
+.phone #setup-body.dicht .seg-row{margin-top:20px}
+
+/* bord: baan bovenaan, stand eronder, beurt onderaan */
+.phone #board.on{display:flex;flex-direction:column;padding:calc(var(--sat) + 60px) var(--M) calc(var(--sab) + 12px);gap:10px}
+.phone #board .top{position:absolute}
+.phone .board{position:relative;left:auto;top:0!important;flex:none;width:880px;height:700px!important;transform:scale(var(--bs));transform-origin:0 0;
+  margin:0 0 calc(var(--bh) - 700px) calc((398px - var(--bw))/2)}
+.phone .side{position:relative;right:auto;top:auto;width:auto;height:auto;flex:1;min-height:0;padding:10px 16px 12px;overflow:hidden}
+.phone #b-stand{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.phone .side>.lab:first-child{display:none}
+.phone .side #b-stand{margin-top:0!important}
+.phone .side>div[style*="height:1px"],.phone .side>.lab,.phone #b-legend{display:none!important}
+.phone .team{padding:8px 0;gap:12px}
+.phone .team .orb{width:28px;height:28px}
+.phone .team .nm{font-size:16px;max-width:220px}
+.phone .team .pls{font-size:12px;max-width:220px}
+.phone .team .sc{font-size:20px}
+.phone .team .sc small{font-size:10px}
+.phone .solo-t{padding:6px 0!important}
+.phone .solo-t .nm{font-size:15px!important}
+.phone .solo-t .sc{font-size:18px!important}
+.phone .side-foot{margin-top:8px;flex:none}
+.phone .side-foot .ghost{height:44px!important;font-size:14px!important}
+.phone .next{position:relative;left:auto;right:auto;bottom:auto;height:auto;flex:none;flex-wrap:wrap;padding:16px;gap:12px 14px}
+.phone .avatar{width:54px;height:54px;font-size:24px}
+.phone .next .who small{font-size:11px;letter-spacing:.14em;margin-bottom:4px}
+.phone .next .who .line{font-size:18px;white-space:normal;line-height:1.2}
+.phone .next .chips{flex-wrap:wrap;gap:6px;margin-top:8px}
+.phone .chip{height:32px;padding:0 10px;font-size:13px}
+.phone .chip svg{width:14px;height:14px}
+.phone .next .btn{width:100%;flex:none}
+.phone .toast{top:38%;padding:18px 24px;font-size:24px;max-width:398px;white-space:normal;text-align:center}
+.phone .die{width:150px;height:150px;padding:20px}
+.phone .die i{width:24px;height:24px}
+.phone .dice-txt{top:calc(50% + 110px);font-size:24px}
+
+/* geheim woord */
+.phone .back-x{top:calc(var(--sat) + 8px);height:44px!important;font-size:15px!important}
+.phone .center{padding:calc(var(--sat) + 56px) var(--M) calc(var(--sab) + 16px)}
+.phone .kicker{font-size:13px;letter-spacing:.24em}
+.phone .big{font-size:34px;margin:10px 0 8px}
+.phone .sub{font-size:15px}
+.phone .card{width:100%;height:min(260px,32vh);min-height:210px;margin:24px 0 18px;padding:0 18px}
+.phone .lock{width:84px;height:84px}
+.phone .lock svg{width:38px;height:38px}
+.phone .cat-band{height:34px;padding:0 12px;font-size:11px;letter-spacing:.14em;gap:6px;max-width:100%;white-space:nowrap;overflow:hidden}
+.phone .word{font-size:38px;margin-top:16px}
+.phone .word.l{font-size:30px}.phone .word.xl{font-size:25px}
+.phone .word.sm{font-size:30px;margin-top:8px}
+.phone .emo{font-size:64px;margin-top:10px}
+.phone .hint{font-size:14px;margin-top:12px}
+.phone .hold{width:100%;height:84px;font-size:19px}
+.phone .after{width:100%;gap:10px;margin-top:10px}
+.phone .after .ghost,.phone .after .btn{height:64px!important}
+
+/* aftellen */
+.phone .count3 b{font-size:210px}
+.phone .count3 small{bottom:calc(var(--sab) + 90px);font-size:19px}
+
+/* klok: ring bovenaan, knoppen eronder */
+.phone .clock{left:0;right:0;width:auto;top:calc(var(--sat) + 10px);bottom:auto;height:var(--ring)}
+.phone .ring{width:var(--ring);height:var(--ring)}
+.phone .ring .t b{font-size:calc(var(--ring) * .33)}
+.phone .ring .t span{font-size:11px;margin-top:8px}
+.phone .panel{left:var(--M);right:var(--M);top:calc(var(--sat) + var(--ring) + 20px);bottom:calc(var(--sab) + 12px);width:auto}
+.phone .panel .head{padding:14px 16px}
+.phone .panel .who{font-size:11px}
+.phone .onderwerp{font-size:15px;padding:7px 12px;margin-top:8px;gap:8px}
+.phone .onderwerp svg{width:17px;height:17px}
+.phone .panel .tn{font-size:23px;margin-top:8px}
+.phone .panel .mini{display:none}
+.phone .rules{font-size:13px;margin-top:8px;line-height:1.4}
+.phone .yes{height:auto;flex:1;min-height:90px;max-height:170px;margin-top:12px;font-size:32px}
+.phone .row{gap:8px;margin-top:10px}
+.phone .row .ghost{font-size:15px!important;padding:0 6px}
+.phone .steal{margin-top:12px;gap:8px;flex:1;min-height:0;grid-auto-rows:1fr}
+.phone .tb,.phone .steal.n2 .tb,.phone .steal.n3 .tb,.phone .steal.many .tb{height:auto;min-height:60px;font-size:16px}
+.phone .tb small{font-size:11px}
+
+/* uitslag + winnaar */
+.phone .res-c,.phone .win-c{padding:calc(var(--sat) + 20px) 24px calc(var(--sab) + 20px)}
+.phone .res-big{font-size:60px}
+.phone .res-steps{font-size:26px;margin-top:16px}
+.phone #r-steps[style*="font-size"]{font-size:22px!important}
+.phone .res-word{font-size:17px;margin-top:30px}
+.phone .res-word b{font-size:30px}
+.phone .res-btns{flex-direction:column;align-self:stretch;gap:10px;margin-top:40px}
+.phone .res-btns .btn{height:68px;font-size:20px}
+.phone .late{font-size:15px;gap:8px}
+.phone .late button{height:44px;font-size:15px}
+.phone .trophy{width:100px;height:100px}
+.phone .trophy svg{width:48px;height:48px}
+.phone .win-t{font-size:46px;margin-top:20px}
+.phone .rank{width:100%;margin-top:26px;padding:6px 18px}
+.phone .rank .r{font-size:17px;padding:11px 0;gap:12px}
+.phone .rank .r em{font-size:14px}
+
+/* vensters */
+.phone .modal{padding:calc(var(--sat) + 10px) var(--M) calc(var(--sab) + 10px)}
+.phone .mbox{width:100%;padding:24px}
+.phone .mbox,.phone .rbox{background:linear-gradient(160deg,#1E1838,#110E1D)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.phone .mbox .h2{font-size:26px}
+.phone .mlist{gap:8px;margin-top:20px}
+.phone .mlist .ghost{height:58px!important;font-size:15px!important;text-align:left}
+.phone .confirm-row{gap:8px;margin-top:20px}
+.phone .confirm-row .btn{height:56px;font-size:16px;padding:0 12px}
+.phone .lbox{width:100%}
+.phone .lft-list{gap:8px;margin-top:18px}
+.phone .lft-list button{height:58px;padding:0 16px}
+.phone .lft-list button b{font-size:16px}
+.phone .lft-list button small{font-size:12px}
+.phone .rbox{width:100%;height:100%;padding:24px 20px}
+.phone .rclose{right:12px;top:12px;width:46px!important;height:46px!important}
+.phone .rcols{grid-template-columns:1fr;gap:24px;margin-top:16px}
+.phone .rcols h3{font-size:18px}
+.phone .rcols ol,.phone .rcols ul{font-size:15px}
