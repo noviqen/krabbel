@@ -917,3 +917,36 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 #home .home-menu i{display:block;width:26px;height:2px;background:#fff}
 .phone #home .home-menu{gap:5px}
 .phone #home .home-menu i{width:18px}
+
+/* ---------- TELEFOON: beginscherm past altijd ---------- */
+.phone .home-c{justify-content:flex-start;padding:calc(var(--sat) + 58px) 24px calc(var(--sab) + 44px);overflow-y:auto}
+.phone .home-c>:first-child{margin-top:auto}
+.phone .home-c>:last-child{margin-bottom:auto}
+.phone .home-btns .btn{order:0}
+.phone .home-btns #home-verder{order:1}
+.phone .home-btns #home-nieuw,.phone .home-btns #home-regels{order:2}
+.phone #home.laag .home-steps{display:none}
+.phone #home.laag .home-mark{width:56px;height:56px}
+.phone #home.krap .home-sub{display:none}
+.phone #home.krap .home-title{font-size:54px}
+.phone #home.krap .home-hook{font-size:17px;margin-top:14px}
+.home-btns #home-verder{order:1}
+.home-btns #home-regels{order:2}
+/* telefoon: stand compacter (spelersnamen alleen bij het team dat tekent) */
+.phone .team{padding:6px 0}
+.phone .team:not(:has(.pls b)) .pls{display:none}
+.phone .side-foot .ghost{height:40px!important}
+/* telefoon: winnaarsscherm op een laag scherm */
+.phone #winner.krap .trophy{width:64px;height:64px}
+.phone #winner.krap .trophy svg{width:32px;height:32px}
+.phone #winner.krap .win-t{font-size:34px!important;margin-top:10px}
+.phone #winner.krap .win-info{margin-top:14px;gap:8px}
+.phone #winner.krap .rank .r{padding:7px 0;font-size:15px}
+.phone #winner.krap .pz{padding:7px 12px}
+.phone #winner.krap .pz b{font-size:13.5px}
+.phone #winner.krap .res-btns{margin-top:14px;gap:8px}
+.phone #winner.krap .res-btns .btn{height:54px}
+.phone #winner.krap .res-btns .ghost{height:48px!important}
+.hamb{flex-direction:column;gap:5px}
+.hamb i{display:block;width:20px;height:2px;background:#fff}
+.phone .hamb{gap:4px}.phone .hamb i{width:16px}

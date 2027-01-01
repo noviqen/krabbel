@@ -139,6 +139,7 @@ document.addEventListener('visibilitychange', () => { if(document.visibilityStat
 const TEL = Math.min(screen.width, screen.height) < 600;
 let TOESTEL;
 if(TEL) document.documentElement.classList.add('phone');
+const PC = !TEL && !(navigator.maxTouchPoints > 0);   // computer zonder aanraakscherm
 function schaal(){
   const st = $('#stage');
   if(!TEL){ const s = Math.min(innerWidth/1366, innerHeight/1024); st.style.transform = `translate(-50%,-50%) scale(${s})`; return; }
@@ -151,12 +152,17 @@ function schaal(){
   document.body.appendChild(pr); const cs = getComputedStyle(pr), sat = parseFloat(cs.paddingTop)/s || 0, sab = parseFloat(cs.paddingBottom)/s || 0; pr.remove();
   // Safari (iOS 26) vervaagt de strook onder de statusbalk: knoppen daar net onder zetten. Als app op het beginscherm is dat niet nodig.
   const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  const rand = sat > 20 && !app ? 16 : 0;
+  // Safari (iOS 26) legt de pagina onder de statusbalk en vervaagt die strook; soms meldt hij daarbij geen inzet.
+  let top = sat;
+  if(!app){
+    if(sat > 20) top = sat + 28;
+    else if(innerHeight >= screen.height - 90) top = 54 + 28;   // pagina loopt onder de statusbalk door
+  }
   const bs = Math.min(398/880, (H*0.34)/700);                // bord: zo breed als kan, hooguit ruim een derde van de hoogte
   const ring = Math.max(220, Math.min(320, H*0.33));
-  st.style.cssText = `width:430px;height:${H}px;transform:translate(-50%,-50%) scale(${s});--sat:${Math.max(sat+rand,10)}px;--sab:${Math.max(sab,0)}px;--bs:${bs};--bw:${880*bs}px;--bh:${700*bs}px;--ring:${ring}px`;
+  st.style.cssText = `position:fixed;top:0;transform-origin:top center;width:430px;height:${H}px;transform:translateX(-50%) scale(${s});--sat:${Math.max(top,10)}px;--sab:${Math.max(sab,0)}px;--bs:${bs};--bw:${880*bs}px;--bh:${700*bs}px;--ring:${ring}px`;
 }
-addEventListener('resize', schaal); addEventListener('orientationchange', () => setTimeout(schaal, 300));
+addEventListener('resize', () => { schaal(); if($('#home').classList.contains('on')) pasHome(); }); addEventListener('orientationchange', () => setTimeout(schaal, 300));
 
 /* ---------- achtergrond ---------- */
 const SFEER = {
@@ -186,6 +192,16 @@ function modal(id, on=true){ $('#'+id).classList.toggle('on', on); }
 function home(){
   stopKlok(); sfeer('paars'); show('home');
   $('#home-verder').style.display = (S && !S.klaar) ? '' : 'none';
+  pasHome();
+}
+// telefoon: past het beginscherm niet, laat dan eerst de drie stapjes en daarna de uitleg weg
+function pasHome(){
+  if(!TEL) return;
+  const h = $('#home'), c = $('.home-c');
+  h.classList.remove('laag','krap');
+  const vol = () => c.scrollHeight > c.clientHeight + 1;
+  if(vol()) h.classList.add('laag');
+  if(vol()) h.classList.add('krap');
 }
 
 /* ================================================================
@@ -231,7 +247,7 @@ function setup(stap){
   const nav = [[tr('Spelvorm','Game mode'), V.naam], vm==='solo' ? [tr('Spelers','Players'), `${SET.solo.length} ${tr("spelers",SET.solo.length===1?"player":"players")}`] : ['Teams', `${SET.aantal} teams`], [isKidVar(vm)?tr('Speelduur','Game length'):tr('Niveau & tijd','Level & time'), s3]];
   $('#setup-nav').innerHTML = `<div class="lab" style="margin-bottom:8px">${tr('Nieuw spel','New game')}</div>` + nav.map((n,i) =>
     `<button class="step ${st===i+1?'on':''} ${st>i+1?'done':''}" data-stap="${i+1}"><span class="n">${st>i+1?'✓':i+1}</span><span><div class="t">${n[0]}</div><div class="d">${esc(n[1])}</div></span></button>`).join('')
-    + `<div style="margin-top:auto" class="lab">Tip</div><div style="font-size:15px;color:var(--mute);margin-top:8px;line-height:1.45">${TEL?tr('Leg de telefoon bij het whiteboard, met het geluid aan. Het scherm blijft aan.','Put the phone by the whiteboard with sound on. The screen stays on.'):tr('Zet de iPad liggend op een standaard naast het whiteboard, met het geluid aan.','Place the iPad sideways on a stand by the whiteboard with sound on.')}</div>`;
+    + `<div style="margin-top:auto" class="lab">Tip</div><div style="font-size:15px;color:var(--mute);margin-top:8px;line-height:1.45">${TEL?tr('Leg de telefoon bij het whiteboard, met het geluid aan. Het scherm blijft aan.','Put the phone by the whiteboard with sound on. The screen stays on.'):PC?tr('Zet de laptop naast het whiteboard, met het geluid aan.','Put the laptop by the whiteboard with sound on.'):tr('Zet de iPad liggend op een standaard naast het whiteboard, met het geluid aan.','Place the iPad sideways on a stand by the whiteboard with sound on.')}</div>`;
 
   let h = '';
   if(st===1){
@@ -455,7 +471,7 @@ function trekWoord(soort, speler){
 function bord(){
   stopKlok(); show('board'); sfeer('paars');
   const st = S.teams;
-  $('#b-pills').innerHTML = `<div class="pill glass">${VARIANT[S.variant].naam}</div><div class="pill glass">${tr('Ronde ','Round ')}<b>${S.ronde}</b></div>${isKidVar(S.variant)?'':`<div class="pill glass">${tr('Niveau ','Level ')}<b>${NIVNAAM[S.niveau]}</b></div>`}<button class="pill glass sq" data-menu aria-label="Menu" style="color:#fff;font-size:20px">☰</button>`;
+  $('#b-pills').innerHTML = `<div class="pill glass">${VARIANT[S.variant].naam}</div><div class="pill glass">${tr('Ronde ','Round ')}<b>${S.ronde}</b></div>${isKidVar(S.variant)?'':`<div class="pill glass">${tr('Niveau ','Level ')}<b>${NIVNAAM[S.niveau]}</b></div>`}<button class="pill glass sq hamb" data-menu aria-label="Menu"><i></i><i></i><i></i></button>`;
   tekenBord();
   // stand
   const volg = st.map((t,i)=>({t,i})).sort((a,b)=>b.t.pos-a.t.pos);
@@ -912,6 +928,7 @@ function winnaar(i){
   const pr = prijsjes();
   $('#w-prijs').innerHTML = pr.map(([ic,t,w]) => `<div class="pz glass"><span class="pzi">${ic}</span><span><small>${t}</small><b>${w}</b></span></div>`).join('');
   $('#w-prijs').style.display = pr.length ? '' : 'none';
+  if(TEL){ const w = $('#winner'), c = $('.win-c'); w.classList.remove('krap'); if(c.scrollHeight > c.clientHeight + 1) w.classList.add('krap'); }
   confetti();
 }
 function confetti(){
@@ -1058,7 +1075,8 @@ function kiesTaal(taal){
   SET.taal = taal;
   document.documentElement.lang = taal;
   document.title = tr('Doodle Panic – teken en raad','Doodle Panic – Draw and Guess');
-  TOESTEL = TEL ? tr('telefoon','phone') : 'iPad';
+  TOESTEL = TEL ? tr('telefoon','phone') : PC ? 'laptop' : 'iPad';
+  if(PC && !TEL) $('.home-foot span').textContent = tr('2 tot 10 teams · whiteboard + stiften','2 to 10 teams · whiteboard + markers');
   vertaalSpel();
   for(const team of SET.teams){
     if(team.naamIndex>=0) team.naam = namenVoor(taal)[team.naamIndex];
