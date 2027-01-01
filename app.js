@@ -155,11 +155,12 @@ function schaal(){
   // Safari (iOS 26) legt de pagina onder de statusbalk en vervaagt die strook; soms meldt hij daarbij geen inzet.
   let top = sat;
   if(!app){
-    if(sat > 20) top = sat + 28;
-    else if(innerHeight >= screen.height - 90) top = 54 + 28;   // pagina loopt onder de statusbalk door
+    if(sat > 20) top = sat + 24;
+    else if(innerHeight > screen.height * 0.85) top = 62 + 20;   // geen balk bovenin: pagina loopt onder de statusbalk door
   }
+  ui.meet = {iw:innerWidth, ih:innerHeight, sw:screen.width, sh:screen.height, sat:Math.round(sat*s), sab:Math.round(sab*s), app:!!app, top:Math.round(top), s:+s.toFixed(3)};
   const bs = Math.min(398/880, (H*0.34)/700);                // bord: zo breed als kan, hooguit ruim een derde van de hoogte
-  const ring = Math.max(220, Math.min(320, H*0.33));
+  const ring = Math.max(220, Math.min(340, H - Math.max(top,10) - sab - 420));   // klok zo groot als past; knoppen vullen de rest
   st.style.cssText = `position:fixed;top:0;transform-origin:top center;width:430px;height:${H}px;transform:translateX(-50%) scale(${s});--sat:${Math.max(top,10)}px;--sab:${Math.max(sab,0)}px;--bs:${bs};--bw:${880*bs}px;--bh:${700*bs}px;--ring:${ring}px`;
 }
 addEventListener('resize', () => { schaal(); if($('#home').classList.contains('on')) pasHome(); }); addEventListener('orientationchange', () => setTimeout(schaal, 300));
@@ -1116,6 +1117,11 @@ $('.taal').addEventListener('click', e => {
   if(b){ kiesTaal(b.dataset.taal); bewaar(); }
 });
 laad(); kiesTaal(SET.taal); schaal(); home();
+// meetscherm: doodlepanic.com/#meet
+function meet(){ const m = ui.meet || {}; let d = $('#meetbox'); if(!d){ d = document.createElement('div'); d.id='meetbox'; document.body.appendChild(d); }
+  d.style.cssText = 'position:fixed;left:12px;right:12px;top:45%;z-index:999;background:#fff;color:#000;font:600 16px/1.5 system-ui;padding:14px;white-space:pre-wrap';
+  d.textContent = `versie ${document.querySelector('script[src^="app.js"]').src.split('v=')[1]}\nscherm ${m.sw}×${m.sh}  pagina ${m.iw}×${m.ih}\nveilig boven ${m.sat}  onder ${m.sab}\napp ${m.app}  ruimte boven ${m.top}  schaal ${m.s}`; }
+if(location.hash==='#meet'){ meet(); addEventListener('resize', () => setTimeout(meet, 200)); }
 /* ---------- offline + updates ----------
    Nieuwe versie binnen? Dan meteen laden, maar alleen op het beginscherm (nooit midden in een potje).
    Een lopend spel staat in localStorage en blijft dus bewaard. */
