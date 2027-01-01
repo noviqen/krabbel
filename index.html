@@ -6,21 +6,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Krabbel">
+<meta name="apple-mobile-web-app-title" content="Doodle Panic">
 <meta name="theme-color" content="#06060C">
 <meta name="robots" content="noindex">
-<title>Krabbel</title>
+<title>Doodle Panic</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <div id="bgfx"><div class="aurora" id="aurora"></div><div class="gridfx"></div><div class="grain"></div></div>
-<div id="rotate"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><rect x="6" y="2" width="12" height="20"/><path d="M20 9a8 8 0 0 1 0 6M4 9a8 8 0 0 0 0 6"/></svg><b data-en="Rotate your iPad">Draai je iPad</b><span data-en="Play Krabbel in landscape">Krabbel speel je liggend</span></div>
+<div id="rotate"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><rect x="6" y="2" width="12" height="20"/><path d="M20 9a8 8 0 0 1 0 6M4 9a8 8 0 0 0 0 6"/></svg><b data-en="Rotate your iPad">Draai je iPad</b><span data-en="Play Doodle Panic in landscape">Doodle Panic speel je liggend</span></div>
 
 <div id="stage">
 
@@ -32,7 +32,7 @@
     </div>
     <div class="home-c">
       <div class="mark home-mark"></div>
-      <div class="home-title disp gtxt">krabbel</div>
+      <div class="home-title disp"><span class="gtxt">doodle</span><span class="panic">panic<i>!</i></span></div>
       <div class="home-sub" data-en="Draw on the whiteboard. Guess in teams. The iPad keeps score.">Tekenen op het whiteboard. Raden in teams. De iPad houdt alles bij.</div>
       <div class="home-btns">
         <button class="btn" id="home-nieuw" data-en="New game ▶">Nieuw spel ▶</button>
@@ -45,14 +45,14 @@
 
   <!-- INSTELLEN -->
   <section class="scr" id="setup">
-    <div class="top"><div class="logo disp"><div class="mark"></div>krabbel</div></div>
+    <div class="top"><div class="logo disp"><div class="mark"></div><span>doodle <b>panic</b></span></div></div>
     <nav class="setup-nav glass" id="setup-nav"></nav>
     <div class="setup-main"><div class="setup-body" id="setup-body"></div><div class="setup-foot" id="setup-foot"></div></div>
   </section>
 
   <!-- BORD -->
   <section class="scr" id="board">
-    <div class="top"><div class="logo disp"><div class="mark"></div>krabbel</div><div class="pills" id="b-pills"></div></div>
+    <div class="top"><div class="logo disp"><div class="mark"></div><span>doodle <b>panic</b></span></div><div class="pills" id="b-pills"></div></div>
     <div class="board" id="b-board"></div>
     <aside class="side glass">
       <div class="lab" data-en="Scores">Stand</div>
@@ -140,8 +140,8 @@
   </div></div>
 </div>
 
-<script src="woorden.js?v=4"></script>
-<script src="woorden-en.js?v=2"></script>
-<script src="app.js?v=11"></script>
+<script src="woorden.js?v=5"></script>
+<script src="woorden-en.js?v=3"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

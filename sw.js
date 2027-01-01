@@ -1,5 +1,5 @@
-const V='krabbel-12';
-const FILES=['./','index.html','style.css?v=11','app.js?v=11','woorden.js?v=4','woorden-en.js?v=2','manifest.json','icon-192.png','icon-180.png'];
+const V='doodlepanic-1';
+const FILES=['./','index.html','style.css?v=12','app.js?v=12','woorden.js?v=5','woorden-en.js?v=3','manifest.json','icon-192.png','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

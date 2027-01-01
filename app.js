@@ -1,4 +1,4 @@
-/* Krabbel — teken-en-raadspel voor whiteboard + iPad */
+/* Doodle Panic (voorheen Krabbel) — teken-en-raadspel voor whiteboard + iPad */
 (() => {
 'use strict';
 const $ = (q, el = document) => el.querySelector(q);
@@ -205,7 +205,7 @@ function vertaalSpel(){
   VARIANT = {
     klassiek: {naam:tr('Klassiek','Classic'), kort:tr('De bekende regels, met dobbelsteen','Familiar rules with a die'), engine:'klassiek', finale:true,
       regels:[tr('Het vakje waar je pion staat bepaalt de soort kaart','Your square sets the card type'),tr('Geraden? Gooi de dobbelsteen en teken meteen weer (of kies: om de beurt)','Got it? Roll and draw again (or choose to take turns)'),tr('Dobbelsteen 1 – 3 of 1 – 6, jij kiest','Choose a die with 1 – 3 or 1 – 6'),tr('Niet geraden: het volgende team is aan de beurt','Missed it? The next team plays'),tr('Sterrenvakje: alle teams raden mee','Star square? All teams guess'),tr('Op de finish nog één woord raden om te winnen','Guess one last word at the finish to win')]},
-    krabbel: {naam:tr('Krabbel-regels','Krabbel rules'), kort:tr('Nieuwe regels, jij kiest wat meedoet','Mix and match the rules'), engine:'krabbel', finale:false,
+    krabbel: {naam:tr('Panic-regels','Panic rules'), kort:tr('Nieuwe regels, jij kiest wat meedoet','Mix and match the rules'), engine:'krabbel', finale:false,
       regels:[tr('Geen dobbelsteen: geraden = vooruit','Skip the die. Guess right to move ahead'),tr('Om de beurt, iedereen tekent even vaak','Take turns so everyone draws equally often'),tr('Wie na de ronde het verst voorbij de finish is, wint','Furthest past the finish at the end of the round wins')]},
     kind: {naam:tr('Kinderen','Kids'), kort:tr('Woord mét plaatje, meer tijd, simpel','Easy words, pictures and more time'), engine:'klassiek', finale:false,
       regels:[tr('Bij elk woord een plaatje: ook voor kinderen die nog niet lezen','Every word has a picture for kids who can’t read yet'),tr('Alleen makkelijke, bekende woorden','Easy, familiar words only'),tr('Meer tijd per beurt (standaard 90 seconden)','Longer turns (90 seconds by default)'),tr('Geraden? Gooi de dobbelsteen (1 – 3), dan is het volgende team','Got it? Roll (1 – 3), then pass to the next team'),tr('Om de beurt: niemand zit lang te wachten','Take turns so no one waits long'),tr('Wie als eerste bij de finish is, wint','First to the finish wins'),tr('Geen Pittig-kaarten, niemand kan stelen','No Tricky cards or stealing'),tr('Eén keer per beurt mag je een ander woord kiezen','Swap one word per turn')]},
@@ -275,7 +275,7 @@ function setup(stap){
         ${[[60,tr('Vlot','Quick')],[90,tr('Standaard','Standard')],[120,tr('Rustig, voor de kleintjes','Slow, for little ones')]].map(([k,t]) => `<button class="${SET.tijdK===k?'sel':''}" data-tijdk="${k}"><b>${k} sec</b><small>${t}</small></button>`).join('')}
       </div></div>`;
     } else if(vm==='ouderkind'){
-      h = `<div class="h2 disp">${tr('Speelduur','Game length')}</div><div class="lead">${tr('De woorden en de tijd regelt Krabbel zelf, passend bij wie er tekent.','Krabbel sets the words and time for whoever is drawing.')}</div>${duur}
+      h = `<div class="h2 disp">${tr('Speelduur','Game length')}</div><div class="lead">${tr('De woorden en de tijd regelt Doodle Panic zelf, passend bij wie er tekent.','Doodle Panic sets the words and time for whoever is drawing.')}</div>${duur}
       <div class="seg-row"><div class="lab">${tr('Zo is het verdeeld','How it works')}</div><div class="seg">
         <div class="info glass"><b>${tr('🧸 Kind tekent','🧸 Child draws')}</b><small>${tr('Makkelijk woord mét plaatje · 90 seconden','Easy word with a picture · 90 seconds')}</small></div>
         <div class="info glass"><b>${tr('Ouder tekent','Parent draws')}</b><small>${tr('Iets lastiger, wel te raden voor een kind · 60 seconden','Harder, but a child can guess it · 60 seconds')}</small></div>
@@ -909,7 +909,7 @@ function regels(){
     <li><b>Missed it</b>? The next team plays.</li>
     <li><b>★ square</b>: all teams guess. The first team to get it right takes the turn and rolls.</li>
     <li>At the <b>finish</b>, guess one more word to win.</li></ul>
-  <h3 style="margin-top:22px">Krabbel rules</h3><ul>
+  <h3 style="margin-top:22px">Panic rules</h3><ul>
     <li>Play without a die. Guess right to move ahead, then pass to the next team.</li>
     ${opties}
     <li>When a team reaches the finish, complete the round. The team furthest ahead wins. If tied, play a deciding card.</li></ul></div>` : `
@@ -931,7 +931,7 @@ function regels(){
     <li><b>Niet geraden</b>: het volgende team is aan de beurt.</li>
     <li><b>★-vakje</b>: alle teams raden. Wie het heeft, krijgt de beurt en gooit.</li>
     <li>Op de <b>finish</b> moet je nog één woord raden om te winnen.</li></ul>
-  <h3 style="margin-top:22px">Krabbel-regels</h3><ul>
+  <h3 style="margin-top:22px">Panic-regels</h3><ul>
     <li>Geen dobbelsteen: geraden = vooruit, en het volgende team is aan de beurt.</li>
     ${opties}
     <li>Bereikt een team de finish, dan wordt de ronde afgemaakt. Wie dan het verst is, wint. Gelijk? Beslissende kaart.</li></ul></div>`;
@@ -961,7 +961,7 @@ const vasteTeksten = [...document.querySelectorAll('[data-en]')].map(el => [el, 
 function kiesTaal(taal){
   SET.taal = taal;
   document.documentElement.lang = taal;
-  document.title = tr('Krabbel','Krabbel – Draw and Guess');
+  document.title = tr('Doodle Panic – teken en raad','Doodle Panic – Draw and Guess');
   TOESTEL = TEL ? tr('telefoon','phone') : 'iPad';
   vertaalSpel();
   for(const team of SET.teams){
@@ -972,7 +972,7 @@ function kiesTaal(taal){
     $('.home-sub').textContent = tr('Tekenen op het whiteboard. Raden in teams. Je telefoon houdt alles bij.','Draw on the whiteboard. Guess in teams. Your phone keeps score.');
     $('.home-foot').textContent = tr('2 tot 10 teams · whiteboard + stiften','2 to 10 teams · whiteboard + markers');
     $('#rotate b').textContent = tr('Draai je telefoon','Rotate your phone');
-    $('#rotate span').textContent = tr('Op de telefoon speel je Krabbel rechtop','Play Krabbel in portrait on your phone');
+    $('#rotate span').textContent = tr('Op de telefoon speel je Doodle Panic rechtop','Play Doodle Panic in portrait on your phone');
   }
   $('.taal').setAttribute('aria-label', tr('Taal','Language'));
   document.querySelectorAll('[data-taal]').forEach(b => {

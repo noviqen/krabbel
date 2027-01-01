@@ -1,4 +1,4 @@
-/* Krabbel: English word list. Format: word|also ok;synonym|level|emoji|topic */
+/* Doodle Panic: English word list. Format: word|also ok;synonym|level|emoji|topic */
 window.WOORDEN_EN = {
 ding:`
 bike|bicycle|1|🚲
@@ -547,6 +547,392 @@ mud|muddy earth|1
 icicle||2
 fossil||3
 red card||3
+sandwich||1|🥪
+hot dog|hotdog|1|🌭
+pancakes|pancake|1|🥞
+cupcake|fairy cake|1|🧁
+pie||1|🥧
+butter|block of butter;stick of butter|2|🧈
+bacon||1|🥓
+chicken leg|chicken drumstick;drumstick|1|🍗
+spaghetti||1|🍝
+taco||1|🌮
+blueberries|blueberry|2|🫐
+onion||1|🧅
+garlic|garlic bulb;bulb of garlic|2|🧄
+peas|pea;pea pod;peas in a pod|1|🫛
+avocado||2|🥑
+salad|green salad|2|🥗
+melon|cantaloupe;honeydew melon|2|🍈
+chilli|chili;chilli pepper;chili pepper|2|🌶️
+juice box|juice carton|1|🧃
+ice cube|ice|1|🧊
+baby bottle|feeding bottle|1|🍼
+bowl||1|🥣
+chopsticks|chop sticks|2|🥢
+radio||1|📻
+water drop|drop of water;droplet;raindrop|1|💧
+bagel||2|🥯
+rice|bowl of rice|2|🍚
+baguette|French stick;French bread|2|🥖
+sunglasses|shades|1|🕶️
+ballet shoes|ballet slippers;pointe shoes|2|🩰
+high heel|high heels;high-heeled shoe|1|👠
+flip-flop|flip-flops;flip flops|1|🩴
+sun hat|sunhat|1|👒
+lipstick||1|💄
+mask|face mask;surgical mask|1|😷
+helmet|hard hat;safety helmet|1|⛑️
+basketball||1|🏀
+tennis ball||1|🎾
+baseball||1|⚾
+saw|hand saw;handsaw|1|🪚
+table tennis bat|ping-pong paddle;table tennis paddle;ping-pong bat|2|🏓
+boomerang||2|🪃
+sled|sledge;toboggan|1|🛷
+skis|ski|1|🎿
+screwdriver||2|🪛
+water pistol|water gun;squirt gun|1|🔫
+crayon||1|🖍️
+pen||1|🖊️
+paper clip|paperclip|2|📎
+shopping bags|shopping bag|1|🛍️
+money bag|bag of money;moneybag|2|💰
+coin|coins|2|🪙
+ticket|tickets|2|🎟️
+map|world map|2|🗺️
+globe|world globe|2|🌍
+computer|desktop computer;PC|1|🖥️
+police car|cop car;police cruiser|1|🚓
+van||1|🚐
+pickup truck|pickup;pick-up truck|2|🛻
+speedboat|speed boat;motorboat|2|🚤
+ship||1|🚢
+flying saucer|UFO;alien spaceship|1|🛸
+petrol pump|gas pump;fuel pump|2|⛽
+circus tent|big top|2|🎪
+Ferris wheel|big wheel;observation wheel|2|🎡
+roller coaster|rollercoaster|2|🎢
+merry-go-round|carousel;roundabout|2|🎠
+tooth|teeth|1|🦷
+eye||1|👁️
+ear||1|👂
+nose||1|👃
+mouth|lips|1|👄
+tongue||1|👅
+hand||1|✋
+foot||1|🦶
+leg||1|🦵
+brain||2|🧠
+planet|Saturn|1|🪐
+palm tree||1|🌴
+sunflower||1|🌻
+rose||1|🌹
+tulip||2|🌷
+clover|four-leaf clover;shamrock|2|🍀
+bouquet|bunch of flowers;bouquet of flowers|2|💐
+log|wood log;log of wood|2|🪵
+bubbles|bubble|1|🫧
+paw prints|paw print|1|🐾
+footprints|footprint|1|👣
+knot|rope knot|3|🪢
+flute||2|🪈
+sandcastle|sand castle|2
+seesaw|teeter-totter;see-saw|2
+climbing frame|jungle gym|2
+bouncy castle|bounce house;jumping castle|2
+toy soldier||2
+building blocks|blocks|2
+sock puppet||2
+toy chest|toy box|2
+rubber duck|rubber ducky;rubber duckie;bath duck|2
+bubble wand|bubble blower|3
+fairy wand|magic wand|2
+wizard's hat|wizard hat|2
+pirate hat|pirate's hat|2
+eye patch|eyepatch|2
+treasure chest||2
+treasure map||2
+pirate ship||2
+mermaid tail|mermaid's tail|2
+fairy wings||2
+clown nose|red nose;clown's nose|2
+bow tie|bowtie|2
+apron||2
+dungarees|overalls;bib overalls|3
+waistcoat|vest|3
+jumper|sweater;pullover|2
+hoodie|hooded sweatshirt|2
+mittens|mitten|2
+earmuffs|ear muffs|2
+headband|hairband|2
+ponytail||2
+moustache|mustache|2
+beard||2
+eyebrow|eyebrows|2
+eyelashes|eyelash|2
+thumb||2
+elbow||2
+knee||2
+belly button|navel|2
+skeleton||2
+plait|braid|3
+haystack||2
+snowball||2
+puddle||2
+tree stump|stump|2
+branch|tree branch;limb|2
+roots|tree roots|2
+daisy||2
+dandelion||2
+pine tree|pine;fir tree|2
+hay bale|bale of hay|3
+honeycomb||3
+anthill|ant hill|3
+dog lead|leash;dog leash|2
+dog collar||2
+cat flap|cat door;pet door|3
+fish tank|aquarium|2
+fishing rod|fishing pole|2
+fishing net|fishnet;fish net|2
+dog bowl|dog food bowl|2
+saddle|horse saddle|2
+horse and cart|horse-drawn cart;horse and buggy|3
+rowboat|rowing boat|2
+raft||2
+camper van|campervan;motorhome;RV|2
+school bus||2
+double-decker bus|double-decker;double decker bus|2
+ice cream van|ice cream truck|2
+monster truck||2
+go-kart|go-cart;go kart;kart|3
+bumper car|dodgem;dodgems;bumper cars|3
+quad bike|ATV;four-wheeler;quad|3
+baseball bat||2
+baseball glove|baseball mitt|2
+cricket bat||3
+hockey stick||2
+rugby ball||2
+volleyball||2
+bowling pin|skittle;tenpin|2
+punchbag|punching bag;punch bag|2
+boxing glove|boxing gloves|2
+tent peg|tent stake|3
+campfire||2
+marshmallow|marshmallows|3
+sausage||2
+toast|slice of toast|2
+crisps|potato chips;potato crisps|2
+meatballs|meatball|2
+candy cane||2
+ice lolly|ice pop;ice block|2
+cauliflower||3
+cabbage|head of cabbage|3
+milkshake||2
+gingerbread man|gingerbread person;gingerbread cookie|2
+gingerbread house||2
+fortune cookie||3
+toffee apple|candy apple|3
+banana split||3
+sundae|ice cream sundae|3
+fruit salad|fruit cocktail|3
+sushi||3
+burrito||3
+steak||3
+ravioli||4
+lasagne|lasagna|4
+kebab|kabab;kabob;shish kebab|3
+cinnamon roll|cinnamon bun;cinnamon swirl|3
+raspberry|raspberries|4
+fig|figs|4
+leek|leeks|4
+pepper mill|pepper grinder|3
+ladle|soup ladle|3
+spatula|turner;fish slice|3
+tongs|kitchen tongs|3
+potato masher|masher|3
+tin opener|can opener|3
+bottle opener||3
+pizza cutter|pizza wheel|3
+ice cream scoop||3
+measuring jug|measuring cup|3
+blender||3
+food mixer|stand mixer;electric mixer;kitchen mixer|3
+toast rack|toast holder|4
+butter dish||3
+sugar bowl|sugar pot|4
+saucer||3
+wine glass|wineglass|2
+cafetière|French press;coffee press;cafetiere|4
+bunk beds|bunk bed|2
+cot|crib;baby bed|2
+high chair|highchair|2
+bib|baby bib|2
+dummy|pacifier;soother|2
+nappy|diaper|3
+baby monitor||4
+stair gate|baby gate;safety gate|3
+playpen|play pen|3
+bookshelf|bookcase;bookshelves;book shelf|2
+chest of drawers|dresser|3
+wardrobe|closet|3
+bedside table|nightstand;night table|3
+coffee table||3
+beanbag|beanbag chair;bean bag;bean bag chair|3
+footstool|footrest;foot stool|3
+desk|writing desk|2
+desk lamp|table lamp|2
+coat hook||3
+doormat|door mat|3
+keyhole|key hole|2
+door handle|doorknob;door knob|2
+light switch|light switch panel;switch|2
+plug socket|power socket;electrical outlet;wall socket|3
+electric plug|power plug;plug;electrical plug|2
+ceiling fan||2
+fireplace|fireplace hearth;hearth|2
+mantelpiece|mantel;mantelshelf;mantlepiece|4
+venetian blinds|blinds;window blinds|3
+shampoo|shampoo bottle|3
+toothpaste|tube of toothpaste;toothpaste tube|2
+dental floss|floss|3
+razor|shaving razor|2
+shaving foam|shaving cream|3
+nail clippers|nail clipper|3
+tweezers||3
+cotton bud|cotton swab;cotton tip|3
+hot-water bottle|hot water bottle|3
+bath mat||3
+stethoscope||3
+crutches|crutch|2
+walking stick|cane;walking cane|2
+plaster cast|cast;arm cast;leg cast|3
+first aid kit|first aid box;first-aid kit|2
+bandage||3
+syringe|injection;needle|2
+capsule|pill;medicine capsule|2
+microscope||3
+telescope||2
+test tube||3
+coral||3
+fishing hook|fish hook;fishhook|2
+bird feeder||3
+dog biscuit|dog treat|3
+rabbit hutch|hutch|3
+hamster wheel|exercise wheel|2
+scratching post|cat scratching post|3
+pet carrier|cat carrier;animal carrier;dog carrier|3
+dog bed||3
+stapler||3
+hole punch|hole puncher;paper punch|3
+clipboard|clip board|3
+drawing pin|thumbtack;pushpin;drawing tack|3
+fountain pen||4
+paint palette|artist's palette;palette;painting palette|3
+easel|artist's easel|3
+protractor||4
+set square|triangle ruler;triangular ruler|4
+abacus|counting frame|3
+bookmark|book mark|3
+scroll|parchment scroll|3
+quill|quill pen|4
+inkwell|ink pot;inkpot|4
+wax seal||4
+typewriter||3
+shredder|paper shredder|4
+filing cabinet|file cabinet|4
+noticeboard|bulletin board;notice board;pinboard|4
+megaphone|bullhorn|3
+walkie-talkie|two-way radio;walkie talkie|3
+radio aerial|antenna;radio antenna;aerial|4
+cassette tape|cassette;audio cassette|3
+vinyl record|record;vinyl;LP|3
+jukebox||4
+disco ball|mirror ball;glitter ball|3
+spotlight||4
+film reel|movie reel;reel of film|4
+clapperboard|film slate;clapboard;movie clapper|4
+tripod|camera tripod|3
+projector||4
+projection screen|projector screen|4
+webcam|web camera|3
+USB flash drive|USB stick;flash drive;thumb drive|3
+computer tower|PC tower|4
+router|Wi-Fi router;wireless router;internet router|4
+barcode|bar code|3
+vending machine|snack machine|3
+cash machine|ATM;cash dispenser;cashpoint|3
+cash register|till;register|3
+conveyor belt||4
+turnstile||4
+revolving door||4
+fire escape||4
+manhole cover||4
+drain grate|drain cover|4
+fire hydrant|hydrant|3
+electricity pylon|transmission tower;power pylon;pylon|4
+wind turbine|wind generator|3
+compost bin||4
+hedge trimmer||4
+pitchfork|hayfork;pitch fork|3
+garden gnome|gnome|3
+ball of wool|ball of yarn;knitting wool;yarn|3
+spool of thread|thread spool;cotton reel;reel of thread|4
+pincushion|pin cushion|3
+crochet hook||4
+embroidery hoop||4
+bowler hat|derby hat|4
+cufflinks|cuff links|4
+trouser braces|suspenders;braces|3
+shoehorn|shoe horn|4
+pocket watch|pocketwatch|3
+carabiner|karabiner;climbing clip|4
+crampons||5
+ice axe|ice ax|4
+chairlift|chair lift;ski lift|3
+snowshoe|snowshoes;snow shoe|4
+kayak paddle|double-bladed paddle;double paddle|4
+catamaran|twin-hulled boat|4
+mooring buoy|buoy|4
+ship's wheel|helm;ship wheel;boat steering wheel|3
+canal boat|narrowboat;narrow boat;canal barge|4
+paddle steamer|paddle wheeler;paddlewheel boat;paddleboat|4
+pedalo|pedal boat;pedalboat|4
+hang glider|hang-glider|3
+biplane|bi-plane|4
+airship|blimp;dirigible|3
+runway lights||5
+luggage trolley|baggage cart;luggage cart;baggage trolley|4
+baggage tag|luggage tag;suitcase tag|4
+boarding stairs|aircraft stairs;boarding steps;aircraft steps|4
+railway points|railroad switch;track switch;railway switch|5
+sleeper carriage|sleeping car;sleeper car;sleeping carriage|5
+bike stabilisers|training wheels;stabilisers;stabilizers|4
+spokes|wheel spokes;spoke|4
+hubcap|wheel cover;hub cap|4
+mudguard|fender;mud guard|4
+roof rack|car roof rack;luggage rack|4
+sunroof|sun roof;moonroof|4
+car jack|jack;vehicle jack|4
+dipstick|oil dipstick|5
+speedometer|speedo;speed gauge|4
+fuel gauge|petrol gauge;gas gauge|4
+dashboard|car dashboard;dash|4
+piston||5
+fireside bellows|bellows;fire bellows|4
+organ pipes|pipes of an organ|4
+double bass|upright bass;string bass;stand-up bass|4
+trombone slide||5
+drum pedal|bass drum pedal;kick pedal;kick drum pedal|5
+guitar pick|plectrum;pick|4
+ballet barre|barre|5
+trapeze|flying trapeze|4
+pommel horse||4
+parallel bars|gymnastics bars|4
+gymnastic rings|still rings;gymnastics rings;rings|4
+starting blocks|starting block|4
+high jump bar|high jump crossbar|4
+finish line tape|finishing tape;finish tape;finish ribbon|4
 `,
 dier:`
 cat|kitty;kitty cat|1|🐱
@@ -1026,6 +1412,326 @@ alchemist||5
 sphinx||4
 hydra|Lernaean Hydra|5
 twins|twin siblings|2
+boy|little boy|1|👦
+girl|little girl|1|👧
+man|grown man|1|👨
+woman|lady|1|👩
+grandpa|grandad;granddad;grandfather|1|👴
+dad|daddy;father;papa|1|👨‍👧
+mum|mom;mother;mummy|1|👩‍👦
+family||1|👨‍👩‍👧‍👦
+friends|best friends;pals|1|🧑‍🤝‍🧑
+couple|lovers|2|👩‍❤️‍👨
+groom|bridegroom|2|🤵
+prince||1|🤴
+Mrs Claus|Mrs. Claus;Mother Christmas|2|🤶
+devil|little devil|2|😈
+zombie||2|🧟
+supervillain|super villain;villain|3|🦹
+merman|male mermaid|3|🧜‍♂️
+ogre||3|👹
+goblin||3
+runner|jogger|1|🏃
+dancer||1|💃
+snowboarder||2|🏂
+horse rider|horseback rider;equestrian|2|🏇
+rower||2|🚣
+wrestler||2|🤼
+bald man|bald guy|2|👨‍🦲
+scientist||2|🧑‍🔬
+student|pupil;schoolchild;school kid|2|🧑‍🎓
+royal guard|palace guard;King's Guard;Queen's Guard|3|💂
+soldier|army soldier|2
+rock star|rockstar;rock singer|2|👨‍🎤
+wheelchair user|person in a wheelchair|2|🧑‍🦽
+baseball player|ballplayer|2
+rugby player||3
+badminton player||3
+table tennis player|ping-pong player;ping pong player|3
+volleyball player||3
+ice hockey player|ice-hockey player|2
+cricketer|cricket player|3
+bowler|tenpin bowler;ten-pin bowler|2
+American football player|gridiron player|3
+trumpet player|trumpeter|2
+saxophone player|saxophonist;sax player|3
+chess player||3
+factory worker||3|🧑‍🏭
+motorbike rider|motorcyclist;biker;motorcycle rider|2
+tractor driver||2
+ambulance driver||2
+helicopter pilot|chopper pilot|2
+fire engine driver|fire truck driver|3
+delivery driver|delivery van driver;delivery person;courier|3
+darts player|dart player|3
+canoeist|canoe paddler;canoer|3
+camper||2
+hiker|hillwalker;trekker|2
+snorkeller|snorkeler|2
+kite flyer|kite flier|2
+black cat||1|🐈‍⬛
+poodle||2|🐩
+ram|male sheep|2|🐏
+ox|oxen|3|🐂
+mammoth|woolly mammoth;wooly mammoth|2|🦣
+chipmunk||3|🐿️
+cricket||3|🦗
+cockroach|roach|2|🪳
+squid||2|🦑
+dodo|dodo bird|3|🦤
+blackbird|black bird|2|🐦‍⬛
+dove|white dove|2|🕊️
+blind person|person with a white cane|2|🧑‍🦯
+crying baby|baby crying|2
+kitten|baby cat|1|🐱
+puppy|pup;baby dog|1|🐶
+piglet|baby pig|1|🐷
+calf|baby cow;young cow|2|🐮
+foal|baby horse;young horse|2|🐴
+lamb|baby sheep|2|🐑
+lion cub|baby lion|2|🦁
+T. rex|Tyrannosaurus rex;T-rex;T rex|2|🦖
+brontosaurus||3|🦕
+tropical fish||2|🐠
+yoga teacher|yoga instructor|3|🧘
+racehorse|race horse;racing horse|2|🏇
+bearded man|man with a beard|2|🧔‍♂️
+pony||2|🐴
+birthday child|birthday boy;birthday girl;birthday kid|2
+duckling|baby duck|2
+goldfish||2
+Dalmatian|Dalmatian dog|2
+sausage dog|dachshund;wiener dog;weiner dog|2
+bulldog||2
+pug|pug dog|3
+Chihuahua|Chihuahua dog|3
+husky|Siberian husky|3
+sheepdog|sheep dog;herding dog|3
+police dog|K-9;K9;police canine|2
+sled dog|sledge dog|3
+guard dog|watchdog;watch dog|3
+tabby cat|tabby;striped cat|3
+lioness|female lion|3
+joey|baby kangaroo;kangaroo joey|2
+bear cub|baby bear|2
+fawn|baby deer;young deer|2
+seal pup|baby seal|2
+gosling|baby goose|3
+mountain goat||3
+Highland cow|Highland cattle;Scottish Highland cow;Highland coo|3
+crossing guard|school crossing patrol;lollipop lady;lollipop man|3
+pigeon||2
+cockatoo||3
+crane|crane bird|3
+barn owl||3
+lovebirds|love birds|3
+blue whale||3
+great white shark|great white;white shark|3
+whale shark||4
+manta ray|manta|3
+catfish|cat fish|3
+sea snail|marine snail|3
+clam||3
+sand dollar||4
+star-nosed mole|star nosed mole|4
+dung beetle||4
+queen bee|bee queen|3
+bedbug|bed bug|3
+millipede||3
+triceratops||3
+stegosaurus||3
+pterodactyl|pterosaur|3
+woolly rhino|woolly rhinoceros;wooly rhino|4
+sabre-toothed tiger|saber-toothed tiger;sabre-toothed cat;saber-toothed cat|3
+sea monster||2
+Loch Ness Monster|Nessie|3
+yeti|abominable snowman|3
+leprechaun||3
+fairy godmother|fairy godmother from Cinderella|3
+ghost hunter|ghost catcher|3
+caveman|cave man;cave person;cave dweller|2
+Viking||2
+gladiator|Roman gladiator|3
+samurai|samurai warrior|3
+pharaoh|Egyptian king;Egyptian pharaoh|3
+talking tree|tree that talks|3
+Humpty Dumpty|Humpty|3
+Goldilocks|Goldilocks and the Three Bears|3
+the Big Bad Wolf|Big Bad Wolf|2
+the Three Little Pigs|Three Little Pigs|2
+Jack from Jack and the Beanstalk|Jack and the Beanstalk;Jack|3
+the Ugly Duckling|Ugly Duckling|3
+ringmaster|circus master;circus ringmaster|3
+mime|mime artist;mime performer|3
+trapeze artist|trapeze performer;trapeze acrobat|3
+lion tamer|lion trainer|3
+the Headless Horseman|Headless Horseman|3
+puppet|marionette;hand puppet|2
+cheerleader||3
+band|music group;music band;musical group|2
+choir|chorus|3
+zookeeper|zoo keeper|3
+dog walker||2
+dog groomer|pet groomer;dog hairdresser|3
+babysitter|baby sitter|3
+shopkeeper|shop owner;store owner;storekeeper|3
+pizza chef|pizza maker|2
+cake decorator||3
+balloon seller|balloon vendor|3
+street sweeper|street cleaner|3
+bagpiper|bagpipe player;piper|3
+banjo player|banjoist|3
+trombonist|trombone player|3
+cellist|cello player|3
+double bass player|double bassist;upright bass player|4
+organist|organ player|4
+harmonica player|mouth organ player|4
+xylophone player|xylophonist|3
+opera singer||3
+rapper||3
+street musician|busker|3
+rockhopper penguin|rockhopper|5
+marching band||3
+tap dancer||4
+flamenco dancer||4
+breakdancer|break dancer;breaker|3
+fire breather|fire-breather|3
+unicyclist|unicycle rider|3
+circus strongman|strongman|3
+magician's assistant|magic assistant|4
+fortune teller|fortune-teller|3
+palm reader|palmist|4
+hypnotist||3
+escape artist|escapologist|4
+comedian|stand-up comedian;comic;stand-up comic|4
+game show host|quizmaster;quiz show host;game show presenter|4
+cameraman|camera operator;camerawoman|3
+cinema usher|usher;movie theater usher|4
+make-up artist|makeup artist;make up artist|3
+fashion designer|clothes designer;clothing designer|4
+tattoo artist|tattooist|3
+nail technician|manicurist;nail artist;nail tech|4
+swimming instructor|swimming teacher|3
+personal trainer|fitness trainer;fitness instructor|4
+alpaca||4
+pole vaulter||3
+high jumper||3
+long jumper||3
+hurdler|hurdle runner|3
+relay runner|relay racer|4
+discus thrower||4
+javelin thrower||3
+shot-putter|shot putter|4
+ski jumper||3
+speed skater|speedskater|4
+roller skater|rollerskater|3
+windsurfer||3
+waterskier|water skier|3
+kayaker|kayak paddler|3
+rock climber|climber|3
+mountain biker|mountain bike rider|3
+bull rider|rodeo bull rider|3
+polo player||4
+baseball catcher|catcher|4
+line judge|linesman;lineswoman|4
+ball kid|ball boy;ball girl;ball retriever|4
+caddie|caddy;golf caddie;golf caddy|4
+pool player|billiards player|3
+curling player|curler|4
+kickboxer|kick boxer|4
+karate expert|karate fighter;karateka|3
+sea lion trainer||4
+bodybuilder|body builder|3
+paramedic|ambulance medic;emergency medical technician;EMT|3
+security guard|security officer|3
+bodyguard|body guard|4
+prison guard|prison officer;warder|3
+motorcycle police officer|motorcycle cop;motorbike cop;motorcycle policeman|3
+mounted police officer|mounted policeman;mounted cop;police officer on horseback|3
+tow truck driver|breakdown truck driver;recovery truck driver|3
+forklift driver|forklift operator|3
+digger driver|excavator operator;excavator driver;digger operator|3
+bulldozer driver|bulldozer operator|3
+steamroller driver|steamroller operator|3
+ferry captain|ferry skipper|4
+tram driver|streetcar driver;trolley driver|4
+trainspotter|train spotter|4
+hotel porter|bellhop;bellboy;hotel bellman|4
+receptionist|front desk clerk;front desk attendant|4
+maid|housemaid;housekeeper|3
+red panda|lesser panda|4
+snow leopard||4
+black panther|panther|4
+mountain lion|cougar;puma;catamount|4
+flying squirrel||4
+fruit bat|flying fox|4
+vampire bat||4
+echidna|spiny anteater|4
+Tasmanian devil|Tassie devil|4
+prairie dog||4
+groundhog|woodchuck|4
+fennec fox|fennec|4
+mandrill||5
+gibbon||5
+howler monkey|howler|4
+spider monkey||5
+ibex|Alpine ibex|5
+reindeer herder||4
+bighorn sheep|bighorn|4
+warthog||4
+emu||4
+shoebill|shoebill stork;whale-headed stork|5
+macaw||4
+lyrebird|lyre bird|5
+roadrunner|road runner|4
+ostrich farmer||4
+bald eagle||4
+moray eel||4
+lionfish|lion fish|4
+zebrafish|zebra fish;zebra danio|5
+ocean sunfish|mola mola;sunfish|5
+sailfish||4
+thresher shark|thresher|5
+goblin shark||5
+basking shark||5
+beluga whale|beluga|4
+humpback whale|humpback|4
+cuttlefish|cuttle fish|4
+spider crab||4
+fiddler crab||5
+crayfish|crawfish;crawdad|4
+scallop||4
+sea slug||4
+leech||3
+fishmonger|fish seller;fish vendor|4
+thorny devil|thorny dragon;thorny lizard|5
+glass frog||5
+silhouette artist||5
+red-eyed tree frog|red eyed tree frog|5
+flying lizard|gliding lizard;Draco lizard|5
+alligator snapping turtle|alligator snapper|5
+leaf-tailed gecko|leaf tailed gecko|5
+stained-glass artist|stained glass artist;stained glass maker|5
+court stenographer|court reporter|5
+stag beetle||4
+luthier|string instrument maker;violin maker;guitar maker|5
+orchid mantis|orchid praying mantis|5
+leaf insect|walking leaf|5
+sign language interpreter|sign-language interpreter;sign language translator|5
+puppet maker|marionette maker;puppet builder|4
+trapdoor spider|trap-door spider|5
+peacock spider||5
+chandelier cleaner||5
+leafy seadragon|leafy sea dragon|5
+vampire squid||5
+Dumbo octopus|umbrella octopus|5
+blue-ringed octopus|blue ringed octopus|5
+box jellyfish|box jelly|4
+cookiecutter shark|cookie-cutter shark|5
+gondolier|gondola rower;gondola driver|4
+oarfish|oar fish|5
+pistol shrimp|snapping shrimp|5
+yeti crab||5
 `,
 doen:`
 swimming|swim|1|🏊
@@ -1451,6 +2157,384 @@ a leap of faith|leap of faith|5||idiom
 don't judge a book by its cover|never judge a book by its cover;you can't judge a book by its cover|5||idiom
 the calm before the storm|calm before the storm|5||idiom
 lose face|losing face;loss of face|5||idiom
+smiling|smile;grinning|1|😊
+frowning|frown|1|☹️
+blushing|going red;turning red|2|☺️
+rolling your eyes|eye rolling;rolling your eyes upwards|2|🙄
+drooling|dribbling;slobbering|2|🤤
+shivering|shaking with cold;trembling|1|🥶
+sweating|perspiring|1|🥵
+sighing|letting out a sigh|3|😮‍💨
+covering your eyes|hiding your eyes|1|🙈
+covering your mouth|putting your hand over your mouth|1|🤭
+giving a thumbs up|thumbs up|1|👍
+giving a thumbs down|thumbs down|1|👎
+crossing your fingers|fingers crossed|1|🤞
+making a heart with your hands|making a heart shape with your hands|1|🫶
+shrugging|shrugging your shoulders|2|🤷
+saluting|giving a salute|2|🫡
+flexing your muscles|showing your muscles;flexing your arms|2|💪
+holding hands|holding someone's hand|1|👫
+blowing a kiss|sending a kiss|1|😘
+thinking|having a think|1|🤔
+playing the piano|playing piano|1|🎹
+playing the guitar|playing guitar|1|🎸
+playing the drums|drumming|1|🥁
+playing the violin|playing violin|1|🎻
+playing the trumpet|playing trumpet|1|🎺
+playing the flute|playing flute|1|🪈
+listening to music|listening to songs|1|🎧
+watching a film|watching a movie|1|🎬
+playing video games|playing computer games;gaming|1|🎮
+doing a puzzle|doing a jigsaw;putting a puzzle together;solving a puzzle|1|🧩
+skateboarding|riding a skateboard|1|🛹
+riding a scooter|scooting|1|🛴
+sliding down a slide|going down a slide|1|🛝
+riding a roller coaster|going on a roller coaster;riding a rollercoaster|2|🎢
+riding a merry-go-round|riding a carousel;going on a merry-go-round|2|🎠
+riding a Ferris wheel|going on a Ferris wheel;riding a big wheel;going on the big wheel|2|🎡
+snowboarding|riding a snowboard|2|🏂
+building a snowman|making a snowman|1|⛄
+playing baseball|baseball|1|⚾
+lifting weights|weightlifting;lifting dumbbells|1|🏋️
+frying an egg|making a fried egg|1|🍳
+eating an ice cream|having an ice cream;eating ice cream|1|🍦
+eating pizza|having pizza|1|🍕
+eating spaghetti|having spaghetti|1|🍝
+eating popcorn|having popcorn|1|🍿
+eating a sandwich|having a sandwich|1|🥪
+eating a carrot|munching a carrot|1|🥕
+eating watermelon|having watermelon;eating a watermelon|1|🍉
+drinking milk|having a glass of milk|1|🥛
+drinking through a straw|sipping through a straw;drinking from a straw|1|🥤
+sweeping|sweeping the floor|1|🧹
+washing clothes|doing the laundry;doing the washing|1|🧺
+unlocking a padlock|opening a padlock;unlocking a lock|2|🔓
+lighting a candle|lighting candles|2|🕯️
+ringing a bell|ringing a handbell|1|🔔
+getting a haircut|having your hair cut;having a haircut;getting your hair cut|1|💇
+putting on lipstick|applying lipstick|1|💄
+putting on sunglasses|putting sunglasses on;putting on shades|1|😎
+putting on a crown|putting a crown on your head|1|👑
+putting up an umbrella|opening an umbrella|1|☂️
+riding a motorbike|riding a motorcycle|1|🏍️
+driving a tractor|riding a tractor|1|🚜
+driving a lorry|driving a truck|1|🚚
+riding in a taxi|taking a taxi;taking a cab;getting a cab|2|🚕
+riding a train|going by train;taking the train;travelling by train|1|🚆
+flying a helicopter|piloting a helicopter|2|🚁
+flying a plane|piloting an aeroplane;flying an airplane|1|🛩️
+riding a camel|camel riding|2|🐪
+pushing a shopping trolley|pushing a shopping cart;wheeling a shopping trolley|2|🛒
+riding in a wheelchair|using a wheelchair;wheeling yourself along|2|🧑‍🦽
+hatching|coming out of an egg|1|🐣
+roaring|roaring like a lion|1|🦁
+mooing|going moo|1|🐮
+quacking|going quack|1|🦆
+oinking|grunting like a pig;going oink|1|🐷
+hooting|hooting like an owl;going hoo|2|🦉
+buzzing|buzzing like a bee;going buzz|2|🐝
+neighing|whinnying;going neigh|2|🐴
+croaking|croaking like a frog;going ribbit|2|🐸
+howling|howling like a wolf|1|🐺
+raining|pouring with rain|1|🌧️
+snowing|snow falling|1|🌨️
+thundering|thunder rumbling;thunder booming|2|⛈️
+erupting|a volcano erupting;volcanic eruption|2|🌋
+melting|melting away;turning into liquid|2|🫠
+growing|getting bigger;growing taller|2|🌱
+blooming|flowering;blossoming|2|🌸
+burning|being on fire|1|🔥
+winning a trophy|winning a cup|1|🏆
+celebrating a birthday|having a birthday party|1|🎂
+putting on a party hat|putting a party hat on|1|🥳
+looking through a telescope|using a telescope;looking through a spyglass|2|🔭
+looking through a magnifying glass|using a magnifying glass|2|🔍
+catching a butterfly|butterfly catching|1|🦋
+flying like a superhero|superhero flying;pretending to fly like a superhero|1|🦸
+dressing up as a wizard|wearing a wizard costume;pretending to be a wizard|2|🧙
+pretending to be a ghost|dressing up as a ghost;acting like a ghost|2|👻
+playing with a teddy bear|playing with a teddy;playing with a stuffed bear|1|🧸
+playing hopscotch|hopscotch|2
+playing leapfrog|leapfrog;jumping over someone's back|3
+having a pillow fight|pillow fighting|2
+playing musical chairs|musical chairs|3
+playing with a yo-yo|doing yo-yo tricks;playing with a yoyo|2
+spinning a top|playing with a spinning top|2
+rolling dice|throwing dice;rolling the dice;rolling a die|2|🎲
+building a house of cards|making a house of cards;stacking playing cards|3
+doing a wheelie|popping a wheelie;riding on the back wheel|3
+jumping on a trampoline|trampolining;bouncing on a trampoline|2
+skimming stones|skipping stones;skipping rocks;skimming rocks|3
+making a snow angel|doing a snow angel|2
+having a water fight|having a water gun fight;having a water pistol fight|2
+burying someone in sand|covering someone in sand|2
+climbing a ladder|going up a ladder;climbing up a ladder|1|🪜
+hanging upside down|dangling upside down|2
+balancing on one leg|standing on one foot;standing on one leg;balancing on one foot|2
+doing the splits|doing a split|2
+kicking a ball|kicking a football;kicking a soccer ball|1|⚽
+throwing a ball|tossing a ball|2
+scoring a goal|getting a goal|2
+saving a shot|making a save;stopping a goal;saving a goal|2
+playing cricket|cricket|2
+playing rugby|rugby|2
+playing miniature golf|playing crazy golf;playing mini golf;miniature golf|2
+playing ice hockey|ice hockey|2
+playing dodgeball|dodgeball|3
+feeding a cat|giving a cat food|2
+washing a dog|giving a dog a bath;bathing a dog|2
+throwing a stick for a dog|playing fetch;playing fetch with a dog|2
+stroking a rabbit|petting a rabbit|2
+feeding fish|feeding the fish|2
+cleaning a fish tank|cleaning an aquarium|2
+riding an elephant|elephant riding|2
+watching birds|birdwatching;bird watching;birding|2
+catching fireflies|catching lightning bugs|3
+looking for worms|worm hunting;searching for worms;digging for worms|3
+cracking an egg|breaking an egg open|2
+making toast|toasting bread|2
+making a sandwich|putting a sandwich together;preparing a sandwich|2
+rolling out dough|using a rolling pin|2
+mixing cake batter|mixing a cake;stirring cake batter;mixing cake mixture|3
+making a milkshake|blending a milkshake|3
+scooping ice cream|scooping out ice cream;using an ice cream scoop|2
+opening a jar|unscrewing a jar lid|2
+pouring cereal|filling a bowl with cereal|2
+roasting marshmallows|toasting marshmallows|2
+packing a lunchbox|making a packed lunch;packing lunch|2
+washing fruit|rinsing fruit|2
+laying an egg|a hen laying an egg|2
+picking flowers|gathering flowers;collecting flowers|1|💐
+picking strawberries|strawberry picking|2
+planting seeds|sowing seeds;sowing|2
+filling a bucket|putting water in a bucket|2
+pushing a wheelbarrow|wheeling a wheelbarrow;using a wheelbarrow|2
+shovelling snow|shoveling snow;clearing snow|2
+building a fence|putting up a fence|2
+cleaning windows|washing windows|2
+scrubbing the floor|scrubbing a floor|2
+folding clothes|folding laundry;folding the washing|2
+hanging up a coat|putting a coat on a hook|2
+packing a school bag|packing a backpack;packing a schoolbag|2
+tidying up toys|putting toys away|2
+wrapping a present|gift wrapping;wrapping a gift|2
+tying a bow|making a bow|2
+hanging a picture|putting up a picture|2
+closing the curtains|drawing the curtains|2
+switching on a light|turning on a light;turning the light on;switching the light on|2
+locking a door|locking up|2
+turning on a tap|turning on a faucet|2
+flushing the toilet|flushing the loo|2
+washing your face|washing your face with water|2
+washing your hair|shampooing your hair|2
+drying yourself with a towel|towelling yourself dry;toweling yourself dry;drying off|2
+putting on sun cream|applying sunscreen;putting on sunscreen;applying sun cream|2
+zipping up a coat|doing up a coat zip;zipping up a jacket|2
+buttoning a shirt|doing up a shirt|2
+losing a tooth|a tooth falling out|2
+visiting the dentist|going to the dentist|2
+taking your temperature|using a thermometer|2
+putting on a plaster|applying a plaster;putting on an adhesive bandage;putting on a bandage|2
+blinking|blinking your eyes|3
+nodding|nodding your head|2
+shaking your head|shaking your head no|2
+scratching your head|scratching your scalp|2
+stamping your feet|stomping your feet|2
+making a fist|clenching a fist|2
+giving a piggyback ride|carrying someone on your back;giving someone a piggyback|2
+carrying a baby|holding a baby|2
+pushing a swing|giving someone a push on a swing|2
+walking backwards|going backwards on foot|2
+following footprints|tracking footprints|2
+chasing a bus|running after a bus;running to catch a bus|2
+waiting at a traffic light|stopping at a red light|2
+fastening a seat belt|buckling up;putting on a seat belt;fastening a seatbelt|2
+going up an escalator|riding up an escalator;taking the escalator up|2
+taking the lift|riding the elevator;using a lift;taking the elevator|2
+skydiving|parachuting;doing a parachute jump|2|🪂
+hang-gliding|hang gliding|3
+windsurfing|sailboarding|3
+kitesurfing|kiteboarding;kite surfing|4
+scuba diving|diving with an air tank;scuba-diving|2|🤿
+kayaking|paddling a kayak|3
+wakeboarding|riding a wakeboard|4
+ice fishing|fishing through ice|3
+rock climbing|climbing a rock face;climbing a cliff|2|🧗
+zip-lining|riding a zip wire;ziplining;riding a zip line|3
+walking a tightrope|tightrope walking;walking on a tightrope|2
+doing push-ups|doing press-ups;push-ups;doing pushups|2
+doing sit-ups|sit-ups;doing situps|2
+doing pull-ups|pull-ups;doing pullups|3
+doing star jumps|doing jumping jacks;star jumps;jumping jacks|2
+running a marathon|marathon running;doing a marathon|4
+taking a corner kick|taking a corner;kicking a corner|4
+serving in tennis|serving a tennis ball;doing a tennis serve|3
+dunking a basketball|doing a slam dunk;slam dunking;dunking the ball|2
+spinning a ball on your finger|balancing a spinning ball on a finger|3
+playing squash|squash|4
+playing lacrosse|lacrosse|4
+playing croquet|croquet|4
+playing dominoes|dominoes;playing dominos|2
+shuffling cards|shuffling a deck|3
+dealing cards|dealing a hand|3
+flipping a coin|tossing a coin;doing a coin toss|2
+solving a maze|finding your way through a maze;doing a maze|2
+making shadow puppets|making hand shadows|3
+putting on a puppet show|performing a puppet show|3
+conducting an orchestra|conducting music|3
+playing the saxophone|playing saxophone;playing the sax|2|🎷
+playing the harp|playing harp|2
+playing the accordion|playing accordion|2|🪗
+playing the bagpipes|playing bagpipes|3
+singing karaoke|doing karaoke|3
+performing on stage|putting on a show|3
+walking the red carpet|walking down the red carpet;walking on the red carpet|4
+carving wood|wood carving;whittling|3
+making a necklace|beading a necklace;stringing a necklace|2
+making a daisy chain|linking daisies together|3
+folding a paper boat|making a paper boat;making an origami boat|2
+weaving a basket|basket weaving|3
+threading a needle|putting thread through a needle|3
+patching jeans|sewing a patch on jeans|3
+wringing out a cloth|squeezing out a wet cloth|3
+unblocking a sink|unclogging a sink|3
+cleaning a chimney|sweeping a chimney|3
+assembling furniture|putting furniture together|3
+tightening a screw|doing up a screw;turning a screw tighter|3
+measuring a wall|measuring the length of a wall;measuring the height of a wall|3
+sanding wood|using sandpaper|3
+sharpening a pencil|using a pencil sharpener|2
+sharpening a knife|using a knife sharpener|3
+splitting logs|chopping firewood|3
+stacking firewood|piling up logs|3
+pruning a rose bush|trimming roses|3
+repotting a plant|moving a plant to a bigger pot|3
+picking mushrooms|mushroom hunting;foraging for mushrooms|3
+harvesting wheat|cutting wheat|3
+scaring away birds|chasing birds away|3
+herding sheep|rounding up sheep|3
+shoeing a horse|fitting a horseshoe;putting horseshoes on a horse|4
+collecting rainwater|catching rainwater|3
+making compost|composting|4
+sorting recycling|separating recycling;sorting rubbish for recycling;sorting waste|3
+weighing ingredients|using kitchen scales|3
+sifting flour|sieving flour|3
+mashing potatoes|making mashed potatoes|3
+chopping onions|dicing onions;cutting onions;slicing onions|2
+crushing garlic|pressing garlic|3
+making lemonade|squeezing lemons for lemonade|3
+brewing tea|making a pot of tea;making tea|2
+barbecuing|having a barbecue;grilling food;grilling|2
+carving a turkey|slicing a roast turkey|3
+filling a hot-water bottle|pouring water into a hot-water bottle|3
+paying by card|paying with a credit card;paying with a debit card;paying with a card|3
+scanning groceries|scanning shopping at the checkout|3
+pushing a luggage trolley|wheeling a baggage cart|3
+hailing a taxi|flagging down a cab;hailing a cab;flagging down a taxi|3
+checking a map|looking at a map;reading a map|2
+fastening a life jacket|buckling up a life jacket;fastening a life vest|3
+dropping anchor|lowering the anchor|3
+orienteering|navigating with a map and compass|5
+dog sledding|driving a dog sled;mushing;dog sledging|3
+cross-country skiing|skiing cross-country;cross country skiing|4
+ski jumping|jumping off a ski ramp;doing a ski jump|3
+speed skating|racing on ice skates|4
+figure skating|performing on ice skates|4
+sandboarding|boarding down a sand dune;sand surfing|4
+parasailing|being towed under a parachute;parascending|4
+cave exploring|caving;spelunking|4
+panning for gold|gold panning|4
+searching with a metal detector|metal detecting;using a metal detector|3
+rescuing a cat from a tree|getting a cat down from a tree;saving a cat stuck in a tree|3
+rescuing a swimmer|saving someone from drowning;rescuing a drowning person|3
+throwing a lifebuoy|tossing a life ring;throwing a life preserver;throwing a lifebelt|3
+bailing out a boat|scooping water out of a boat|4
+steering by the stars|navigating by the stars|4
+flying a drone|piloting a drone;controlling a drone|3
+landing on the Moon|making a lunar landing;making a moon landing|3
+walking in space|spacewalking;doing a spacewalk;going on a spacewalk|3
+looking through a microscope|using a microscope|2|🔬
+mixing chemicals|combining chemicals|3
+taking an X-ray|X-raying someone;doing an X-ray|3
+checking a pulse|taking someone's pulse;feeling someone's pulse;checking someone's pulse|4
+measuring blood pressure|taking blood pressure|4
+testing someone's eyesight|giving an eye test;testing someone's vision;giving an eye exam|4
+fitting a hearing aid|putting in a hearing aid|4
+putting an arm in a sling|fitting an arm sling|4
+walking on crutches|using crutches;walking with crutches|2|🩼
+fitting braces on teeth|putting braces on teeth|4
+operating a crane|driving a crane;using a crane|3
+driving a forklift|operating a forklift;driving a forklift truck|3
+demolishing a building|knocking down a building;tearing down a building|3
+pouring concrete|laying concrete|4
+mixing cement|mixing up cement;using a cement mixer|4
+installing solar panels|fitting solar panels|4
+laying a pipeline|laying pipes|4
+cleaning a swimming pool|cleaning a pool;skimming a pool|3
+measuring water depth|checking how deep the water is;measuring the depth of water|4
+filtering water|using a water filter;passing water through a filter|4
+making a sundial|building a sundial|5
+blowing up an air mattress|inflating an air bed;inflating an air mattress;blowing up an airbed|3
+pitching a hammock|hanging a hammock|4
+making a scarecrow|building a scarecrow|3
+building an igloo|making an igloo|2
+making a mosaic|laying a mosaic|4
+sculpting ice|ice carving;carving ice;making an ice sculpture|3
+spinning wool|spinning yarn;spinning wool into yarn|4
+weaving on a loom|weaving cloth|4
+dyeing fabric|colouring fabric;dyeing cloth;coloring fabric|4
+printing a photograph|making a photo print;printing a photo;printing a picture|3
+framing a picture|putting a photo in a frame;putting a picture in a frame|3
+posing for a portrait|sitting for a portrait|4
+directing a film|directing a movie;film directing|3
+presenting the weather forecast|doing the weather report;presenting the weather;giving the weather forecast|3
+interviewing someone|conducting an interview;doing an interview|3
+holding a press conference|giving a press conference|4
+graduating|getting a degree;receiving a diploma|3|🎓
+proposing marriage|asking someone to marry you;proposing;making a marriage proposal|3
+catching the bridal bouquet|catching the wedding bouquet;catching the bouquet|3
+spill the beans|spilling the beans|5||idiom
+let the cat out of the bag|letting the cat out of the bag|5||idiom
+bark up the wrong tree|barking up the wrong tree|5||idiom
+beat around the bush|beat about the bush;beating around the bush;beating about the bush|5||idiom
+put all your eggs in one basket|putting all your eggs in one basket|5||idiom
+cry over spilt milk|cry over spilled milk;crying over spilt milk;crying over spilled milk|5||idiom
+open a can of worms|opening a can of worms|5||idiom
+hold your horses|holding your horses|5||idiom
+cost an arm and a leg|costing an arm and a leg|5||idiom
+rain cats and dogs|raining cats and dogs|5||idiom
+butter someone up|buttering someone up|5||idiom
+throw money down the drain|pour money down the drain;throwing money down the drain;pouring money down the drain|5||idiom
+burn the candle at both ends|burning the candle at both ends|5||idiom
+put your foot in your mouth|put your foot in it;putting your foot in your mouth|5||idiom
+wear your heart on your sleeve|wearing your heart on your sleeve|5||idiom
+get cold feet|getting cold feet|5||idiom
+have butterflies in your stomach|get butterflies in your stomach;butterflies in your stomach;having butterflies in your stomach|5||idiom
+keep your head above water|keeping your head above water|5||idiom
+sweep something under the carpet|sweep something under the rug;sweep it under the carpet;sweep it under the rug|5||idiom
+throw a spanner in the works|throw a wrench in the works;put a spanner in the works;throw a monkey wrench in the works|5||idiom
+go round in circles|go around in circles|5||idiom
+stick your neck out|sticking your neck out|5||idiom
+walk a mile in someone else's shoes|walk in someone else's shoes;walk a mile in another person's shoes|5||idiom
+bend over backwards|bend over backward;bending over backwards|5||idiom
+sit on the fence|sitting on the fence|5||idiom
+jump through hoops|jumping through hoops|5||idiom
+chase your own tail|chase your tail;chasing your tail|5||idiom
+keep the ball rolling|keeping the ball rolling|5||idiom
+let sleeping dogs lie|leave sleeping dogs alone|5||idiom
+measuring the height of a mountain|measuring a mountain's elevation|5
+charting a constellation|mapping a constellation;drawing a constellation map|5
+generating electricity with a bicycle|pedalling to generate electricity;pedaling to generate electricity;generating power by cycling|5
+making a compass with a needle|making a floating compass;making a needle compass|5
+pollinating flowers by hand|hand pollination;hand-pollinating flowers|5
+ringing a bird|banding a bird;putting a ring on a bird's leg|5
+counting tree rings|finding a tree's age from its rings|5
+restoring a painting|repairing an old painting|5
+putting a message in a bottle|sending a message in a bottle;bottling a message|4
+sending smoke signals|communicating with smoke signals;making smoke signals|4
+tuning a piano|piano tuning;adjusting the pitch of piano strings|5
+synchronising watches|synchronizing watches;setting watches to the same time|5
 `,
 plek:`
 beach|seaside|1|🏖️
@@ -1801,6 +2885,265 @@ sunken village|submerged village;flooded village|5
 underground city|subterranean city|5
 seed bank|seed vault|5
 penalty box|sin bin;penalty bench|3
+hut|little hut|1|🛖
+shower|shower cubicle;shower stall|1|🚿
+hole|hole in the ground;pit|1|🕳️
+end of the rainbow|the end of the rainbow|2|🌈
+abandoned house|derelict house;deserted house|2|🏚️
+basketball court||2|🏀
+baseball field|baseball diamond;ballpark|2|⚾
+badminton court||3|🏸
+fishing spot|fishing place;fishing hole|2|🎣
+climbing wall|rock climbing wall;climbing wall at a gym|2|🧗
+volleyball court||2|🏐
+piano shop|piano store|2|🎹
+guitar shop|guitar store|2|🎸
+bike shop|bicycle shop;bike store;bicycle store|2|🚲
+balloon shop|balloon store|2|🎈
+cake shop|cake store;cake bakery|2|🍰
+doughnut shop|donut shop;doughnut store;donut store|2|🍩
+chocolate shop|chocolate store;chocolatier's|2|🍫
+burger shop|burger bar;burger place;burger joint|2|🍔
+hot dog stand|hot dog stall;hot dog cart;hot dog kiosk|2|🌭
+popcorn stand|popcorn stall;popcorn cart;popcorn kiosk|2|🍿
+lemonade stand|lemonade stall|2|🍋
+fruit shop|fruit stall;fruit stand;fruit store|2|🍎
+carrot patch|carrot bed;carrot field|2|🥕
+strawberry patch|strawberry field;strawberry bed|2|🍓
+pumpkin patch|pumpkin field|2|🎃
+rose garden|rose bed|2|🌹
+flower bed|flowerbed;flower garden|2|🌷
+cactus garden||2|🌵
+mushroom house|toadstool house|2|🍄
+fairyland|fairy land;fairy kingdom|3|🧚
+dinosaur park|dinosaur theme park;dino park|2|🦕
+duck pond||2|🦆
+monkey house|monkey enclosure|2|🐒
+lion's den|lion den;lions' den|2|🦁
+bear cave|bear's cave;bear den;bear's den|2|🐻
+pigsty|pig pen;pigpen;pig sty|2|🐖
+cowshed|cow shed;cow barn;cattle shed|2|🐄
+sheep farm||2|🐑
+horse farm|horse ranch|2|🐎
+butterfly house|butterfly enclosure;butterfly conservatory|3|🦋
+penguin pool|penguin enclosure;penguin exhibit|2|🐧
+doghouse|dog house;kennel|2|🐕
+mouse hole|mousehole;mouse's hole|2|🐭
+barn||2
+log cabin|log house;log hut|2
+cottage||2
+houseboat|floating home;floating house;house boat|2
+beach hut|beach cabin|2
+playhouse|play house|2
+blanket fort|pillow fort;cushion fort|2
+snow fort|snow fortress|2
+trampoline park||2
+soft play centre|indoor playground;soft play area;soft play center|3
+paddling pool|wading pool;kiddie pool|2
+water's edge|shore;shoreline|2
+rock pool|tide pool;tidal pool;tidepool|3
+seabed|ocean floor;sea floor;seafloor|3
+treasure island||2
+deserted island|desert island;uninhabited island|2
+coconut grove|coconut plantation;coconut palm grove|3
+rainforest|rain forest|2
+pine forest|pine woods|2
+riverbank|river bank|2
+hilltop|top of a hill;hill top|2
+mountain peak|summit;mountaintop;mountain top|2
+footpath|walking path;walking trail;path|2
+stepping stones||2
+rope bridge||2
+drawbridge|draw bridge|3
+bus station|bus terminal|2
+underground station|subway station;metro station;tube station|2
+car showroom|car dealership;car dealer's;car lot|3
+food truck|food van|2
+café|cafe;coffee shop|2|☕
+pancake house|pancake restaurant|2|🥞
+noodle bar|noodle shop;noodle restaurant|2|🍜
+sandwich shop|sandwich bar|2|🥪
+cheese shop|cheese store|2|🧀
+fish market||2
+clothes shop|clothing store;clothes store;clothing shop|2
+hat shop|hat store|2|🎩
+music shop|music store|2
+furniture shop|furniture store|2
+sports shop|sports store;sporting goods store|2
+Christmas tree farm||2|🎄
+vegetable patch|vegetable garden;veg patch|2
+potato field|potato patch|3|🥔
+wheat field|wheatfield|2|🌾
+duck farm||2
+petting zoo|petting farm;children's zoo|2
+hamster cage||2
+squirrel's nest|squirrel nest;drey|3
+school canteen|school cafeteria;lunchroom;school dining hall|3
+music room||2
+school library||3
+computer room|computer lab;computer laboratory;IT room|2
+art room||2
+reading corner|reading nook|2
+porch|front porch|2
+front garden|front yard|3
+garden path||2
+dog training school|puppy school;dog obedience school;dog school|3
+go-kart track|karting track;go-karting track;kart track|2
+mini golf course|crazy golf course;miniature golf course;putting course|2
+Eiffel Tower|the Eiffel Tower|2
+London||3
+South Pole|the South Pole|3
+clock tower|clocktower|2
+bell tower|belfry|3
+water tower||3
+radio tower|radio mast;broadcast tower;transmission tower|3
+watermill|water mill|3
+canal bridge|bridge over a canal|4
+suspension bridge||3
+footbridge|pedestrian bridge|3
+underpass|pedestrian underpass;pedestrian tunnel|3
+flyover|overpass|3
+cul-de-sac|dead end;dead-end street;no-through road|4
+alleyway|alley|3
+bus lane|bus-only lane|4
+motorway services|motorway service station;service area;rest stop|4
+ferry terminal|ferry port|3
+airport security|security checkpoint;airport security checkpoint|3
+baggage claim|baggage reclaim;luggage carousel;baggage carousel|3
+departure gate|boarding gate;airport gate|4
+cockpit|flight deck|3
+engine room||3
+ship's deck|deck;ship deck;boat deck|3
+dining car|restaurant car;dining carriage|4
+ticket office|ticket booth;box office|3
+information desk|information counter;information booth|4
+hotel lobby|hotel foyer|3
+hostel|youth hostel;backpackers' hostel|4
+motel|motor inn;motor lodge|4
+penthouse|penthouse flat;penthouse apartment|4
+semi-detached house|semi;semi-detached home|4
+terraced house|row house;rowhouse;terrace house|4
+mansion|stately home|3
+conservatory|sunroom;sun room|4
+pantry|larder|3
+walk-in wardrobe|walk-in closet|3
+wine cellar||3
+study|home office|3
+workshop||3
+darkroom|photographic darkroom;dark room|4
+recording studio|sound studio|3
+radio station|radio studio|3
+newsroom|news room|4
+conference room|meeting room|3
+university|university campus;college;college campus|3
+book fair|book sale|4
+food court||3
+butcher's shop|butcher's;butcher shop|3
+market stall|market stand|3
+optician's|optical shop;glasses shop;opticians|3
+hardware shop|hardware store|3
+perfume shop|perfumery;perfume store|3
+toy factory||3
+chocolate factory||3
+dairy farm||3
+fish farm|fish hatchery|4
+hayloft|hay loft|4
+paddock|horse paddock;horse enclosure|4
+aviary|bird enclosure;bird house|4
+seal colony|seal rookery|4
+watering hole|waterhole|3
+forest clearing|clearing|3
+lagoon||4
+bay|cove|3
+natural spring|spring;water spring;freshwater spring|4
+South America||3
+Africa||3
+Australia||3
+New York City|New York;NYC|3
+Great Wall of China|Great Wall|3
+Leaning Tower of Pisa|Tower of Pisa;the Leaning Tower of Pisa|2
+Stonehenge||3
+Sydney Opera House|the Sydney Opera House|4
+lighthouse keeper's cottage|lighthouse keeper's house|4
+stilt house|house on stilts;stilted house|3
+igloo village||4
+cliff dwelling|cliff house|4
+gatehouse|gate house|4
+castle keep|keep;castle's keep|5
+throne room||3
+treasury|treasure room|4
+castle dungeon|dungeon|3
+crypt|burial vault|4
+cemetery|graveyard;burial ground|2
+mausoleum|monumental tomb|5
+pagoda||4
+shrine||4
+stone circle|circle of stones|3
+triumphal arch|triumphal gateway|4
+viaduct|railway viaduct|5
+covered bridge||4
+sea wall|seawall|4
+boat ramp|slipway;boat launch;launch ramp|4
+lifeboat station|lifeboat house|5
+floating market||4
+spice market||4
+car boot sale|car boot fair|4
+drive-through|drive-thru;drive-through restaurant|3
+internet café|internet cafe;cybercafé;cybercafe|3
+cat café|cat cafe|2
+soup kitchen||4
+milking parlour|milking parlor;milking shed|4
+grain silo|silo;grain storage silo|3
+allotment|allotment garden;community garden|5
+botanical garden|botanical gardens;botanic garden;botanic gardens|4
+topiary garden|topiary park|5
+bat colony||4
+eagle's nest|eagle nest;eyrie;aerie|3
+kelp forest|seaweed forest|4
+blowhole|coastal blowhole;sea blowhole|5
+sea stack|coastal stack;rock stack|5
+ice cave|glacier cave|3
+lava field||4
+mountain range|mountain chain;range of mountains|2
+river mouth|mouth of a river;mouth of the river|3
+oxbow lake|oxbow|5
+Grand Canyon|the Grand Canyon|4
+Niagara Falls|the Niagara Falls|3
+Mount Everest|Everest|3
+Taj Mahal|the Taj Mahal|4
+isthmus||5
+sand spit|spit;sandspit|5
+barrier island||5
+tidal island||5
+causeway||5
+continental shelf||5
+hydrothermal vent|deep-sea vent|5
+seamount|underwater mountain;submarine mountain|4
+submarine canyon|underwater canyon|5
+volcanic caldera|caldera|5
+lava tube|lava tunnel|5
+volcanic vent||5
+confluence|river confluence;meeting of two rivers|5
+tributary|tributary river;feeder stream|5
+river basin|drainage basin;catchment area|5
+underground lake|subterranean lake;cave lake|4
+stalactite cave|dripstone cave;cave with stalactites|4
+ice shelf||5
+crevasse|glacial crevasse|5
+polar ice cap|ice cap;polar icecap;icecap|4
+asteroid belt|the asteroid belt|4
+far side of the Moon|lunar far side;the far side of the Moon|5
+Bermuda Triangle|the Bermuda Triangle|4
+Strait of Gibraltar|Gibraltar Strait|5
+Panama Canal|the Panama Canal|5
+Dead Sea|the Dead Sea|5
+Mount Fuji|Fuji;Fujiyama|4
+solar farm|solar park;solar power plant;solar power station|3
+tidal power station|tidal power plant|5
+flood barrier|storm surge barrier;flood defence|4
+funicular railway|funicular;inclined railway|5
+switchback road|zigzag road;winding mountain road|4
+cloverleaf junction|cloverleaf interchange|5
 `,
 pittig:`
 summer||1|🌞
@@ -2111,5 +3454,175 @@ monopoly|market monopoly|5
 division of labour|division of labor;division of tasks|5
 tunnel vision||5
 throwaway society|disposable society;throwaway culture|5
-`,
+silly|goofy;being silly|1|🤪
+excited|excitement|1|🤩
+confused|puzzled;confusion|2|😕
+worried|worry;anxious|2|😟
+disgusted|grossed out;disgust|2|🤢
+dizzy|dizziness|1|😵‍💫
+cool|looking cool;being cool|2|😎
+yummy|delicious;tasty|1|😋
+strong|strength|1|💪
+clever|smart;intelligent|2|🧠
+lucky|good luck;luck|2|🍀
+magic|magical|1|🪄
+invisible|invisibility|3|🫥
+upside down|upside-down|1|🙃
+curly hair|curls|1|🧑‍🦱
+bald|no hair;hairless|1|🧑‍🦲
+soapy|covered in soap;all soapy|2
+hello|hi;waving hello;saying hello|2|👋
+stop|halt;stopping|2|✋
+loud|noisy;loud noise|2|🔊
+dinner|supper;evening meal|2
+movie night|film night|2
+fairy tale|fairytale|3
+sunny|sunshine;sunny day|1|☀️
+cloudy|overcast;cloudy sky|1|☁️
+full moon||1|🌕
+second place|silver medal;runner-up;coming second|2|🥈
+wheelbarrow race|wheelbarrow racing|3
+egg-and-spoon race|egg and spoon race|2
+three-legged race|three legged race|3
+follow the leader|following the leader|3
+puppet show|puppet theatre;puppet theater|2
+fancy dress party|costume party;fancy-dress party|3
+school play|school performance|3
+buried treasure|hidden treasure|2
+ghost train|haunted train|3
+monster under the bed|a monster under the bed|2
+pot of gold|a pot of gold|2
+learning to walk|first steps;taking your first steps|3
+outgrowing your clothes|clothes too small;growing out of your clothes|3
+growing up|getting older|3
+first day of school|first day at school;starting school|3
+school dinner|school lunch;school meal|3
+pocket money|allowance|3
+missing the bus|missed the bus;miss the bus|2
+flat tyre|flat tire;puncture;flat|2
+locked out|getting locked out;being locked out|3
+broken-down car|car breakdown;car breaking down;car trouble|2
+road trip|car journey;car trip|3
+boat trip|boat ride|2
+seasick|seasickness;feeling seasick|3
+sunburn|sunburnt;sunburned|3
+hiccups|hiccupping;hiccuping;the hiccups|3
+earache|ear pain|2
+brain freeze|ice cream headache;ice-cream headache|3
+bubble bath||2
+bad hair day|a bad hair day|3||idiom
+messy room|untidy room;messy bedroom|2
+burnt toast|burned toast|2
+milk moustache|milk mustache|2
+leaky tap|dripping tap;leaky faucet;dripping faucet|2
+overflowing bath|overflowing bathtub|2
+sharing|sharing equally;sharing with others|3
+helping|helping out;giving a helping hand|3
+making a wish|wishing;make a wish|3
+being left out|left out;feeling excluded;feeling left out|3
+curiosity|curious;being curious|3
+greed|greedy;greediness|3
+generosity|generous;being generous|4
+kindness|being kind;kind|3
+bravery|courage;being brave;brave|3
+patience|waiting patiently;being patient|4
+guilt|guilty;feeling guilty|4
+disappointment|disappointed;feeling disappointed|4
+frustration|frustrated|3
+panic|panicking|3
+suspicion|suspicious;being suspicious|4
+doubt|unsure;uncertainty;doubtful|4
+determination|determined;being determined|4
+temptation|tempted;being tempted|4
+trust|trusting;trusting someone|4
+forgiveness|forgiving;forgiving someone|5
+apology|saying sorry;apologising;apologizing|4
+promise|making a promise;promising|4
+lie|lying;telling a lie;fib|4
+practical joke|prank;playing a prank|3
+rivalry|rivals;being rivals|4
+bullying|being bullied|3
+bad manners|rudeness;being rude|4
+showing off|being a show-off;show off|4
+teamwork|working together;cooperation|3
+penalty shoot-out|penalty shootout;penalties|3
+hole in one|hole-in-one;ace|3
+hat-trick|hat trick|4
+slow motion|slow-mo;slo-mo|4
+audition|tryout;try-out|4
+blind date|a blind date|4
+love at first sight|falling in love at first sight|4
+wedding anniversary|anniversary;marriage anniversary|4
+only child|an only child;no siblings|4
+family portrait|family photo;family picture;family photograph|3
+round trip|return journey;return trip;round-trip journey|3
+bumpy ride|rough ride;a bumpy ride|3
+rescue mission|rescue|3
+lost and found|lost property;lost-and-found|4
+spring cleaning|spring clean|3
+recycling|recycle|2
+food waste|wasted food;wasting food|3
+drought|dry spell|3
+reforestation|replanting a forest;forest restoration|4
+rainy season|wet season;the rainy season|4
+snowstorm|blizzard;snow storm|2
+mixed feelings|mixed emotions|4
+regret|feeling regretful;regretting something;regretful|5
+nostalgia|feeling nostalgic;nostalgic|5
+admiration|admiring;looking up to someone|4
+burnout|burning out;burnt out;burned out|5
+overconfidence|overconfident;too confident|5
+indecision|indecisiveness;indecisive;can't decide|4
+distraction|getting distracted;distracted|4
+concentration|focus;concentrating;focusing|4
+forgetfulness|forgetful;forgetting|4
+growing apart|drifting apart|4
+compromise|meeting halfway;reaching a compromise|5
+misunderstanding|misunderstanding each other;getting the wrong idea|5
+language barrier|a language barrier|5
+middle child|middle sibling|3
+long-distance relationship|long distance relationship;long-distance love|4
+family resemblance|looking alike;resemblance between family members|4
+double life|leading a double life;living a double life|5
+fear of the dark|afraid of the dark;scared of the dark|3
+fear of spiders|arachnophobia;afraid of spiders;scared of spiders|3
+sleep deprivation|lack of sleep;sleep deprived;not enough sleep|4
+sleep talking|talking in your sleep;sleeptalking|3
+motion blur||4
+bird's-eye view|aerial view;bird's eye view;view from above|4
+vanishing point||4
+time capsule||4
+time-lapse|time lapse;time-lapse photography;time-lapse video|5
+countdown|counting down|4
+crosswind|cross wind;side wind|4
+waterspout|water spout;tornado over water|4
+butterflies in your stomach|butterflies in the stomach;butterflies in my stomach;having butterflies in your stomach|3||idiom
+a piece of cake|piece of cake|3||idiom
+under the weather|feeling under the weather|4||idiom
+a fish out of water|fish out of water;like a fish out of water|3||idiom
+the tip of the iceberg|tip of the iceberg;just the tip of the iceberg|3||idiom
+déjà vu|deja vu|5
+out-of-body experience|out of body experience;an out-of-body experience|5
+separation anxiety||5
+rose-tinted glasses|rose-coloured glasses;rose-colored glasses;rose-tinted spectacles|5||idiom
+the elephant in the room|elephant in the room|3||idiom
+a storm in a teacup|storm in a teacup;tempest in a teapot;a tempest in a teapot|4||idiom
+the last straw|the straw that broke the camel's back;last straw;the final straw|5||idiom
+a drop in the ocean|a drop in the bucket;drop in the ocean;drop in the bucket|4||idiom
+the grass is always greener|the grass is greener on the other side;the grass is always greener on the other side;the grass is always greener on the other side of the fence|4||idiom
+too many cooks spoil the broth|too many cooks spoil the soup;too many cooks|4||idiom
+when pigs fly|pigs might fly;flying pigs|3||idiom
+a wolf in sheep's clothing|wolf in sheep's clothing|4||idiom
+moving the goalposts|move the goalposts;moving the goal posts|4||idiom
+the ball is in your court|the ball's in your court|5||idiom
+a square peg in a round hole|square peg in a round hole|4||idiom
+a red herring|red herring|5||idiom
+a double-edged sword|double-edged sword;a double edged sword|4||idiom
+the butterfly effect|butterfly effect|5
+food miles|food mileage|5
+renewable energy|renewable power;renewables|4
+deforestation|forest clearance;clearing forests;cutting down forests|4
+urban sprawl|urban expansion;suburban sprawl|5
+light pollution||5
+`
 };

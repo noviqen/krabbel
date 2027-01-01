@@ -1,2 +1,2 @@
-{"name":"Krabbel","short_name":"Krabbel","start_url":"./","display":"standalone","orientation":"any","background_color":"#06060C","theme_color":"#06060C",
+{"name":"Doodle Panic","short_name":"Doodle Panic","start_url":"./","display":"standalone","orientation":"any","background_color":"#06060C","theme_color":"#06060C",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}

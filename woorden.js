@@ -1,4 +1,4 @@
-/* Krabbel woordenlijst.
+/* Doodle Panic woordenlijst.
    Regel = "woord|ook goed;ook goed|niveau"   niveau 1 = kinderen; optioneel 4e veld = plaatje (emoji), 2 = gezin, 3 = volwassenen.
    Elk woord: tekenbaar zonder letters, bekend bij de doelgroep. */
 window.WOORDEN = {
