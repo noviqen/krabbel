@@ -1002,6 +1002,54 @@ $('#home-snel').addEventListener('click', () => {
 $('#home-verder').addEventListener('click', () => { audio(); wakker(); if(S.fase==='gooien'||true) bord(); });
 $('#home-regels').addEventListener('click', () => regels());
 
+/* ---------- menu op het beginscherm ---------- */
+$('#home-menu').addEventListener('click', () => { audio(); modal('hmenu'); });
+$('#hmenu').addEventListener('click', e => {
+  if(e.target.id==='hmenu'){ modal('hmenu', false); return; }
+  const b = e.target.closest('button'); if(!b) return; const d = b.dataset;
+  if('dicht' in d) modal('hmenu', false);
+  else if('hsnel' in d){ modal('hmenu', false); $('#home-snel').click(); }
+  else if('hnieuw' in d){ modal('hmenu', false); $('#home-nieuw').click(); }
+  else if('hregels' in d){ modal('hmenu', false); regels(); }
+  else if('hinstall' in d){ modal('hmenu', false); installUitleg(); }
+});
+
+/* ---------- op het beginscherm zetten ---------- */
+let installPrompt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
+addEventListener('appinstalled', () => { installPrompt = null; });
+function apparaat(){
+  const ua = navigator.userAgent;
+  if(/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+  if(/Android/.test(ua)) return 'android';
+  if(/Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua)) return 'mac';
+  if(/Firefox/.test(ua)) return 'firefox';
+  return 'pc';
+}
+function installUitleg(){
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const deel = '<span class="ik">⬆︎</span>';
+  const STAP = {
+    ios: [tr('iPhone en iPad','iPhone and iPad'), [tr(`Open doodlepanic.com in Safari en tik op de deelknop ${deel}. Zie je die niet? Tik dan eerst op <b>⋯</b>.`,`Open doodlepanic.com in Safari and tap the Share button ${deel}. Can’t see it? Tap <b>⋯</b> first.`), tr('Kies <b>Zet op beginscherm</b>.','Choose <b>Add to Home Screen</b>.'), tr('Tik op <b>Voeg toe</b>.','Tap <b>Add</b>.')]],
+    android: ['Android', [tr('Open doodlepanic.com in Chrome en tik rechtsboven op <b>⋮</b>.','Open doodlepanic.com in Chrome and tap <b>⋮</b> at the top right.'), tr('Kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.','Choose <b>Install app</b> or <b>Add to Home screen</b>.'), tr('Tik op <b>Installeren</b>.','Tap <b>Install</b>.')]],
+    pc: [tr('Computer (Chrome of Edge)','Computer (Chrome or Edge)'), [tr('Klik rechts in de adresbalk op het installeer-icoon <span class="ik">⊕</span>.','Click the install icon <span class="ik">⊕</span> at the right of the address bar.'), tr('Zie je dat niet? Open het menu <b>⋮</b> en kies <b>Installeren</b> (soms onder <b>Opslaan en delen</b> of <b>Apps</b>).','Can’t see it? Open the <b>⋮</b> menu and choose <b>Install</b> (sometimes under <b>Save and share</b> or <b>Apps</b>).')]],
+    mac: [tr('Mac (Safari)','Mac (Safari)'), [tr('Kies in de menubalk <b>Archief</b> en dan <b>Voeg toe aan Dock</b>.','In the menu bar choose <b>File</b>, then <b>Add to Dock</b>.')]],
+    firefox: ['Firefox', [tr('Firefox op de computer kan geen apps installeren. Zet een bladwijzer, of open doodlepanic.com in Chrome, Edge of Safari.','Firefox on desktop can’t install apps. Add a bookmark, or open doodlepanic.com in Chrome, Edge or Safari.')]],
+  };
+  const mijn = apparaat();
+  const blok = (k, open) => `<details class="inst ${open?'mine':''}" ${open?'open':''}><summary>${STAP[k][0]}${open?`<em>${tr('jouw apparaat','your device')}</em>`:''}</summary><ol>${STAP[k][1].map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+  let h = '';
+  if(standalone) h = `<div class="inst-ok">✓ ${tr('Doodle Panic staat al op je beginscherm.','Doodle Panic is already installed.')}</div>`;
+  else if(installPrompt) h = `<button class="btn mint inst-knop" data-nu>${tr('Nu installeren','Install now')}</button>`;
+  h += blok(mijn, !standalone) + ['ios','android','pc','mac'].filter(k=>k!==mijn).map(k=>blok(k,false)).join('');
+  $('#inst-body').innerHTML = h;
+  modal('install');
+}
+$('#install').addEventListener('click', async e => {
+  if(e.target.id==='install' || e.target.closest('[data-dicht]')){ modal('install', false); return; }
+  if(e.target.closest('[data-nu]') && installPrompt){ installPrompt.prompt(); const r = await installPrompt.userChoice; installPrompt = null; if(r.outcome==='accepted') modal('install', false); }
+});
+
 /* ---------- start ---------- */
 const vasteTeksten = [...document.querySelectorAll('[data-en]')].map(el => [el, el.textContent]);
 function kiesTaal(taal){
@@ -1015,7 +1063,7 @@ function kiesTaal(taal){
   }
   for(const [el, nl] of vasteTeksten) el.textContent = tr(nl, el.dataset.en);
   if(TEL){
-    $('.home-foot').textContent = tr('2 tot 10 teams · whiteboard + stiften','2 to 10 teams · whiteboard + markers');
+    $('.home-foot span').textContent = tr('2 tot 10 teams · whiteboard + stiften','2 to 10 teams · whiteboard + markers');
     $('#rotate b').textContent = tr('Draai je telefoon','Rotate your phone');
     $('#rotate span').textContent = tr('Op de telefoon speel je Doodle Panic rechtop','Play Doodle Panic in portrait on your phone');
   }

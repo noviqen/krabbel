@@ -8,15 +8,22 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Doodle Panic">
 <meta name="theme-color" content="#06060C">
-<meta name="robots" content="noindex">
+<meta name="description" content="Doodle Panic: het teken- en raadspel voor op feestjes. Eén tekent op het whiteboard, de rest raadt voordat de tijd op is. Gratis, met je telefoon of iPad als spelleider.">
+<link rel="canonical" href="https://doodlepanic.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://doodlepanic.com/">
+<meta property="og:site_name" content="Doodle Panic">
+<meta property="og:title" content="Doodle Panic – the draw &amp; guess party game">
+<meta property="og:description" content="The clock is ticking. Your team is screaming. And your giraffe looks like a potato. Free party game: whiteboard + your phone or iPad.">
+<meta property="og:image" content="https://doodlepanic.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Doodle Panic</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <div id="bgfx"><div class="aurora" id="aurora"></div><div class="gridfx"></div><div class="grain"></div></div>
@@ -26,6 +33,7 @@
 
   <!-- HOME -->
   <section class="scr" id="home">
+    <button class="ghost glass home-menu" id="home-menu" aria-label="Menu">☰</button>
     <div class="count taal" role="group" aria-label="Taal">
       <button data-taal="nl" lang="nl" aria-label="Nederlands">NL</button>
       <button data-taal="en" lang="en" aria-label="English">EN</button>
@@ -47,7 +55,7 @@
         <button class="ghost glass" id="home-regels" style="height:96px" data-en="Rules">Spelregels</button>
       </div>
     </div>
-    <div class="home-foot" data-en="2 to 10 teams · whiteboard + markers · iPad in landscape">2 tot 10 teams · whiteboard + stiften · iPad liggend</div>
+    <div class="home-foot"><span data-en="2 to 10 teams · whiteboard + markers · iPad in landscape">2 tot 10 teams · whiteboard + stiften · iPad liggend</span> · <a href="privacy.html">Privacy</a></div>
   </section>
 
   <!-- INSTELLEN -->
@@ -128,6 +136,23 @@
       <button class="ghost glass" data-stop style="color:#FF8FB0" data-en="End game">Spel stoppen</button>
     </div>
   </div></div>
+  <div class="modal" id="hmenu"><div class="mbox glass">
+    <div class="h2 disp">Menu</div>
+    <div class="mlist">
+      <button class="ghost glass" data-hsnel data-en="▶ Quick start">▶ Snel starten</button>
+      <button class="ghost glass" data-hnieuw data-en="⚙ Choose settings">⚙ Zelf instellen</button>
+      <button class="ghost glass" data-hregels data-en="📖 Rules">📖 Spelregels</button>
+      <button class="ghost glass" data-hinstall data-en="📲 Add to home screen">📲 Op je beginscherm zetten</button>
+      <a class="ghost glass" href="privacy.html" data-en="🔒 Privacy">🔒 Privacy</a>
+      <button class="ghost glass" data-dicht data-en="Close">Sluiten</button>
+    </div>
+  </div></div>
+  <div class="modal" id="install"><div class="mbox glass ibox">
+    <div class="h2 disp" data-en="Install as an app">Zet het op je beginscherm</div>
+    <div class="lead" data-en="Opens full screen like an app, with one tap, and works without internet.">Dan opent het met één tik op volledig scherm, net als een app, en werkt het ook zonder internet.</div>
+    <div id="inst-body"></div>
+    <div class="confirm-row"><button class="btn" data-dicht data-en="Got it">Klaar</button></div>
+  </div></div>
   <div class="modal" id="pauze"><div class="mbox glass" style="text-align:center">
     <div class="h2 disp" data-en="Paused">Gepauzeerd</div><div class="lead" data-en="The timer is paused.">De klok staat stil.</div>
     <div class="confirm-row"><button class="ghost glass" id="pauze-stop" data-en="End turn">Beurt stoppen</button><button class="btn mint" id="pauze-verder" data-en="Resume ▶">Verder ▶</button></div>
@@ -149,6 +174,6 @@
 
 <script src="woorden.js?v=5"></script>
 <script src="woorden-en.js?v=3"></script>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>
