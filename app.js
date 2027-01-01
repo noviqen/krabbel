@@ -377,11 +377,12 @@ $('#setup').addEventListener('input', e => { if(e.target.dataset.tnaam!==undefin
 /* ================================================================
    SPEL
    ================================================================ */
-function maakBord(mode, L, variant){
+const PITTIG_NIV = ['zwaar','extreem'];   // Pittig-vakjes alleen op deze niveaus
+function maakBord(mode, L, variant, niveau){
   const v = [];
   // patroon zonder dezelfde soort naast elkaar
   const vol = ['ding','doen','dier','plek','pittig','ding','dier','doen','plek','ding','pittig','dier','plek','doen'];
-  const pat = isKidVar(variant) ? ['ding','dier','doen','plek','dier','ding','plek','doen'] : vol;
+  const pat = isKidVar(variant) || !PITTIG_NIV.includes(niveau) ? ['ding','dier','doen','plek','dier','ding','plek','doen'] : vol;
   for(let i=0;i<L;i++) v.push(pat[i % pat.length]);
   if(mode==='klassiek') for(let i=6;i<L-1;i+=7) v[i]='iedereen';
   v[0]='start'; v[L-1]='finish';
@@ -391,7 +392,7 @@ function startSpel(){
   const solo = SET.mode==='solo', n = solo ? SET.solo.length : SET.aantal, L = bordLengte(SET.mode, SET.duur, n) + (solo ? 1 : 0);
   S = {
     taal:SET.taal, variant:SET.mode, mode:VARIANT[SET.mode].engine, finale:VARIANT[SET.mode].finale, opts:{...SET.opts}, niveau:SET.niveau, tijd: SET.mode==='kind' ? SET.tijdK : SET.tijd, L,
-    bord: maakBord(VARIANT[SET.mode].engine, L, SET.mode),
+    bord: maakBord(VARIANT[SET.mode].engine, L, SET.mode, SET.niveau),
     teams: solo ? SET.solo.map((p,i) => ({naam:p.naam, kleur:i, spelers:[{...p}], pos:0, beurt:0, klaar:false}))
       : SET.teams.slice(0,n).map((t,i) => ({naam:t.naam.trim(), kleur:i, spelers:ordenSpelers(t.spelers.length ? t.spelers : [{naam:'', kind:false, lft:'18'}]), pos:0, beurt:rnd(t.spelers.length||1), klaar:false})),
     dobbel: dobbelVoor(SET.mode), nogEens: nogEensVoor(SET.mode),
@@ -633,7 +634,7 @@ async function aftellen(){
   for(const n of [3,2,1]){ $('#c3').innerHTML = `<b class="disp">${n}</b><small>${tr('Naar het whiteboard!','To the whiteboard!')}</small>`; SND.tak(); await wacht(900); }
   startKlok();
 }
-function stopKlok(){ if(T){ clearInterval(T.iv); T = null; } }
+function stopKlok(){ if(T){ ui.verstreken = T.tot - T.rest; clearInterval(T.iv); T = null; } }
 function startKlok(){
   stopKlok(); SND.start();
   const alle = ui.soort==='iedereen' || S.mode==='solo';
@@ -762,12 +763,38 @@ $('#result').addEventListener('click', e => {
 
 async function verwerk(){
   const r = ui.res, tk = tekenaar();
+  noteer(r, tk);
   bord(); ui.bezig = true;
   await wacht(350);
   if(S.tiebreak){ await verwerkTiebreak(r); ui.bezig=false; return; }
   if(S.mode==='solo') await soloRegels(r, tk); else if(S.mode==='klassiek') await klassiek(r, tk); else await krabbel(r, tk);
   if(ui.direct && S.fase==='gooien' && !S.klaar){ ui.direct = false; await wacht(250); return gooi(); }
   ui.bezig = false;
+}
+
+/* ---- prijsjes: bijhouden ---- */
+function noteer(r, tk){
+  const st = S.stats || (S.stats = {snel:null, geraden:{}, gestolen:{}, mis:{}, teken:{}});
+  const tel = (o,k) => { o[k] = (o[k]||0) + 1; };
+  if(r.type==='op' || r.type==='mis'){ tel(st.mis, tk.team); return; }
+  tel(st.geraden, r.team);
+  if(r.type==='steel') tel(st.gestolen, r.team);
+  if(tk.speler.naam && r.type!=='steel') tel(st.teken, tk.team+'|'+tk.speler.naam);
+  const sec = Math.max(1, Math.round(ui.verstreken ?? ui.tijd));
+  if(r.type!=='steel' && (!st.snel || sec < st.snel.s)) st.snel = {s:sec, w:ui.kaart.w, team:tk.team, naam:tk.speler.naam||''};
+}
+function prijsjes(){
+  const st = S.stats; if(!st) return [];
+  const top = o => { const e = Object.entries(o).sort((a,b)=>b[1]-a[1]); return e.length && (e.length===1 || e[0][1]>e[1][1]) ? e[0] : null; };
+  const kl = i => TEAMKLEUR[S.teams[i].kleur].tekst, tn = i => `<span style="color:${kl(i)}">${esc(S.teams[i].naam)}</span>`;
+  const uit = [];
+  if(st.snel) uit.push(['⚡️', tr('Snelste tekening','Fastest drawing'), `${st.snel.naam && S.mode!=='solo' ? `<span style="color:${kl(st.snel.team)}">${esc(st.snel.naam)}</span>` : tn(st.snel.team)}: “${esc(st.snel.w)}” ${tr('in','in')} ${st.snel.s} s`]);
+  const t = top(st.teken);
+  if(t && S.mode!=='solo'){ const [team, naam] = t[0].split('|'); uit.push(['🖍️', tr('Beste tekenaar','Best artist'), `<span style="color:${kl(+team)}">${esc(naam)}</span>: ${t[1]} ${tr('keer geraden','correct')}`]); }
+  else { const g = top(st.geraden); if(g && g[1]>1) uit.push(['🎯', S.mode==='solo'?tr('Beste rader','Best guesser'):tr('Beste raders','Best guessers'), `${tn(+g[0])}: ${g[1]} ${tr('woorden','words')}`]); }
+  const d = top(st.gestolen); if(d) uit.push(['🦝', tr('Meesterdief','Master thief'), `${tn(+d[0])} ${tr('stal','stole')} ${d[1]} ${d[1]===1?tr('keer','time'):tr('keer','times')}`]);
+  const m = top(st.mis); if(m && m[1]>1) uit.push(['🥔', tr('Aardappelprijs','Potato prize'), `${tn(+m[0])}: ${m[1]}${tr(' keer niet geraden',' missed drawings')}`]);
+  return uit.slice(0,4);
 }
 
 /* ---- ieder voor zich ---- */
@@ -879,6 +906,9 @@ function winnaar(i){
   $('#w-title').style.fontSize = samen.length>1 ? '64px' : '';
   const volg = S.teams.map((t,j)=>({t,j})).sort((a,b)=> (b.j===i)-(a.j===i) || b.t.pos-a.t.pos);
   $('#w-rank').innerHTML = volg.map((x,n) => `<div class="r"><b>${n+1}</b><span class="orb" style="${orbStijl(x.t.kleur,16)};width:24px;height:24px"></span>${esc(x.t.naam)}<em>${S.mode==='solo' ? x.t.pos+tr(' punten',x.t.pos===1?' point':' points') : tr('vakje ','square ')+Math.min(x.t.pos+1,S.L)}</em></div>`).join('');
+  const pr = prijsjes();
+  $('#w-prijs').innerHTML = pr.map(([ic,t,w]) => `<div class="pz glass"><span class="pzi">${ic}</span><span><small>${t}</small><b>${w}</b></span></div>`).join('');
+  $('#w-prijs').style.display = pr.length ? '' : 'none';
   confetti();
 }
 function confetti(){
@@ -908,7 +938,7 @@ function regels(){
     <li>Correct guess? Tap <b>Got it</b>. Check “Also accepted” for other answers that count.</li>
     <li>Made a mistake? Tap <b>Undo</b> on the board to undo the last turn.</li>
   </ol>
-  <h3 style="margin-top:22px">Cards</h3><ul>${BASIS.map(k=>`<li><b>${CATS[k].naam}</b>: ${({ding:'a thing',dier:'an animal, job or character',doen:'something you do',plek:'a place or building',pittig:'a difficult or abstract idea'})[k]}</li>`).join('')}<li><b>All play</b>: all teams guess together</li></ul></div>
+  <h3 style="margin-top:22px">Cards</h3><ul>${BASIS.map(k=>`<li><b>${CATS[k].naam}</b>: ${({ding:'a thing',dier:'an animal, job or character',doen:'something you do',plek:'a place or building',pittig:'a difficult or abstract idea, only on the board at Harder and Very hard'})[k]}</li>`).join('')}<li><b>All play</b>: all teams guess together</li></ul></div>
   <div><h3>Solo</h3><ul><li>3 to 10 players, no teams. Take turns drawing while <b>everyone else guesses</b>.</li><li>The first correct guess scores <b>2 points</b>, or <b>3</b> within 30 s. The artist scores <b>1 point</b>. Each point moves you one square.</li></ul>
   <h3 style="margin-top:22px">Kids</h3><ul><li>Every word has a <b>picture</b> so kids who can’t read yet can play too.</li><li>Longer turns and rolls of 1 to 3. <b>Take turns</b> and pass to the next team after rolling. First to the finish wins. Swap one word per turn.</li></ul>
   <h3 style="margin-top:22px">Parent &amp; child</h3><ul><li>Each team has kids and parents who take turns drawing. Teams take turns and roll 1 to 3.</li><li><b>Child draws</b> a word with a picture in 90 s. <b>Parent draws</b> a harder word in 60 s, still easy enough for a child to guess.</li></ul>
@@ -931,7 +961,7 @@ function regels(){
     <li>Goed geraden? Tik op <b>Geraden</b>. Discussie? Bij "Ook goed" staan woorden die ook tellen.</li>
     <li>Verkeerd getikt? <b>Herstel</b> op het bord zet de laatste beurt terug.</li>
   </ol>
-  <h3 style="margin-top:22px">Kaarten</h3><ul>${BASIS.map(k=>`<li><b>${CATS[k].naam}</b>: ${({ding:'een voorwerp',dier:'een dier, beroep of figuur',doen:'iets wat je doet',plek:'een plek of gebouw',pittig:'lastig of abstract'})[k]}</li>`).join('')}<li><b>Iedereen raadt mee</b>: alle teams tegelijk</li></ul></div>
+  <h3 style="margin-top:22px">Kaarten</h3><ul>${BASIS.map(k=>`<li><b>${CATS[k].naam}</b>: ${({ding:'een voorwerp',dier:'een dier, beroep of figuur',doen:'iets wat je doet',plek:'een plek of gebouw',pittig:'lastig of abstract, alleen op het bord bij Nog moeilijker en Heel moeilijk'})[k]}</li>`).join('')}<li><b>Iedereen raadt mee</b>: alle teams tegelijk</li></ul></div>
   <div><h3>Ieder voor zich</h3><ul><li>3 tot 10 spelers zonder teams. Om de beurt tekent er één, <b>alle anderen raden</b>.</li><li>Wie het eerst raadt: <b>2 punten</b>, binnen 30 s <b>3</b>. De tekenaar krijgt <b>1 punt</b>. Punten zijn stappen op het bord.</li></ul>
   <h3 style="margin-top:22px">Kinderen</h3><ul><li>Elk woord met een <b>plaatje</b>, ook voor kinderen die nog niet lezen.</li><li>Meer tijd, dobbelsteen van 1 tot 3, <b>om de beurt</b>: na het gooien is het volgende team. Wie het eerst bij de finish is wint. Eén keer per beurt een ander woord.</li></ul>
   <h3 style="margin-top:22px">Ouder &amp; kind</h3><ul><li>Elk team heeft kinderen én ouders. Om de beurt tekent een kind en een ouder. Dobbelsteen van 1 tot 3, teams om de beurt.</li><li><b>Kind tekent</b>: woord met plaatje, 90 s. <b>Ouder tekent</b>: iets lastiger woord, 60 s, maar wel te raden voor het kind.</li></ul>

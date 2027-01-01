@@ -698,3 +698,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .phone .home-btns{display:grid;grid-template-columns:1fr 1fr}
 .phone .home-btns .btn,.phone .home-btns #home-verder{grid-column:1/-1}
 .phone .home-btns .ghost{padding:0 10px}
+
+/* ---------- PRIJSJES (winnaar) ---------- */
+.win-info{display:flex;gap:24px;align-items:flex-start;margin-top:40px}
+.win-info .rank{margin-top:0}
+.prijs{display:flex;flex-direction:column;gap:12px;width:430px;text-align:left}
+.pz{display:flex;align-items:center;gap:16px;padding:14px 20px}
+.pzi{font-size:32px;line-height:1;flex:none}
+.pz small{display:block;font:700 12px Manrope;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.pz b{display:block;font-size:18px;font-weight:700;margin-top:4px;line-height:1.3}
+.win-c .res-btns{margin-top:36px}
+.phone .win-c{justify-content:flex-start;overflow-y:auto}
+.phone .win-c>:first-child{margin-top:auto}
+.phone .win-c>:last-child{margin-bottom:auto}
+.phone .win-info{flex-direction:column;gap:12px;width:100%;margin-top:26px}
+.phone .prijs{width:100%;gap:8px}
+.phone .pz{padding:10px 14px;gap:12px}
+.phone .pzi{font-size:24px}
+.phone .pz b{font-size:15px}
+.phone .win-c .res-btns{margin-top:22px}
