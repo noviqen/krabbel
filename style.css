@@ -950,3 +950,5 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .hamb{flex-direction:column;gap:5px}
 .hamb i{display:block;width:20px;height:2px;background:#fff}
 .phone .hamb{gap:4px}.phone .hamb i{width:16px}
+.ik{line-height:1;margin:0 2px}
+.ik svg{display:block}

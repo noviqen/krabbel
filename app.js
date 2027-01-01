@@ -1048,12 +1048,27 @@ function apparaat(){
 }
 function installUitleg(){
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  const deel = '<span class="ik">⬆︎</span>';
+  // echte iconen zoals op het toestel
+  const svg = d => `<span class="ik"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
+  const deel = svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M8 10H6v11h12V10h-2"/>');
+  const plus = svg('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>');
+  const drie = '<span class="ik">•••</span>', drieV = '<span class="ik">⋮</span>', edge = '<span class="ik">···</span>';
+  const inst = svg('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 7v6M9.5 10.5L12 13l2.5-2.5"/>');
   const STAP = {
-    ios: [tr('iPhone en iPad','iPhone and iPad'), [tr(`Open doodlepanic.com in Safari en tik op de deelknop ${deel}. Zie je die niet? Tik dan eerst op <b>⋯</b>.`,`Open doodlepanic.com in Safari and tap the Share button ${deel}. Can’t see it? Tap <b>⋯</b> first.`), tr('Kies <b>Zet op beginscherm</b>.','Choose <b>Add to Home Screen</b>.'), tr('Tik op <b>Voeg toe</b>.','Tap <b>Add</b>.')]],
-    android: ['Android', [tr('Open doodlepanic.com in Chrome en tik rechtsboven op <b>⋮</b>.','Open doodlepanic.com in Chrome and tap <b>⋮</b> at the top right.'), tr('Kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.','Choose <b>Install app</b> or <b>Add to Home screen</b>.'), tr('Tik op <b>Installeren</b>.','Tap <b>Install</b>.')]],
-    pc: [tr('Computer (Chrome of Edge)','Computer (Chrome or Edge)'), [tr('Klik rechts in de adresbalk op het installeer-icoon <span class="ik">⊕</span>.','Click the install icon <span class="ik">⊕</span> at the right of the address bar.'), tr('Zie je dat niet? Open het menu <b>⋮</b> en kies <b>Installeren</b> (soms onder <b>Opslaan en delen</b> of <b>Apps</b>).','Can’t see it? Open the <b>⋮</b> menu and choose <b>Install</b> (sometimes under <b>Save and share</b> or <b>Apps</b>).')]],
-    mac: [tr('Mac (Safari)','Mac (Safari)'), [tr('Kies in de menubalk <b>Archief</b> en dan <b>Voeg toe aan Dock</b>.','In the menu bar choose <b>File</b>, then <b>Add to Dock</b>.')]],
+    ios: [tr('iPhone en iPad','iPhone and iPad'), [
+      tr('Open doodlepanic.com in <b>Safari</b>. Kom je uit WhatsApp of een andere app? Kies dan eerst <b>Open in Safari</b>.','Open doodlepanic.com in <b>Safari</b>. Coming from WhatsApp or another app? Choose <b>Open in Safari</b> first.'),
+      tr(`Tik op ${drie} naast de adresbalk en dan op <b>Deel</b> ${deel}. Zie je de deelknop ${deel} al staan? Tik daar dan meteen op.`,`Tap ${drie} next to the address bar, then <b>Share</b> ${deel}. If you already see the Share button ${deel}, tap it.`),
+      tr(`Scroll omlaag en kies <b>Zet op beginscherm</b> ${plus}.`,`Scroll down and choose <b>Add to Home Screen</b> ${plus}.`),
+      tr('Laat <b>Open als webapp</b> aan staan en tik op <b>Voeg toe</b>.','Keep <b>Open as Web App</b> switched on and tap <b>Add</b>.')]],
+    android: ['Android', [
+      tr(`Open doodlepanic.com in <b>Chrome</b> en tik rechtsboven op ${drieV}.`,`Open doodlepanic.com in <b>Chrome</b> and tap ${drieV} at the top right.`),
+      tr('Kies <b>Toevoegen aan startscherm</b> (soms heet het <b>App installeren</b>).','Choose <b>Add to Home screen</b> (sometimes called <b>Install app</b>).'),
+      tr('Tik op <b>Installeren</b>.','Tap <b>Install</b>.')]],
+    pc: [tr('Computer (Chrome of Edge)','Computer (Chrome or Edge)'), [
+      tr(`<b>Chrome:</b> klik rechts in de adresbalk op ${inst}. Of open het menu ${drieV}, kies <b>Casten, opslaan en delen</b> en dan <b>Pagina installeren als app</b>.`,`<b>Chrome:</b> click ${inst} at the right of the address bar. Or open the ${drieV} menu, choose <b>Cast, save, and share</b>, then <b>Install page as app</b>.`),
+      tr(`<b>Edge:</b> open het menu ${edge}, kies <b>Apps</b> en dan <b>Deze site als app installeren</b>.`,`<b>Edge:</b> open the ${edge} menu, choose <b>Apps</b>, then <b>Install this site as an app</b>.`)]],
+    mac: [tr('Mac (Safari)','Mac (Safari)'), [
+      tr(`Kies in de menubalk <b>Archief</b> en dan <b>Voeg toe aan Dock</b>. Of klik op de deelknop ${deel} en kies <b>Voeg toe aan Dock</b>.`,`In the menu bar choose <b>File</b>, then <b>Add to Dock</b>. Or click the Share button ${deel} and choose <b>Add to Dock</b>.`)]],
     firefox: ['Firefox', [tr('Firefox op de computer kan geen apps installeren. Zet een bladwijzer, of open doodlepanic.com in Chrome, Edge of Safari.','Firefox on desktop can’t install apps. Add a bookmark, or open doodlepanic.com in Chrome, Edge or Safari.')]],
   };
   const mijn = apparaat();
