@@ -16,27 +16,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <div id="bgfx"><div class="aurora" id="aurora"></div><div class="gridfx"></div><div class="grain"></div></div>
-<div id="rotate"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><rect x="6" y="2" width="12" height="20"/><path d="M20 9a8 8 0 0 1 0 6M4 9a8 8 0 0 0 0 6"/></svg><b>Draai je iPad</b>Krabbel speel je liggend</div>
+<div id="rotate"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><rect x="6" y="2" width="12" height="20"/><path d="M20 9a8 8 0 0 1 0 6M4 9a8 8 0 0 0 0 6"/></svg><b data-en="Rotate your iPad">Draai je iPad</b><span data-en="Play Krabbel in landscape">Krabbel speel je liggend</span></div>
 
 <div id="stage">
 
   <!-- HOME -->
   <section class="scr" id="home">
+    <div class="count taal" role="group" aria-label="Taal">
+      <button data-taal="nl" lang="nl" aria-label="Nederlands">NL</button>
+      <button data-taal="en" lang="en" aria-label="English">EN</button>
+    </div>
     <div class="home-c">
       <div class="mark home-mark"></div>
       <div class="home-title disp gtxt">krabbel</div>
-      <div class="home-sub">Tekenen op het whiteboard. Raden in teams. De iPad houdt alles bij.</div>
+      <div class="home-sub" data-en="Draw on the whiteboard. Guess in teams. The iPad keeps score.">Tekenen op het whiteboard. Raden in teams. De iPad houdt alles bij.</div>
       <div class="home-btns">
-        <button class="btn" id="home-nieuw">Nieuw spel ▶</button>
-        <button class="ghost glass" id="home-verder" style="height:96px">Verder spelen</button>
-        <button class="ghost glass" id="home-regels" style="height:96px">Spelregels</button>
+        <button class="btn" id="home-nieuw" data-en="New game ▶">Nieuw spel ▶</button>
+        <button class="ghost glass" id="home-verder" style="height:96px" data-en="Resume">Verder spelen</button>
+        <button class="ghost glass" id="home-regels" style="height:96px" data-en="Rules">Spelregels</button>
       </div>
     </div>
-    <div class="home-foot">2 tot 4 teams · whiteboard + stiften · iPad liggend</div>
+    <div class="home-foot" data-en="2 to 10 teams · whiteboard + markers · iPad in landscape">2 tot 10 teams · whiteboard + stiften · iPad liggend</div>
   </section>
 
   <!-- INSTELLEN -->
@@ -51,12 +55,12 @@
     <div class="top"><div class="logo disp"><div class="mark"></div>krabbel</div><div class="pills" id="b-pills"></div></div>
     <div class="board" id="b-board"></div>
     <aside class="side glass">
-      <div class="lab">Stand</div>
+      <div class="lab" data-en="Scores">Stand</div>
       <div id="b-stand" style="margin-top:4px"></div>
       <div style="height:1px;background:var(--line);margin:12px 0 18px"></div>
-      <div class="lab">Kaarten</div>
+      <div class="lab" data-en="Cards">Kaarten</div>
       <div class="legend" id="b-legend"></div>
-      <div class="side-foot"><button class="ghost glass" data-regels>Spelregels</button><button class="ghost glass" id="b-herstel" data-herstelknop>↶ Herstel</button></div>
+      <div class="side-foot"><button class="ghost glass" data-regels data-en="Rules">Spelregels</button><button class="ghost glass" id="b-herstel" data-herstelknop data-en="↶ Undo">↶ Herstel</button></div>
     </aside>
     <div class="next glass"><div class="avatar disp" id="b-avatar"></div><div id="b-next" style="display:contents"></div></div>
     <div class="toast" id="toast"></div>
@@ -65,14 +69,14 @@
 
   <!-- GEHEIM WOORD -->
   <section class="scr" id="secret">
-    <button class="ghost glass back-x" id="sc-terug" style="height:56px;font-size:17px">← Bord</button>
+    <button class="ghost glass back-x" id="sc-terug" style="height:56px;font-size:17px" data-en="← Board">← Bord</button>
     <div class="center">
       <div class="kicker" id="sc-kick"></div>
       <div class="big disp" id="sc-big"></div>
-      <div class="sub">De rest kijkt naar het whiteboard</div>
+      <div class="sub" data-en="Everyone else, look at the whiteboard">De rest kijkt naar het whiteboard</div>
       <div class="card glass" id="sc-card"></div>
-      <button class="hold glass" id="sc-hold">Houd vast om je woord te zien</button>
-      <div class="after"><button class="ghost glass" id="sc-wissel" style="height:96px">↻ Ander woord</button><button class="btn mint" id="sc-start">Start de tijd ▶</button></div>
+      <button class="hold glass" id="sc-hold" data-en="Hold to see your word">Houd vast om je woord te zien</button>
+      <div class="after"><button class="ghost glass" id="sc-wissel" style="height:96px" data-en="↻ Swap word">↻ Ander woord</button><button class="btn mint" id="sc-start" data-en="Start timer ▶">Start de tijd ▶</button></div>
     </div>
   </section>
 
@@ -92,7 +96,7 @@
       <div class="res-steps" id="r-steps"></div>
       <div class="res-word" id="r-word"></div>
       <div id="r-late"></div>
-      <div class="res-btns"><button class="btn" data-verder>Naar het bord →</button></div>
+      <div class="res-btns"><button class="btn" data-verder data-en="Back to board →">Naar het bord →</button></div>
     </div>
   </section>
 
@@ -103,7 +107,7 @@
       <div class="trophy" id="w-trophy"></div>
       <div class="win-t disp" id="w-title"></div>
       <div class="rank glass" id="w-rank"></div>
-      <div class="res-btns"><button class="btn" id="w-again">Nog een keer ▶</button><button class="ghost glass" id="w-new" style="height:96px">Nieuw spel</button></div>
+      <div class="res-btns"><button class="btn" id="w-again" data-en="Play again ▶">Nog een keer ▶</button><button class="ghost glass" id="w-new" style="height:96px" data-en="New game">Nieuw spel</button></div>
     </div>
   </section>
 
@@ -111,32 +115,33 @@
   <div class="modal" id="menu"><div class="mbox glass">
     <div class="h2 disp">Menu</div>
     <div class="mlist">
-      <button class="ghost glass" data-dicht>▶ Verder spelen</button>
-      <button class="ghost glass" data-regels>Spelregels</button>
-      <button class="ghost glass" data-naarhome>Naar het beginscherm (spel blijft bewaard)</button>
-      <button class="ghost glass" data-stop style="color:#FF8FB0">Spel stoppen</button>
+      <button class="ghost glass" data-dicht data-en="▶ Resume">▶ Verder spelen</button>
+      <button class="ghost glass" data-regels data-en="Rules">Spelregels</button>
+      <button class="ghost glass" data-naarhome data-en="Home (game saved)">Naar het beginscherm (spel blijft bewaard)</button>
+      <button class="ghost glass" data-stop style="color:#FF8FB0" data-en="End game">Spel stoppen</button>
     </div>
   </div></div>
   <div class="modal" id="pauze"><div class="mbox glass" style="text-align:center">
-    <div class="h2 disp">Gepauzeerd</div><div class="lead">De klok staat stil.</div>
-    <div class="confirm-row"><button class="ghost glass" id="pauze-stop">Beurt stoppen</button><button class="btn mint" id="pauze-verder">Verder ▶</button></div>
+    <div class="h2 disp" data-en="Paused">Gepauzeerd</div><div class="lead" data-en="The timer is paused.">De klok staat stil.</div>
+    <div class="confirm-row"><button class="ghost glass" id="pauze-stop" data-en="End turn">Beurt stoppen</button><button class="btn mint" id="pauze-verder" data-en="Resume ▶">Verder ▶</button></div>
   </div></div>
   <div class="modal" id="confirm"><div class="mbox glass">
-    <div class="h2 disp">Spel stoppen?</div><div class="lead">De stand gaat verloren.</div>
-    <div class="confirm-row"><button class="ghost glass" data-nee>Nee, verder</button><button class="btn" data-ja>Ja, stoppen</button></div>
+    <div class="h2 disp" data-en="End game?">Spel stoppen?</div><div class="lead" data-en="Scores will be lost.">De stand gaat verloren.</div>
+    <div class="confirm-row"><button class="ghost glass" data-nee data-en="No, resume">Nee, verder</button><button class="btn" data-ja data-en="Yes, end game">Ja, stoppen</button></div>
   </div></div>
   <div class="modal" id="leeftijd"><div class="mbox glass lbox">
-    <div class="h2 disp" id="lft-titel">Hoe oud?</div><div class="lead">De woorden passen zich aan op de leeftijd.</div>
+    <div class="h2 disp" id="lft-titel" data-en="How old?">Hoe oud?</div><div class="lead" data-en="Words match the player’s age.">De woorden passen zich aan op de leeftijd.</div>
     <div class="lft-list" id="lft-keus"></div>
   </div></div>
   <div class="modal" id="rules"><div class="rbox glass">
     <button class="ghost glass rclose sq" data-dicht style="width:56px;height:56px;font-size:24px">×</button>
-    <div class="h2 disp">Spelregels</div>
+    <div class="h2 disp" data-en="Rules">Spelregels</div>
     <div class="rcols" id="rules-body"></div>
   </div></div>
 </div>
 
-<script src="woorden.js?v=3"></script>
-<script src="app.js?v=9"></script>
+<script src="woorden.js?v=4"></script>
+<script src="woorden-en.js?v=2"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

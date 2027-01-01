@@ -6,12 +6,14 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const KEY = 'krabbel-v1';
 
 /* ---------- vaste gegevens ---------- */
+const standaardTaal = navigator.language.toLowerCase().startsWith('nl') ? 'nl' : 'en';
+const tr = (nl, en) => SET.taal === 'nl' ? nl : en;
 const CATS = {
-  ding:   {naam:'Ding',            ic:'◆', c:['#FFE6B0','#FFC15C','#E07A1F']},
-  dier:   {naam:'Dier & persoon',  ic:'●', c:['#FFC2D3','#FF5C8A','#B0164A']},
-  doen:   {naam:'Doen',            ic:'⚡', c:['#B8FFE8','#3EF0B8','#0E9C72']},
-  plek:   {naam:'Plek',            ic:'▲', c:['#CFE1FF','#5B9BFF','#2340B5']},
-  pittig: {naam:'Pittig',          ic:'✦', c:['#E6D3FF','#B07CFF','#5B2BC9']},
+  ding:   {get naam(){return tr('Ding','Object')},            ic:'◆', c:['#FFE6B0','#FFC15C','#E07A1F']},
+  dier:   {get naam(){return tr('Dier & persoon','Animal & person')},  ic:'●', c:['#FFC2D3','#FF5C8A','#B0164A']},
+  doen:   {get naam(){return tr('Doen','Action')},            ic:'⚡', c:['#B8FFE8','#3EF0B8','#0E9C72']},
+  plek:   {get naam(){return tr('Plek','Place')},            ic:'▲', c:['#CFE1FF','#5B9BFF','#2340B5']},
+  pittig: {get naam(){return tr('Pittig','Tricky')},          ic:'✦', c:['#E6D3FF','#B07CFF','#5B2BC9']},
 };
 const ICON = {
   ding:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
@@ -31,15 +33,13 @@ const TEAMKLEUR = [
   {c:['#C9FFF4','#2DE0C0','#0B8A75'], tekst:'#7FF0DA', donker:true},
   {c:['#FFF6C2','#FFD93D','#B08A0B'], tekst:'#FFE680', donker:true},
   {c:['#FFFFFF','#C9C6E0','#6E6A90'], tekst:'#E6E4F5', donker:true},
+  {c:['#FFD6FF','#E94CF5','#8A0FA0'], tekst:'#F49BFF'},
+  {c:['#FFE2CC','#C9773D','#6E3510'], tekst:'#E0A577'},
 ];
+const MAXTEAMS = 10;
 const NAMEN = ['Team Ananas','Potloodpiraten','Stiftenvreters','De Krabbelaars','Kliederkoppen','Tekentijgers','Schetsheksen','Lijntjeslegendes','Gumgangsters','Krijtkanonnen'];
-const OPTIES = [
-  ['stelen',  'Stelen',                 'Laatste 15 seconden mogen alle teams meeraden. Gestolen = 1 stap.'],
-  ['snel',    'Snel geraden telt dubbel','Binnen 30 seconden geraden = 2 stappen, daarna 1.'],
-  ['pittig',  'Durf je Pittig?',         'Vóór je beurt mag je een Pittig-kaart kiezen voor +1 stap extra.'],
-  ['iedereen','Iedereen raadt mee',      'Na elke ronde één kaart waarbij alle teams tegelijk raden.'],
-  ['wissel',  'Ander woord',             'Eén keer per beurt een ander woord, zonder straf.'],
-];
+const NAMEN_EN = ['Team Pineapple','Pencil Pirates','Marker Munchers','Doodle Crew','Ink Blots','Tiger Tails','Sketch Wizards','Line Legends','Rubber Ducks','Chalk Champs'];
+const namenVoor = taal => taal==='nl' ? NAMEN : NAMEN_EN;
 const LENGTE = {solo:{kort:14,normaal:20,lang:30}, klassiek3:{kort:16,normaal:22,lang:30}, klassiek:{kort:24,normaal:36,lang:48}, krabbel:{kort:12,normaal:18,lang:26}, kind:{kort:12,normaal:16,lang:22}, ouderkind:{kort:12,normaal:16,lang:22}};
 /* dobbelsteen: klassiek kiesbaar (1-3 of 1-6), kinderspellen altijd 1-3 en om de beurt */
 const dobbelVoor = v => v==='klassiek' ? SET.dobbel : 3;
@@ -55,23 +55,25 @@ function schatMin(v, L, n){
   return Math.round(tot/N*beurt/5)*5;
 }
 
-/* ---------- niveaus ---------- */
-const NIVEAU = [['kind','Kinderen','Makkelijk',[1]], ['gezin','Gezin','Voor iedereen',[1,2]], ['moeilijk','Moeilijk','Meer uitdaging',[2,3]], ['zwaar','Nog moeilijker','Fanatiek',[3,4]], ['extreem','Heel moeilijk','Voor kenners',[4,5]]];
-const NIVNAAM = Object.fromEntries(NIVEAU.map(x=>[x[0],x[1]])); NIVNAAM.volwassen = 'Moeilijk';
-/* ---------- leeftijd per speler ---------- */
-const LFT = [['4','4 – 6 jaar','Woord met plaatje, voor wie nog niet leest'],['7','7 – 9 jaar','Makkelijke woorden met plaatje'],['10','10 – 12 jaar','Makkelijke en gewone woorden'],['13','13 – 17 jaar','Gewone en lastige woorden, nooit de zwaarste'],['18','Volwassen','Het niveau dat je voor het spel kiest']];
 const lftVan = p => p.kind ? (p.lft && p.lft!=='18' ? p.lft : '7') : '18';
-const lftKort = p => ({4:'4-6 jr',7:'7-9 jr',10:'10-12 jr',13:'13-17 jr',18:'18+'})[lftVan(p)];
+const lftKort = p => ({4:tr('4-6 jr','4-6 y'),7:tr('7-9 jr','7-9 y'),10:tr('10-12 jr','10-12 y'),13:tr('13-17 jr','13-17 y'),18:'18+'})[lftVan(p)];
 /* ---------- woorden ---------- */
-const WOORD = {};
-for (const k of BASIS) WOORD[k] = WOORDEN[k].trim().split('\n').map(r => { const [w,a,n,e,o] = r.split('|'); return {w, a: a ? a.split(';') : [], n:+n, e:e||'', o:o||''}; });
+const WOORD = {nl:{}, en:{}};
+for (const [taal, lijst] of Object.entries({nl:window.WOORDEN, en:window.WOORDEN_EN})) {
+  for (const k of BASIS) {
+    WOORD[taal][k] = lijst[k].trim().split('\n').map(r => {
+      const [w,a,n,e,o] = r.split('|');
+      return {w, a: a ? a.split(';') : [], n:+n, e:e||'', o:o||''};
+    });
+  }
+}
 
 /* ---------- staat ---------- */
 let S = null;
 const nieuweInstellingen = () => ({
-  stap:1, mode:'klassiek', opts:{stelen:true,snel:true,pittig:true,iedereen:true,wissel:true},
+  taal:standaardTaal, stap:1, mode:'klassiek', opts:{stelen:true,snel:true,pittig:true,iedereen:true,wissel:true},
   niveau:'gezin', duur:'normaal', tijd:60, tijdK:90, aantal:3, solo:[], dobbel:3, nogEens:true,
-  teams:[0,1,2,3].map(i => ({naam:NAMEN[i], spelers:[]})),
+  teams:namenVoor(standaardTaal).map((naam, naamIndex) => ({naam, naamIndex, spelers:[]})),
 });
 let SET = nieuweInstellingen();
 let PREV = null;            // voor herstel
@@ -79,7 +81,30 @@ let T = null;               // lopende klok
 let ui = {};                // tijdelijke dingen per scherm
 
 function bewaar(){ try{ localStorage.setItem(KEY, JSON.stringify({S,SET})); }catch(e){} }
-function laad(){ try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d){ if(d.SET) SET = Object.assign(nieuweInstellingen(), d.SET); S = d.S || null; if(SET.niveau==='volwassen') SET.niveau='moeilijk'; if(S && S.niveau==='volwassen') S.niveau='moeilijk'; if(S && !S.variant){ S.variant = S.mode; S.finale = S.mode==='klassiek'; } } }catch(e){} }
+function laad(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if(!d) return;
+    if(d.SET){
+      SET = Object.assign(nieuweInstellingen(), d.SET);
+      if(!['nl','en'].includes(SET.taal)) SET.taal = standaardTaal;
+      // Oude spellen hebben geen naamIndex. Bewaar onbekende namen als eigen invoer.
+      const oud = namenVoor(d.SET.taal || 'nl');
+      SET.teams.forEach(team => {
+        if(!('naamIndex' in team)) team.naamIndex = oud.indexOf(team.naam);
+      });
+      while(SET.teams.length < MAXTEAMS){
+        const naamIndex = oud.findIndex(n => !SET.teams.some(team => team.naam===n));
+        SET.teams.push({naam:oud[naamIndex], naamIndex, spelers:[]});
+      }
+    }
+    S = d.S || null;
+    if(S && !S.taal) S.taal = 'nl';
+    if(SET.niveau==='volwassen') SET.niveau='moeilijk';
+    if(S && S.niveau==='volwassen') S.niveau='moeilijk';
+    if(S && !S.variant){ S.variant = S.mode; S.finale = S.mode==='klassiek'; }
+  }catch(e){}
+}
 
 /* ---------- geluid ---------- */
 let AC = null;
@@ -112,7 +137,7 @@ document.addEventListener('visibilitychange', () => { if(document.visibilityStat
 /* ---------- schalen ---------- */
 // Telefoon: eigen staande indeling (ontwerpbreedte 430, hoogte volgt het scherm). iPad/computer: vast 1366x1024.
 const TEL = Math.min(screen.width, screen.height) < 600;
-const TOESTEL = TEL ? 'telefoon' : 'iPad';
+let TOESTEL;
 if(TEL) document.documentElement.classList.add('phone');
 function schaal(){
   const st = $('#stage');
@@ -145,7 +170,7 @@ function sfeer(naam){
 /* ---------- hulpjes ---------- */
 const orbStijl = (k, glow=28) => { const c = TEAMKLEUR[k].c; return `background:radial-gradient(circle at 30% 25%,${c[0]},${c[1]} 50%,${c[2]});box-shadow:0 0 ${glow}px -4px ${c[1]}`; };
 const catGrad = k => k==='iedereen' ? 'conic-gradient(from 45deg,#FFC15C,#FF5C8A,#B07CFF,#5B9BFF,#3EF0B8,#FFC15C)' : `linear-gradient(135deg,${CATS[k].c[0]},${CATS[k].c[1]} 45%,${CATS[k].c[2]})`;
-const catNaam = k => k==='iedereen' ? 'Iedereen raadt mee' : CATS[k].naam;
+const catNaam = k => k==='iedereen' ? tr('Iedereen raadt mee','All play') : CATS[k].naam;
 const catIc = (k, kl='currentColor') => `<svg viewBox="0 0 24 24" width="18" height="18" style="flex:none;vertical-align:-3px" fill="${k==='iedereen'?kl:'none'}" stroke="${k==='iedereen'?'none':kl}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</svg>`;
 const initiaal = n => { const w = n.replace(/^(team|de|het)\s+/i,'').trim(); return (w[0]||'?').toUpperCase(); };
 const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
@@ -163,112 +188,129 @@ function home(){
 /* ================================================================
    INSTELLEN
    ================================================================ */
-const VARIANT = {
-  klassiek: {naam:'Klassiek', kort:'De bekende regels, met dobbelsteen', engine:'klassiek', finale:true,
-    regels:['Het vakje waar je pion staat bepaalt de soort kaart','Geraden? Gooi de dobbelsteen en teken meteen weer (of kies: om de beurt)','Dobbelsteen 1 – 3 of 1 – 6, jij kiest','Niet geraden: het volgende team is aan de beurt','Sterrenvakje: alle teams raden mee','Op de finish nog één woord raden om te winnen']},
-  krabbel: {naam:'Krabbel-regels', kort:'Nieuwe regels, jij kiest wat meedoet', engine:'krabbel', finale:false,
-    regels:['Geen dobbelsteen: geraden = vooruit','Om de beurt, iedereen tekent even vaak','Wie na de ronde het verst voorbij de finish is, wint']},
-  kind: {naam:'Kinderen', kort:'Woord mét plaatje, meer tijd, simpel', engine:'klassiek', finale:false,
-    regels:['Bij elk woord een plaatje: ook voor kinderen die nog niet lezen','Alleen makkelijke, bekende woorden','Meer tijd per beurt (standaard 90 seconden)','Geraden? Gooi de dobbelsteen (1 – 3), dan is het volgende team','Om de beurt: niemand zit lang te wachten','Wie als eerste bij de finish is, wint','Geen Pittig-kaarten, niemand kan stelen','Eén keer per beurt mag je een ander woord kiezen']},
-  solo: {naam:'Ieder voor zich', kort:'3 tot 8 spelers, zonder teams', engine:'solo', finale:false,
-    regels:['Geen teams: iedereen speelt voor zichzelf','Om de beurt tekent één speler, alle anderen raden','Wie het eerst raadt: 2 punten, binnen 30 seconden 3','De tekenaar krijgt 1 punt als iemand het raadt','Punten zijn stappen op het bord','Bereikt iemand de finish, dan wordt de ronde afgemaakt: wie het verst is, wint']},
-  ouderkind: {naam:'Ouder & kind', kort:'Teams met kinderen én ouders, om en om', engine:'klassiek', finale:false,
-    regels:['Elk team heeft minstens één kind en één ouder','Om de beurt tekent een kind en een ouder','Kind tekent: woord mét plaatje, 90 seconden','Ouder tekent: iets lastiger woord, 60 seconden, maar wel te raden voor het kind','Geraden? Gooi de dobbelsteen (1 – 3), dan is het volgende team','Wie als eerste bij de finish is, wint']},
-};
+let OPTIES, NIVEAU, NIVNAAM, LFT, VARIANT;
+function vertaalSpel(){
+  OPTIES = [
+    ['stelen',  tr('Stelen','Steal'),                 tr('Laatste 15 seconden mogen alle teams meeraden. Gestolen = 1 stap.','All teams can guess in the last 15 seconds. Steal for 1 step.')],
+    ['snel',    tr('Snel geraden telt dubbel','Double for speed'),tr('Binnen 30 seconden geraden = 2 stappen, daarna 1.','Guess within 30 seconds for 2 steps, then 1.')],
+    ['pittig',  tr('Durf je Pittig?','Try Tricky?'),         tr('Vóór je beurt mag je een Pittig-kaart kiezen voor +1 stap extra.','Pick a Tricky card before your turn for 1 extra step.')],
+    ['iedereen',tr('Iedereen raadt mee','All play'),      tr('Na elke ronde één kaart waarbij alle teams tegelijk raden.','After each round, all teams guess the same card.')],
+    ['wissel',  tr('Ander woord','Swap word'),             tr('Eén keer per beurt een ander woord, zonder straf.','Swap one word per turn with no penalty.')],
+  ];
+  /* ---------- niveaus ---------- */
+  NIVEAU = [['kind',tr('Kinderen','Kids'),tr('Makkelijk','Easy'),[1]], ['gezin',tr('Gezin','Family'),tr('Voor iedereen','For everyone'),[1,2]], ['moeilijk',tr('Moeilijk','Hard'),tr('Meer uitdaging','A challenge'),[2,3]], ['zwaar',tr('Nog moeilijker','Harder'),tr('Fanatiek','Competitive'),[3,4]], ['extreem',tr('Heel moeilijk','Very hard'),tr('Voor kenners','For experts'),[4,5]]];
+  NIVNAAM = Object.fromEntries(NIVEAU.map(x=>[x[0],x[1]])); NIVNAAM.volwassen = tr('Moeilijk','Hard');
+  /* ---------- leeftijd per speler ---------- */
+  LFT = [['4',tr('4 – 6 jaar','Ages 4 – 6'),tr('Woord met plaatje, voor wie nog niet leest','Picture clues for children who can’t read yet')],['7',tr('7 – 9 jaar','Ages 7 – 9'),tr('Makkelijke woorden met plaatje','Easy words with pictures')],['10',tr('10 – 12 jaar','Ages 10 – 12'),tr('Makkelijke en gewone woorden','Easy and everyday words')],['13',tr('13 – 17 jaar','Ages 13 – 17'),tr('Gewone en lastige woorden, nooit de zwaarste','Everyday and harder words, never the hardest')],['18',tr('Volwassen','Adult'),tr('Het niveau dat je voor het spel kiest','The level you choose for the game')]];
+  VARIANT = {
+    klassiek: {naam:tr('Klassiek','Classic'), kort:tr('De bekende regels, met dobbelsteen','Familiar rules with a die'), engine:'klassiek', finale:true,
+      regels:[tr('Het vakje waar je pion staat bepaalt de soort kaart','Your square sets the card type'),tr('Geraden? Gooi de dobbelsteen en teken meteen weer (of kies: om de beurt)','Got it? Roll and draw again (or choose to take turns)'),tr('Dobbelsteen 1 – 3 of 1 – 6, jij kiest','Choose a die with 1 – 3 or 1 – 6'),tr('Niet geraden: het volgende team is aan de beurt','Missed it? The next team plays'),tr('Sterrenvakje: alle teams raden mee','Star square? All teams guess'),tr('Op de finish nog één woord raden om te winnen','Guess one last word at the finish to win')]},
+    krabbel: {naam:tr('Krabbel-regels','Krabbel rules'), kort:tr('Nieuwe regels, jij kiest wat meedoet','Mix and match the rules'), engine:'krabbel', finale:false,
+      regels:[tr('Geen dobbelsteen: geraden = vooruit','Skip the die. Guess right to move ahead'),tr('Om de beurt, iedereen tekent even vaak','Take turns so everyone draws equally often'),tr('Wie na de ronde het verst voorbij de finish is, wint','Furthest past the finish at the end of the round wins')]},
+    kind: {naam:tr('Kinderen','Kids'), kort:tr('Woord mét plaatje, meer tijd, simpel','Easy words, pictures and more time'), engine:'klassiek', finale:false,
+      regels:[tr('Bij elk woord een plaatje: ook voor kinderen die nog niet lezen','Every word has a picture for kids who can’t read yet'),tr('Alleen makkelijke, bekende woorden','Easy, familiar words only'),tr('Meer tijd per beurt (standaard 90 seconden)','Longer turns (90 seconds by default)'),tr('Geraden? Gooi de dobbelsteen (1 – 3), dan is het volgende team','Got it? Roll (1 – 3), then pass to the next team'),tr('Om de beurt: niemand zit lang te wachten','Take turns so no one waits long'),tr('Wie als eerste bij de finish is, wint','First to the finish wins'),tr('Geen Pittig-kaarten, niemand kan stelen','No Tricky cards or stealing'),tr('Eén keer per beurt mag je een ander woord kiezen','Swap one word per turn')]},
+    solo: {naam:tr('Ieder voor zich','Solo'), kort:tr('3 tot 10 spelers, zonder teams','3 to 10 players, no teams'), engine:'solo', finale:false,
+      regels:[tr('Geen teams: iedereen speelt voor zichzelf','Every player plays for themselves'),tr('Om de beurt tekent één speler, alle anderen raden','Take turns drawing while everyone else guesses'),tr('Wie het eerst raadt: 2 punten, binnen 30 seconden 3','First correct guess scores 2 points, or 3 within 30 seconds'),tr('De tekenaar krijgt 1 punt als iemand het raadt','The artist scores 1 point if someone gets it'),tr('Punten zijn stappen op het bord','Each point moves you one square'),tr('Bereikt iemand de finish, dan wordt de ronde afgemaakt: wie het verst is, wint','When someone reaches the finish, complete the round. Furthest ahead wins')]},
+    ouderkind: {naam:tr('Ouder & kind','Parent & child'), kort:tr('Teams met kinderen én ouders, om en om','Kids and parents take turns'), engine:'klassiek', finale:false,
+      regels:[tr('Elk team heeft minstens één kind en één ouder','Each team needs at least one child and one parent'),tr('Om de beurt tekent een kind en een ouder','Children and parents take turns drawing'),tr('Kind tekent: woord mét plaatje, 90 seconden','Child draws a word with a picture in 90 seconds'),tr('Ouder tekent: iets lastiger woord, 60 seconden, maar wel te raden voor het kind','Parent draws a harder word in 60 seconds, still easy enough for a child to guess'),tr('Geraden? Gooi de dobbelsteen (1 – 3), dan is het volgende team','Got it? Roll (1 – 3), then pass to the next team'),tr('Wie als eerste bij de finish is, wint','First to the finish wins')]},
+  };
+}
 const isKidVar = v => v==='kind' || v==='ouderkind';
 function setup(stap){
   if(stap) SET.stap = stap;
   if(!VARIANT[SET.mode]) SET.mode = 'klassiek';
   sfeer('paars'); show('setup');
   const st = SET.stap, V = VARIANT[SET.mode], vm = SET.mode;
-  const s3 = vm==='kind' ? `${({kort:'kort',normaal:'normaal',lang:'lang'})[SET.duur]} · ${SET.tijdK} s`
-           : vm==='ouderkind' ? `${({kort:'kort',normaal:'normaal',lang:'lang'})[SET.duur]} · 90 / 60 s`
-           : `${NIVNAAM[SET.niveau]} · ${({kort:'kort',normaal:'normaal',lang:'lang'})[SET.duur]} · ${SET.tijd} s`;
-  const nav = [['Spelvorm', V.naam], vm==='solo' ? ['Spelers', `${SET.solo.length} spelers`] : ['Teams', `${SET.aantal} teams`], [isKidVar(vm)?'Speelduur':'Niveau & tijd', s3]];
-  $('#setup-nav').innerHTML = `<div class="lab" style="margin-bottom:8px">Nieuw spel</div>` + nav.map((n,i) =>
+  const lengtes = {kort:tr('Kort','Short'),normaal:tr('Normaal','Standard'),lang:tr('Lang','Long')};
+  const s3 = vm==='kind' ? `${lengtes[SET.duur].toLowerCase()} · ${SET.tijdK} s`
+           : vm==='ouderkind' ? `${lengtes[SET.duur].toLowerCase()} · 90 / 60 s`
+           : `${NIVNAAM[SET.niveau]} · ${lengtes[SET.duur].toLowerCase()} · ${SET.tijd} s`;
+  const nav = [[tr('Spelvorm','Game mode'), V.naam], vm==='solo' ? [tr('Spelers','Players'), `${SET.solo.length} ${tr("spelers",SET.solo.length===1?"player":"players")}`] : ['Teams', `${SET.aantal} teams`], [isKidVar(vm)?tr('Speelduur','Game length'):tr('Niveau & tijd','Level & time'), s3]];
+  $('#setup-nav').innerHTML = `<div class="lab" style="margin-bottom:8px">${tr('Nieuw spel','New game')}</div>` + nav.map((n,i) =>
     `<button class="step ${st===i+1?'on':''} ${st>i+1?'done':''}" data-stap="${i+1}"><span class="n">${st>i+1?'✓':i+1}</span><span><div class="t">${n[0]}</div><div class="d">${esc(n[1])}</div></span></button>`).join('')
-    + `<div style="margin-top:auto" class="lab">Tip</div><div style="font-size:15px;color:var(--mute);margin-top:8px;line-height:1.45">${TEL?'Leg de telefoon bij het whiteboard, met het geluid aan. Het scherm blijft aan.':'Zet de iPad liggend op een standaard naast het whiteboard, met het geluid aan.'}</div>`;
+    + `<div style="margin-top:auto" class="lab">Tip</div><div style="font-size:15px;color:var(--mute);margin-top:8px;line-height:1.45">${TEL?tr('Leg de telefoon bij het whiteboard, met het geluid aan. Het scherm blijft aan.','Put the phone by the whiteboard with sound on. The screen stays on.'):tr('Zet de iPad liggend op een standaard naast het whiteboard, met het geluid aan.','Place the iPad sideways on a stand by the whiteboard with sound on.')}</div>`;
 
   let h = '';
   if(st===1){
     const icoon = {klassiek:'⚄', krabbel:'✦', solo:'◉', kind:'🧸', ouderkind:'👨‍👧'};
-    h = `<div class="h2 disp">Hoe wil je spelen?</div><div class="lead">Kies een spelvorm. Rechts zie je meteen hoe die werkt.</div>
+    h = `<div class="h2 disp">${tr('Hoe wil je spelen?','How do you want to play?')}</div><div class="lead">${tr('Kies een spelvorm. Rechts zie je meteen hoe die werkt.','Choose a mode to see how it works.')}</div>
     <div class="vwrap">
       <div class="vlist">` + Object.entries(VARIANT).map(([k,v]) =>
         `<button class="vrow glass ${vm===k?'sel':''}" data-mode="${k}"><span class="vic">${icoon[k]}</span><span><div class="vt">${v.naam}</div><div class="vd">${v.kort}</div></span><span class="radio"></span></button>`).join('') + `</div>
       <div class="vdet glass"><div class="mt disp">${V.naam}</div><ul class="vul">${V.regels.map(r=>`<li>${r}</li>`).join('')}</ul>` +
-      (vm==='krabbel' ? `<div class="lab" style="margin:18px 0 2px">Regels aan of uit</div>` + OPTIES.map(([k,t,d]) =>
+      (vm==='krabbel' ? `<div class="lab" style="margin:18px 0 2px">${tr('Regels aan of uit','Toggle rules')}</div>` + OPTIES.map(([k,t,d]) =>
         `<button class="opt ${SET.opts[k]?'on':''}" data-opt="${k}"><span><div class="ot">${t}</div><div class="od">${d}</div></span><span class="tog"></span></button>`).join('') : '') +
-      (isKidVar(vm) ? `<div class="vpics"><span>🐘</span><span>🚀</span><span>🍦</span><span>🏰</span><span>🦋</span></div><div class="od" style="margin-top:8px">Zo ziet de tekenaar het woord, met plaatje erbij.</div>` : '') +
+      (isKidVar(vm) ? `<div class="vpics"><span>🐘</span><span>🚀</span><span>🍦</span><span>🏰</span><span>🦋</span></div><div class="od" style="margin-top:8px">${tr('Zo ziet de tekenaar het woord, met plaatje erbij.','The artist sees a picture with the word.')}</div>` : '') +
       `</div>
     </div>`;
   }
   if(st===2 && vm==='solo'){
-    h = `<div class="h2 disp">Wie spelen er mee?</div><div class="lead">Iedereen speelt voor zichzelf: 3 tot 8 spelers. Tik op de <b style="color:var(--ding)">leeftijd</b> naast een naam: kinderen krijgen woorden die bij hun leeftijd passen.</div>
-    <div class="solo-list">` + SET.solo.map((p,j) => `<div class="srow glass"><span class="orb" style="${orbStijl(j)}"></span><span class="sn">${esc(p.naam)}</span><button class="kid2 ${p.kind?'on':''}" data-skind="${j}">${lftKort(p)}</button><button class="sdel" data-sdel="${j}" aria-label="Verwijder">×</button></div>`).join('') +
-      (SET.solo.length < 8 ? `<form class="addp srow-add glass" data-soloadd><input placeholder="Naam speler ${SET.solo.length+1}" maxlength="16" enterkeyhint="done"><button>+ Erbij</button></form>` : '') + `</div><div class="warn" id="warn"></div>`;
+    h = `<div class="h2 disp">${tr('Wie spelen er mee?','Who’s playing?')}</div><div class="lead">${tr('Iedereen speelt voor zichzelf: 3 tot 10 spelers. Tik op de <b style="color:var(--ding)">leeftijd</b> naast een naam: kinderen krijgen woorden die bij hun leeftijd passen.','3 to 10 players, each playing solo. Tap the <b style="color:var(--ding)">age</b> beside a name so children get words suited to their age.')}</div>
+    <div class="solo-list">` + SET.solo.map((p,j) => `<div class="srow glass"><span class="orb" style="${orbStijl(j)}"></span><span class="sn">${esc(p.naam)}</span><button class="kid2 ${p.kind?'on':''}" data-skind="${j}">${lftKort(p)}</button><button class="sdel" data-sdel="${j}" aria-label="${tr('Verwijder','Remove')}">×</button></div>`).join('') +
+      (SET.solo.length < MAXTEAMS ? `<form class="addp srow-add glass" data-soloadd><input placeholder="${tr('Naam speler ','Player ')}${SET.solo.length+1}" maxlength="16" enterkeyhint="done"><button>${tr('+ Erbij','+ Add')}</button></form>` : '') + `</div><div class="warn" id="warn"></div>`;
   }
   if(st===2 && vm!=='solo'){
-    const lead = vm==='kind' ? 'Vul per team de namen van de kinderen in. Tik op de <b style="color:var(--ding)">leeftijd</b> om die aan te passen.'
-      : vm==='ouderkind' ? 'Zet in elk team minstens één kind en één ouder. Tik op <b style="color:var(--ding)">Ouder</b> om aan te geven wie een kind is en hoe oud.'
-      : 'Vul per team de spelers in. Tik op de <b style="color:var(--ding)">leeftijd</b> naast een naam: kinderen krijgen woorden die bij hun leeftijd passen.';
-    h = `<div class="h2 disp">Wie spelen er mee?</div><div class="lead">${lead}</div>
-    <div class="count">` + [2,3,4].map(n => `<button class="${SET.aantal===n?'sel':''}" data-aantal="${n}">${n}</button>`).join('') + `<span style="align-self:center;margin-left:18px;color:var(--mute);font-size:17px">teams</span></div>
-    <div class="teams">` + SET.teams.slice(0,SET.aantal).map((t,i) => `
+    const lead = vm==='kind' ? tr('Vul per team de namen van de kinderen in. Tik op de <b style="color:var(--ding)">leeftijd</b> om die aan te passen.','Enter the children’s names for each team. Tap an <b style="color:var(--ding)">age</b> to change it.')
+      : vm==='ouderkind' ? tr('Zet in elk team minstens één kind en één ouder. Tik op <b style="color:var(--ding)">Ouder</b> om aan te geven wie een kind is en hoe oud.','Add at least one child and one parent per team. Tap <b style="color:var(--ding)">Parent</b> to set a child’s age.')
+      : tr('Vul per team de spelers in. Tik op de <b style="color:var(--ding)">leeftijd</b> naast een naam: kinderen krijgen woorden die bij hun leeftijd passen.','Add players to each team. Tap the <b style="color:var(--ding)">age</b> beside a name so children get words suited to their age.');
+    h = `<div class="h2 disp">${tr('Wie spelen er mee?','Who’s playing?')}</div><div class="lead">${lead}</div>
+    <div class="count">` + [2,3,4,5,6,7,8,9,10].map(n => `<button class="${SET.aantal===n?'sel':''}" data-aantal="${n}">${n}</button>`).join('') + `<span style="align-self:center;margin-left:18px;color:var(--mute);font-size:17px">teams</span></div>
+    <div class="teams ${SET.aantal>4?'veel':''}">` + SET.teams.slice(0,SET.aantal).map((t,i) => `
       <div class="tcard glass">
-        <div class="thead"><span class="orb" style="${orbStijl(i)}"></span><input class="tname" data-tnaam="${i}" value="${esc(t.naam)}" maxlength="22" aria-label="Teamnaam"><button class="dice-n" data-shuffle="${i}" aria-label="Andere naam">↻</button></div>
-        <div class="players">${t.spelers.map((p,j) => `<span class="pl"><span>${esc(p.naam)}</span><button class="kid ${p.kind?'on':''}" data-kind="${i}.${j}">${vm==='ouderkind'&&!p.kind?'Ouder':lftKort(p)}</button><button data-del="${i}.${j}" aria-label="Verwijder">×</button></span>`).join('') || '<span style="color:var(--dim);font-size:16px;padding:10px 0">Nog geen spelers</span>'}</div>
-        <form class="addp" data-add="${i}"><input placeholder="${vm==='kind'?'Naam kind':'Naam speler'}" maxlength="16" enterkeyhint="done"><button>+ Erbij</button></form>
+        <div class="thead"><span class="orb" style="${orbStijl(i)}"></span><input class="tname" data-tnaam="${i}" value="${esc(t.naam)}" maxlength="22" placeholder="${tr('Eigen teamnaam','Your team name')}" aria-label="${tr('Teamnaam, tik om zelf te typen','Team name, tap to type your own')}"><button class="dice-n" data-shuffle="${i}" aria-label="${tr('Andere naam','New name')}">↻</button></div>
+        <div class="players">${t.spelers.map((p,j) => `<span class="pl"><span>${esc(p.naam)}</span><button class="kid ${p.kind?'on':''}" data-kind="${i}.${j}">${vm==='ouderkind'&&!p.kind?tr('Ouder','Parent'):lftKort(p)}</button><button data-del="${i}.${j}" aria-label="${tr('Verwijder','Remove')}">×</button></span>`).join('') || `<span style="color:var(--dim);font-size:16px;padding:10px 0">${tr('Nog geen spelers','No players yet')}</span>`}</div>
+        <form class="addp" data-add="${i}"><input placeholder="${vm==='kind'?tr('Naam kind','Child’s name'):tr('Naam speler','Player name')}" maxlength="16" enterkeyhint="done"><button>${tr('+ Erbij','+ Add')}</button></form>
       </div>`).join('') + `</div><div class="warn" id="warn"></div>`;
   }
   if(st===3){
     const min = vm==='solo' ? {kort:'± 20 min',normaal:'± 30 min',lang:'± 45 min'} : vm==='klassiek' ? {kort:'± 25 min',normaal:'± 45 min',lang:'± 70 min'} : vm==='krabbel' ? {kort:'± 20 min',normaal:'± 35 min',lang:'± 60 min'} : {kort:'± 15 min',normaal:'± 25 min',lang:'± 35 min'};
     const nn = vm==='solo' ? SET.solo.length : SET.aantal;
     for(const k of ['kort','normaal','lang']){ const m = schatMin(vm, bordLengte(vm,k,nn), nn); if(m) min[k] = `± ${m} min`; }
-    const duur = `<div class="seg-row"><div class="lab">Speelduur</div><div class="seg">
-      ${['kort','normaal','lang'].map(k => `<button class="${SET.duur===k?'sel':''}" data-duur="${k}"><b>${k[0].toUpperCase()+k.slice(1)}</b><small>${min[k]} · bord van ${bordLengte(vm,k,SET.aantal)+(vm==='solo'?1:0)} vakjes</small></button>`).join('')}
+    const duur = `<div class="seg-row"><div class="lab">${tr('Speelduur','Game length')}</div><div class="seg">
+      ${['kort','normaal','lang'].map(k => `<button class="${SET.duur===k?'sel':''}" data-duur="${k}"><b>${lengtes[k]}</b><small>${min[k]} · ${tr('bord van ','board of ')}${bordLengte(vm,k,SET.aantal)+(vm==='solo'?1:0)}${tr(' vakjes',' squares')}</small></button>`).join('')}
     </div></div>`;
     if(vm==='kind'){
-      h = `<div class="h2 disp">Speelduur</div><div class="lead">Alle woorden zijn kinderwoorden, met een plaatje erbij.</div>${duur}
-      <div class="seg-row"><div class="lab">Tijd per beurt</div><div class="seg">
-        ${[[60,'Vlot'],[90,'Standaard'],[120,'Rustig, voor de kleintjes']].map(([k,t]) => `<button class="${SET.tijdK===k?'sel':''}" data-tijdk="${k}"><b>${k} sec</b><small>${t}</small></button>`).join('')}
+      h = `<div class="h2 disp">${tr('Speelduur','Game length')}</div><div class="lead">${tr('Alle woorden zijn kinderwoorden, met een plaatje erbij.','Every word is child-friendly and comes with a picture.')}</div>${duur}
+      <div class="seg-row"><div class="lab">${tr('Tijd per beurt','Time per turn')}</div><div class="seg">
+        ${[[60,tr('Vlot','Quick')],[90,tr('Standaard','Standard')],[120,tr('Rustig, voor de kleintjes','Slow, for little ones')]].map(([k,t]) => `<button class="${SET.tijdK===k?'sel':''}" data-tijdk="${k}"><b>${k} sec</b><small>${t}</small></button>`).join('')}
       </div></div>`;
     } else if(vm==='ouderkind'){
-      h = `<div class="h2 disp">Speelduur</div><div class="lead">De woorden en de tijd regelt Krabbel zelf, passend bij wie er tekent.</div>${duur}
-      <div class="seg-row"><div class="lab">Zo is het verdeeld</div><div class="seg">
-        <div class="info glass"><b>🧸 Kind tekent</b><small>Makkelijk woord mét plaatje · 90 seconden</small></div>
-        <div class="info glass"><b>Ouder tekent</b><small>Iets lastiger, wel te raden voor een kind · 60 seconden</small></div>
+      h = `<div class="h2 disp">${tr('Speelduur','Game length')}</div><div class="lead">${tr('De woorden en de tijd regelt Krabbel zelf, passend bij wie er tekent.','Krabbel sets the words and time for whoever is drawing.')}</div>${duur}
+      <div class="seg-row"><div class="lab">${tr('Zo is het verdeeld','How it works')}</div><div class="seg">
+        <div class="info glass"><b>${tr('🧸 Kind tekent','🧸 Child draws')}</b><small>${tr('Makkelijk woord mét plaatje · 90 seconden','Easy word with a picture · 90 seconds')}</small></div>
+        <div class="info glass"><b>${tr('Ouder tekent','Parent draws')}</b><small>${tr('Iets lastiger, wel te raden voor een kind · 60 seconden','Harder, but a child can guess it · 60 seconds')}</small></div>
       </div></div>`;
     } else {
-      h = `<div class="h2 disp">Niveau en speelduur</div><div class="lead">Kinderen krijgen altijd woorden die bij hun leeftijd passen, ook op Heel moeilijk.</div>
-      <div class="seg-row"><div class="lab">Niveau van de woorden</div><div class="seg vijf">
+      h = `<div class="h2 disp">${tr('Niveau en speelduur','Level and length')}</div><div class="lead">${tr('Kinderen krijgen altijd woorden die bij hun leeftijd passen, ook op Heel moeilijk.','Children always get words suited to their age, even on Very hard.')}</div>
+      <div class="seg-row"><div class="lab">${tr('Niveau van de woorden','Word level')}</div><div class="seg vijf">
         ${NIVEAU.map(([k,t,d]) => `<button class="${SET.niveau===k?'sel':''}" data-niveau="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}
       </div></div>${duur}
-      <div class="seg-row"><div class="lab">Tijd per beurt</div><div class="seg">
-        ${[[45,'Snel'],[60,'Standaard'],[90,'Rustig']].map(([k,t]) => `<button class="${SET.tijd===k?'sel':''}" data-tijd="${k}"><b>${k} sec</b><small>${t}</small></button>`).join('')}
+      <div class="seg-row"><div class="lab">${tr('Tijd per beurt','Time per turn')}</div><div class="seg">
+        ${[[45,tr('Snel','Fast')],[60,tr('Standaard','Standard')],[90,tr('Rustig','Relaxed')]].map(([k,t]) => `<button class="${SET.tijd===k?'sel':''}" data-tijd="${k}"><b>${k} sec</b><small>${t}</small></button>`).join('')}
       </div></div>` + (vm==='klassiek' ? `
-      <div class="seg-row duo"><div><div class="lab">Dobbelsteen</div><div class="seg">
-        ${[[3,'1 – 3','Kleine stappen'],[6,'1 – 6','Zoals het origineel']].map(([k,t,d]) => `<button class="${SET.dobbel===k?'sel':''}" data-dobbel="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}
-      </div></div><div><div class="lab">Na goed geraden</div><div class="seg">
-        ${[[1,'Nog een keer','Zoals het origineel'],[0,'Om de beurt','Daarna volgend team']].map(([k,t,d]) => `<button class="${+SET.nogEens===k?'sel':''}" data-nogeens="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}
+      <div class="seg-row duo"><div><div class="lab">${tr('Dobbelsteen','Die')}</div><div class="seg">
+        ${[[3,'1 – 3',tr('Kleine stappen','Small steps')],[6,'1 – 6',tr('Zoals het origineel','Original rules')]].map(([k,t,d]) => `<button class="${SET.dobbel===k?'sel':''}" data-dobbel="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}
+      </div></div><div><div class="lab">${tr('Na goed geraden','After a correct guess')}</div><div class="seg">
+        ${[[1,tr('Nog een keer','Go again'),tr('Zoals het origineel','Original rules')],[0,tr('Om de beurt','Take turns'),tr('Daarna volgend team','Next team plays')]].map(([k,t,d]) => `<button class="${+SET.nogEens===k?'sel':''}" data-nogeens="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}
       </div></div>
       </div></div>` : '');
     }
   }
   $('#setup-body').innerHTML = h;
   $('#setup-body').classList.toggle('dicht', st===3 && vm==='klassiek');
-  $('#setup-foot').innerHTML = `<button class="ghost glass" data-terug>${st===1?'← Terug':'← Vorige'}</button>` +
-    (st<3 ? `<button class="btn" data-verder>Volgende: ${['',vm==='solo'?'spelers':'teams',isKidVar(vm)?'speelduur':'niveau en tijd'][st]} →</button>` : `<button class="btn" data-startspel>Start het spel ▶</button>`);
+  $('#setup-foot').innerHTML = `<button class="ghost glass" data-terug>${st===1?tr('← Terug','← Back'):tr('← Vorige','← Back')}</button>` +
+    (st<3 ? `<button class="btn" data-verder>${tr('Volgende: ','Next: ')}${['',vm==='solo'?tr('spelers','players'):'teams',isKidVar(vm)?tr('speelduur','length'):tr('niveau en tijd','level & time')][st]} →</button>` : `<button class="btn" data-startspel>${tr('Start het spel ▶','Start game ▶')}</button>`);
 }
 function bordLengte(mode, duur, n){
   const b = LENGTE[mode==='klassiek' && SET.dobbel===3 ? 'klassiek3' : mode][duur];
-  if(mode==='krabbel'){ return Math.round(b * ({2:1.3,3:1.15,4:1}[n])); }
-  return b;
+  const veel = n>4 ? Math.max(.75, 1-(n-4)*.04) : 1;
+  if(mode==='krabbel'){ return Math.round(b * ({2:1.3,3:1.15}[n] || 1)); }
+  return mode==='solo' ? b : Math.round(b * veel);
 }
 function teamsOk(){
-  if(SET.mode==='solo') return SET.solo.length < 3 ? 'Ieder voor zich speel je met minstens 3 spelers.' : '';
-  for(let i=0;i<SET.aantal;i++){ const t = SET.teams[i]; if(!t.spelers.length) return `Team "${t.naam}" heeft nog geen spelers.`; if(!t.naam.trim()) return 'Elk team heeft een naam nodig.';
-    if(SET.mode==='ouderkind' && (!t.spelers.some(p=>p.kind) || !t.spelers.some(p=>!p.kind))) return `Team "${t.naam}" heeft minstens één kind én één ouder nodig. Tik op Kind/Ouder om te wisselen.`; }
+  if(SET.mode==='solo') return SET.solo.length < 3 ? tr('Ieder voor zich speel je met minstens 3 spelers.','Solo needs at least 3 players.') : '';
+  for(let i=0;i<SET.aantal;i++){ const t = SET.teams[i]; if(!t.spelers.length) return tr(`Team "${t.naam}" heeft nog geen spelers.`, `“${t.naam}” has no players yet.`); if(!t.naam.trim()) return tr('Elk team heeft een naam nodig.','Every team needs a name.');
+    if(SET.mode==='ouderkind' && (!t.spelers.some(p=>p.kind) || !t.spelers.some(p=>!p.kind))) return tr(`Team "${t.naam}" heeft minstens één kind én één ouder nodig. Tik op Kind/Ouder om te wisselen.`, `“${t.naam}” needs at least one child and one parent. Tap Child/Parent to switch.`); }
   return '';
 }
 
@@ -281,7 +323,21 @@ $('#setup').addEventListener('click', e => {
   else if(d.aantal){ SET.aantal=+d.aantal; SND.klik(); setup(); }
   else if(d.skind!==undefined){ kiesLeeftijd(SET.solo[+d.skind]); return; }
   else if(d.sdel!==undefined){ SET.solo.splice(+d.sdel,1); setup(); }
-  else if(d.shuffle){ const i=+d.shuffle; const bezet=SET.teams.map(t=>t.naam); const vrij=NAMEN.filter(n=>!bezet.includes(n)); SET.teams[i].naam = vrij[rnd(vrij.length)]; setup(); }
+  else if(d.shuffle){
+    const team = SET.teams[+d.shuffle], namen = namenVoor(SET.taal);
+    let vrij = namen.filter(n => !SET.teams.some(t => t.naam===n));
+    // Als alle namen bezet zijn, wissel met een ongebruikte standaardnaam.
+    if(!vrij.length && team.naamIndex>=0){
+      vrij = SET.teams.slice(SET.aantal).filter(t => t.naamIndex>=0).map(t => t.naam);
+    }
+    if(vrij.length){
+      const naam = vrij[rnd(vrij.length)];
+      const ander = SET.teams.find(t => t.naam===naam && t.naamIndex>=0);
+      if(ander){ ander.naam=team.naam; ander.naamIndex=team.naamIndex; }
+      team.naam=naam; team.naamIndex=namen.indexOf(naam);
+    }
+    setup();
+  }
   else if(d.kind){ const [i,j]=d.kind.split('.').map(Number); kiesLeeftijd(SET.teams[i].spelers[j]); return; }
   else if(d.del){ const [i,j]=d.del.split('.').map(Number); SET.teams[i].spelers.splice(j,1); setup(); }
   else if(d.niveau){ SET.niveau=d.niveau; setup(); }
@@ -299,8 +355,8 @@ $('#setup').addEventListener('click', e => {
 let lftDoel = null;
 function kiesLeeftijd(p){
   lftDoel = p; const kids = SET.mode==='kind';
-  $('#lft-titel').textContent = `Hoe oud is ${p.naam}?`;
-  $('#lft-keus').innerHTML = LFT.filter(x => !(kids && ['13','18'].includes(x[0]))).map(([k,t,d]) => `<button class="${lftVan(p)===k?'sel':''}" data-lft="${k}"><b>${k==='18'&&SET.mode==='ouderkind'?'Ouder':t}</b><small>${d}</small></button>`).join('');
+  $('#lft-titel').textContent = tr(`Hoe oud is ${p.naam}?`, `How old is ${p.naam}?`);
+  $('#lft-keus').innerHTML = LFT.filter(x => !(kids && ['13','18'].includes(x[0]))).map(([k,t,d]) => `<button class="${lftVan(p)===k?'sel':''}" data-lft="${k}"><b>${k==='18'&&SET.mode==='ouderkind'?tr('Ouder','Parent'):t}</b><small>${d}</small></button>`).join('');
   modal('leeftijd');
 }
 $('#leeftijd').addEventListener('click', e => {
@@ -310,12 +366,13 @@ $('#leeftijd').addEventListener('click', e => {
 });
 $('#setup').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target, inp = f.querySelector('input'), n = inp.value.trim();
-  if('soloadd' in f.dataset){ if(!n || SET.solo.length>=8) return; SET.solo.push({naam:n.slice(0,16), kind:false, lft:'18'}); bewaar(); setup(); const nf = document.querySelector('form[data-soloadd] input'); if(nf) nf.focus(); return; }
+  if('soloadd' in f.dataset){ if(!n || SET.solo.length>=MAXTEAMS) return; SET.solo.push({naam:n.slice(0,16), kind:false, lft:'18'}); bewaar(); setup(); const nf = document.querySelector('form[data-soloadd] input'); if(nf) nf.focus(); return; }
   const i = +f.dataset.add;
   if(!n) return; { const kind = SET.mode==='kind' || (SET.mode==='ouderkind' && SET.teams[i].spelers.some(p=>!p.kind) && !SET.teams[i].spelers.some(p=>p.kind)); SET.teams[i].spelers.push({naam:n.slice(0,16), kind, lft: kind ? '7' : '18'}); } bewaar(); setup();
   const nf = document.querySelector(`form[data-add="${i}"] input`); if(nf) nf.focus();
 });
-$('#setup').addEventListener('input', e => { if(e.target.dataset.tnaam!==undefined){ SET.teams[+e.target.dataset.tnaam].naam = e.target.value; bewaar(); } });
+$('#setup').addEventListener('focusin', e => { if(e.target.classList && e.target.classList.contains('tname')) setTimeout(()=>e.target.select(), 0); });
+$('#setup').addEventListener('input', e => { if(e.target.dataset.tnaam!==undefined){ const team = SET.teams[+e.target.dataset.tnaam]; team.naam = e.target.value; team.naamIndex = -1; bewaar(); } });
 
 /* ================================================================
    SPEL
@@ -333,7 +390,7 @@ function maakBord(mode, L, variant){
 function startSpel(){
   const solo = SET.mode==='solo', n = solo ? SET.solo.length : SET.aantal, L = bordLengte(SET.mode, SET.duur, n) + (solo ? 1 : 0);
   S = {
-    variant:SET.mode, mode:VARIANT[SET.mode].engine, finale:VARIANT[SET.mode].finale, opts:{...SET.opts}, niveau:SET.niveau, tijd: SET.mode==='kind' ? SET.tijdK : SET.tijd, L,
+    taal:SET.taal, variant:SET.mode, mode:VARIANT[SET.mode].engine, finale:VARIANT[SET.mode].finale, opts:{...SET.opts}, niveau:SET.niveau, tijd: SET.mode==='kind' ? SET.tijdK : SET.tijd, L,
     bord: maakBord(VARIANT[SET.mode].engine, L, SET.mode),
     teams: solo ? SET.solo.map((p,i) => ({naam:p.naam, kleur:i, spelers:[{...p}], pos:0, beurt:0, klaar:false}))
       : SET.teams.slice(0,n).map((t,i) => ({naam:t.naam.trim(), kleur:i, spelers:ordenSpelers(t.spelers), pos:0, beurt:rnd(t.spelers.length), klaar:false})),
@@ -382,9 +439,9 @@ function trekWoord(soort, speler){
   const nv = niveausVoor(speler);
   S.gebruikt[cat] = S.gebruikt[cat] || [];
   const pic = metPlaatje(speler), ok = x => nv.includes(x.n) && (!pic || x.e);
-  let pool = WOORD[cat].filter(x => ok(x) && !S.gebruikt[cat].includes(x.w));
-  if(!pool.length){ S.gebruikt[cat] = []; pool = WOORD[cat].filter(ok); }
-  if(!pool.length) pool = WOORD[cat];
+  let pool = WOORD[S.taal][cat].filter(x => ok(x) && !S.gebruikt[cat].includes(x.w));
+  if(!pool.length){ S.gebruikt[cat] = []; pool = WOORD[S.taal][cat].filter(ok); }
+  if(!pool.length) pool = WOORD[S.taal][cat];
   const x = pool[rnd(pool.length)]; S.gebruikt[cat].push(x.w);
   return {...x, cat, pic};
 }
@@ -393,33 +450,34 @@ function trekWoord(soort, speler){
 function bord(){
   stopKlok(); show('board'); sfeer('paars');
   const st = S.teams;
-  $('#b-pills').innerHTML = `<div class="pill glass">${VARIANT[S.variant].naam}</div><div class="pill glass">Ronde <b>${S.ronde}</b></div>${isKidVar(S.variant)?'':`<div class="pill glass">Niveau <b>${NIVNAAM[S.niveau]}</b></div>`}<button class="pill glass sq" data-menu aria-label="Menu" style="color:#fff;font-size:20px">☰</button>`;
+  $('#b-pills').innerHTML = `<div class="pill glass">${VARIANT[S.variant].naam}</div><div class="pill glass">${tr('Ronde ','Round ')}<b>${S.ronde}</b></div>${isKidVar(S.variant)?'':`<div class="pill glass">${tr('Niveau ','Level ')}<b>${NIVNAAM[S.niveau]}</b></div>`}<button class="pill glass sq" data-menu aria-label="Menu" style="color:#fff;font-size:20px">☰</button>`;
   tekenBord();
   // stand
   const volg = st.map((t,i)=>({t,i})).sort((a,b)=>b.t.pos-a.t.pos);
-  if(S.mode==='solo') $('#b-stand').innerHTML = volg.map(({t,i},n) => `<div class="team solo-t"><span class="rk">${n+1}</span><span class="orb" style="${orbStijl(t.kleur, i===S.cur?34:16)};width:30px;height:30px${i===S.cur?';outline:3px solid rgba(255,255,255,.18);outline-offset:3px':''}"></span><div class="nm" style="${i===S.cur?'color:#fff':''}">${esc(t.naam)}${t.spelers[0].kind?` <span class="kidtag">${lftKort(t.spelers[0])}</span>`:''}</div><div class="sc disp ${i===S.cur?'gtxt':''}">${t.pos}<small>${t.pos===1?'punt':'punten'}</small></div></div>`).join('');
-  else $('#b-stand').innerHTML = volg.map(({t,i}) => `<div class="team"><span class="orb" style="${orbStijl(i, i===S.cur?40:24)}${i===S.cur?';outline:3px solid rgba(255,255,255,.18);outline-offset:3px':''}"></span><div style="min-width:0"><div class="nm">${esc(t.naam)}</div><div class="pls">${t.spelers.map((p,j)=> (j===t.beurt%t.spelers.length && i===tekenaar().team) ? `<b style="color:#fff">${esc(p.naam)}</b>` : esc(p.naam)).join(' · ')}</div></div><div class="sc disp ${i===S.cur?'gtxt':''}">${Math.min(t.pos+1,S.L)}<small>van ${S.L}</small></div></div>`).join('');
+  if(S.mode==='solo') $('#b-stand').innerHTML = volg.map(({t,i},n) => `<div class="team solo-t"><span class="rk">${n+1}</span><span class="orb" style="${orbStijl(t.kleur, i===S.cur?34:16)};width:30px;height:30px${i===S.cur?';outline:3px solid rgba(255,255,255,.18);outline-offset:3px':''}"></span><div class="nm" style="${i===S.cur?'color:#fff':''}">${esc(t.naam)}${t.spelers[0].kind?` <span class="kidtag">${lftKort(t.spelers[0])}</span>`:''}</div><div class="sc disp ${i===S.cur?'gtxt':''}">${t.pos}<small>${t.pos===1?tr('punt','point'):tr('punten','points')}</small></div></div>`).join('');
+  else $('#b-stand').innerHTML = volg.map(({t,i}) => `<div class="team"><span class="orb" style="${orbStijl(i, i===S.cur?40:24)}${i===S.cur?';outline:3px solid rgba(255,255,255,.18);outline-offset:3px':''}"></span><div style="min-width:0"><div class="nm">${esc(t.naam)}</div><div class="pls">${t.spelers.map((p,j)=> (j===t.beurt%t.spelers.length && i===tekenaar().team) ? `<b style="color:#fff">${esc(p.naam)}</b>` : esc(p.naam)).join(' · ')}</div></div><div class="sc disp ${i===S.cur?'gtxt':''}">${Math.min(t.pos+1,S.L)}<small>${tr('van ','of ')}${S.L}</small></div></div>`).join('');
   $('#b-legend').innerHTML = BASIS.filter(k => S.bord.includes(k)).map(k => `<div class="lg"><span class="lgi" style="color:${CATS[k].c[0]};border-color:${CATS[k].c[1]};box-shadow:0 0 14px -4px ${CATS[k].c[1]}">${catIc(k)}</span>${CATS[k].naam}</div>`).join('') +
-    (S.mode==='klassiek' || (S.mode==='krabbel' && S.opts.iedereen) ? `<div class="lg"><span class="lgi" style="color:#fff;border-color:#E879F9;box-shadow:0 0 14px -4px #E879F9">${catIc('iedereen')}</span>${S.mode==='klassiek'?'Iedereen (★)':'Iedereen: na ronde'}</div>` : '');
-  { const verberg = S.mode==='solo' && S.teams.length>5, lg = $('#b-legend'); lg.style.display = lg.previousElementSibling.style.display = lg.previousElementSibling.previousElementSibling.style.display = verberg ? 'none' : ''; }
+    (S.mode==='klassiek' || (S.mode==='krabbel' && S.opts.iedereen) ? `<div class="lg"><span class="lgi" style="color:#fff;border-color:#E879F9;box-shadow:0 0 14px -4px #E879F9">${catIc('iedereen')}</span>${S.mode==='klassiek'?tr('Iedereen (★)','All play (★)'):tr('Iedereen: na ronde','All play after round')}</div>` : '');
+  $('#b-stand').classList.toggle('veel', S.teams.length>6);
+  { const verberg = S.teams.length>5, lg = $('#b-legend'); lg.style.display = lg.previousElementSibling.style.display = lg.previousElementSibling.previousElementSibling.style.display = verberg ? 'none' : ''; }
   $('#b-herstel').disabled = !PREV;
   // volgende beurt
   const tk = tekenaar(), tm = S.teams[tk.team], kl = TEAMKLEUR[tm.kleur];
   const av = $('#b-avatar'); av.textContent = initiaal(tk.speler.naam); av.style.cssText = orbStijl(tm.kleur, 60) + ';box-shadow:0 0 0 6px rgba(255,255,255,.06),0 0 60px -6px '+kl.c[1];
-  let small = 'Volgende beurt', line = '', chips = '', knop = '';
+  let small = tr('Volgende beurt','Next turn'), line = '', chips = '', knop = '';
   if(S.fase==='gooien'){
-    small = 'Geraden! Nog een keer'; line = `<span style="color:${kl.tekst}">${esc(tm.naam)}</span> mag gooien`;
-    knop = `<button class="btn" data-gooi>Gooi de dobbelsteen ⚄</button>`;
+    small = tr('Geraden! Nog een keer','Got it! Go again'); line = `<span style="color:${kl.tekst}">${esc(tm.naam)}</span>${tr(' mag gooien',' rolls')}`;
+    knop = `<button class="btn" data-gooi>${tr('Gooi de dobbelsteen ⚄','Roll the die ⚄')}</button>`;
   } else {
     const soort = kaartSoort();
-    if(S.iedereenBeurt) small = 'Einde ronde · iedereen raadt mee';
-    if(S.tiebreak) small = 'Gelijkspel · beslissende kaart';
-    if(S.finale && tm.pos>=S.L-1 && !S.iedereenBeurt) small = 'Finale · raad dit woord en je wint';
-    line = S.mode==='solo' ? `<span style="color:${kl.tekst}">${esc(tk.speler.naam)}</span> tekent, <span class="gtxt">iedereen raadt</span>` : `<span style="color:${kl.tekst}">${esc(tk.speler.naam)}</span> tekent ${soort==='iedereen' ? 'voor <span class="gtxt">iedereen</span>' : 'voor '+esc(tm.naam)}`;
-    chips = `<span class="chip" style="color:#06060C;background:${catGrad(soort)}">${catIc(soort)} ${catNaam(soort)}${soort==='iedereen'?'':'-kaart'}</span>`;
-    if(S.mode==='krabbel' && S.opts.pittig && !S.iedereenBeurt && !S.tiebreak) chips += `<button class="chip dare ${S.pittigGok?'on':''}" data-gok>${S.pittigGok?'✓ Pittig gekozen: +1 stap':'Durf je Pittig? +1 stap'}</button>`;
-    if(tk.speler.kind) chips += `<span class="chip" style="color:var(--ding);box-shadow:0 0 0 1px rgba(255,193,92,.5) inset">Woord voor ${lftKort(tk.speler)}</span>`;
-    knop = `<button class="btn" data-geef>Geef de ${TOESTEL} aan ${esc(tk.speler.naam)} →</button>`;
+    if(S.iedereenBeurt) small = tr('Einde ronde · iedereen raadt mee','Round over · all play');
+    if(S.tiebreak) small = tr('Gelijkspel · beslissende kaart','Tie · deciding card');
+    if(S.finale && tm.pos>=S.L-1 && !S.iedereenBeurt) small = tr('Finale · raad dit woord en je wint','Final · guess this word to win');
+    line = S.mode==='solo' ? `<span style="color:${kl.tekst}">${esc(tk.speler.naam)}</span>${tr(' tekent, ',' draws, ')}<span class="gtxt">${tr('iedereen raadt','everyone guesses')}</span>` : `<span style="color:${kl.tekst}">${esc(tk.speler.naam)}</span>${tr(' tekent ',' draws ')}${soort==='iedereen' ? tr('voor <span class="gtxt">iedereen</span>','for <span class="gtxt">everyone</span>') : tr('voor ','for ')+esc(tm.naam)}`;
+    chips = `<span class="chip" style="color:#06060C;background:${catGrad(soort)}">${catIc(soort)} ${catNaam(soort)}${soort==='iedereen'?'':tr('-kaart',' card')}</span>`;
+    if(S.mode==='krabbel' && S.opts.pittig && !S.iedereenBeurt && !S.tiebreak) chips += `<button class="chip dare ${S.pittigGok?'on':''}" data-gok>${S.pittigGok?tr('✓ Pittig gekozen: +1 stap','✓ Tricky card +1 step'):tr('Durf je Pittig? +1 stap','Try Tricky? +1 step')}</button>`;
+    if(tk.speler.kind) chips += `<span class="chip" style="color:var(--ding);box-shadow:0 0 0 1px rgba(255,193,92,.5) inset">${tr('Woord voor ','Word for ')}${lftKort(tk.speler)}</span>`;
+    knop = `<button class="btn" data-geef>${tr('Geef de ','Pass the ')}${TOESTEL}${tr(' aan ',' to ')}${esc(tk.speler.naam)} →</button>`;
   }
   $('#b-next').innerHTML = `<div class="who"><small>${small}</small><div class="line disp">${line}</div><div class="chips">${chips}</div></div>${knop}`;
   bewaar();
@@ -484,8 +542,8 @@ function zetPionnen(){
   const groep = {};
   S.teams.forEach((t,i) => { const k = Math.min(t.pos, S.L-1); (groep[k] = groep[k] || []).push(i); });
   for(const k in groep){ const g = groep[k], [x,y] = ui.pos[k];
-    g.forEach((i,j) => { const el = $('#pawn'+i); if(!el) return; const n = g.length, per = n>4 ? Math.ceil(n/2) : n, col = j % per, row = Math.floor(j / per), cnt = row ? n-per : per, dx = (col-(cnt-1)/2)*Math.min(34, ui.sz*.36), dy = n>4 ? (row ? 14 : -14) : (n>1 ? (j%2 ? 6 : -6) : 0);
-      el.style.left = (x+dx)+'px'; el.style.top = (y+dy)+'px'; }); }
+    g.forEach((i,j) => { const el = $('#pawn'+i); if(!el) return; const n = g.length, per = n>4 ? Math.ceil(n/2) : n, col = j % per, row = Math.floor(j / per), cnt = row ? n-per : per, dx = (col-(cnt-1)/2)*(n>6 ? Math.min(22, ui.sz*.19) : Math.min(34, ui.sz*.36)), dy = n>4 ? (row ? (n>6?10:14) : (n>6?-10:-14)) : (n>1 ? (j%2 ? 6 : -6) : 0);
+      el.classList.toggle('klein', n>6); el.style.left = (x+dx)+'px'; el.style.top = (y+dy)+'px'; }); }
 }
 async function loop(team, van, naar){
   const stap = naar>van ? 1 : -1;
@@ -507,7 +565,7 @@ $('#board').addEventListener('click', async e => {
   else if('gooi' in d){ gooi(); }
   else if('menu' in d){ modal('menu'); }
   else if('regels' in d){ regels(); }
-  else if('herstelknop' in d){ if(PREV){ S = JSON.parse(PREV); PREV = null; bord(); toast('Laatste beurt hersteld'); } }
+  else if('herstelknop' in d){ if(PREV){ S = JSON.parse(PREV); PREV = null; bord(); toast(tr('Laatste beurt hersteld','Last turn undone')); } }
 });
 
 /* ---- dobbelsteen (klassiek) ---- */
@@ -518,13 +576,13 @@ async function gooi(){
   const die = $('#die'); die.classList.remove('roll'); void die.offsetWidth; die.classList.add('roll'); SND.dobbel();
   const zijden = S.dobbel || 6;
   for(let i=0;i<9;i++){ ogen(1+rnd(zijden)); await wacht(90); }
-  const n = 1+rnd(zijden); ogen(n); $('#dice-txt').textContent = `${n} ${n===1?'stap':'stappen'} vooruit`; await wacht(1100);
+  const n = 1+rnd(zijden); ogen(n); $('#dice-txt').textContent = tr(`${n} ${n===1?'stap':'stappen'} vooruit`, `Move forward ${n} ${n===1?'step':'steps'}`); await wacht(1100);
   w.classList.remove('on');
   const t = S.teams[S.cur], van = t.pos, naar = Math.min(S.L-1, van+n);
   await loop(S.cur, van, naar);
   t.beurt++; S.beurtNr++; S.fase = 'beurt'; ui.bezig = false;
   if(naar>=S.L-1 && !S.finale){ await wacht(400); return winnaar(S.cur); }
-  if(naar>=S.L-1) toast('Op de finish! Nu het finalewoord', S.cur);
+  if(naar>=S.L-1) toast(tr('Op de finish! Nu het finalewoord','At the finish! One last word'), S.cur);
   if(S.nogEens===false){ volgendeTeam(); S.beurtNr--; }
   bord();
 }
@@ -538,8 +596,8 @@ function geheim(){
   ui.kaart = trekWoord(soort, tk.speler); ui.soort = soort; ui.gezien = false; ui.wissel = ((S.mode==='krabbel' && S.opts.wissel) || isKidVar(S.variant) || S.mode==='solo') ? 1 : 0; ui.tijd = tijdVoor(tk.speler);
   bewaar();
   sfeer('roze'); show('secret');
-  $('#sc-kick').textContent = soort==='iedereen' ? 'Iedereen raadt mee' : tm.naam; $('#sc-kick').style.color = TEAMKLEUR[tm.kleur].tekst;
-  $('#sc-big').innerHTML = `Alleen <span class="gtxt">${esc(tk.speler.naam)}</span> kijkt`;
+  $('#sc-kick').textContent = soort==='iedereen' ? tr('Iedereen raadt mee','All play') : tm.naam; $('#sc-kick').style.color = TEAMKLEUR[tm.kleur].tekst;
+  $('#sc-big').innerHTML = `${tr('Alleen ','Only ')}<span class="gtxt">${esc(tk.speler.naam)}</span>${tr(' kijkt',' may look')}`;
   vulKaart(false);
 }
 function vulKaart(open){
@@ -549,8 +607,8 @@ function vulKaart(open){
     card.innerHTML = `<div class="holo"></div><div class="lock"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="4.5" y="10.5" width="15" height="10"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><rect x="11" y="14.5" width="2" height="2" fill="#fff"/></svg></div><div class="dots">${'<i></i>'.repeat(7)}</div>`;
   } else {
     const lang = k.w.length > 16 ? (k.w.length > 22 ? 'xl' : 'l') : '';
-    card.innerHTML = `<div class="holo"></div><span class="cat-band" style="background:${catGrad(k.cat)}">${catIc(soort==='iedereen'?'iedereen':k.cat)} ${soort==='iedereen'?'Iedereen · '+CATS[k.cat].naam:CATS[k.cat].naam}${k.o?' · '+k.o:''}</span>
-      ${k.pic && k.e ? `<div class="emo">${k.e}</div>` : ''}<div class="word disp ${lang} ${k.pic && k.e ? 'sm' : ''}">${esc(k.w)}</div><div class="hint">${k.a.length ? 'Ook goed: '+k.a.map(esc).join(' · ') : 'Laat los en het woord verdwijnt'}</div>`;
+    card.innerHTML = `<div class="holo"></div><span class="cat-band" style="background:${catGrad(k.cat)}">${catIc(soort==='iedereen'?'iedereen':k.cat)} ${soort==='iedereen'?tr('Iedereen · ','All play · ')+CATS[k.cat].naam:CATS[k.cat].naam}${k.o?' · '+k.o:''}</span>
+      ${k.pic && k.e ? `<div class="emo">${k.e}</div>` : ''}<div class="word disp ${lang} ${k.pic && k.e ? 'sm' : ''}">${esc(k.w)}</div><div class="hint">${k.a.length ? tr('Ook goed: ','Also accepted: ')+k.a.map(esc).join(' · ') : tr('Laat los en het woord verdwijnt','Release to hide the word')}</div>`;
   }
   $('#sc-wissel').style.display = ui.wissel || (S.mode==='krabbel' && S.opts.wissel) || isKidVar(S.variant) || S.mode==='solo' ? '' : 'none';
   $('#sc-wissel').disabled = !ui.wissel || !ui.gezien;
@@ -571,7 +629,7 @@ $('#sc-terug').addEventListener('click', () => bord());
    ================================================================ */
 async function aftellen(){
   show('count'); sfeer('paars');
-  for(const n of [3,2,1]){ $('#c3').innerHTML = `<b class="disp">${n}</b><small>Naar het whiteboard!</small>`; SND.tak(); await wacht(900); }
+  for(const n of [3,2,1]){ $('#c3').innerHTML = `<b class="disp">${n}</b><small>${tr('Naar het whiteboard!','To the whiteboard!')}</small>`; SND.tak(); await wacht(900); }
   startKlok();
 }
 function stopKlok(){ if(T){ clearInterval(T.iv); T = null; } }
@@ -588,32 +646,32 @@ function bouwKlok(){
   const stealing = T.fase==='stelen', alle = T.fase==='alle';
   const kleur = (stealing||alle) ? ['#FFE6B0','#FFC15C','#FF5C8A'] : ['#B8FFE8','#3EF0B8','#5B9BFF'];
   ui.ringKleur = kleur;
-  $('#ring').innerHTML = ringSvg(kleur) + `<div class="t"><b class="disp" id="secs" style="background:linear-gradient(180deg,#fff 30%,${kleur[0]});-webkit-background-clip:text;background-clip:text;color:transparent">${ui.tijd}</b><span>seconden</span></div>`;
+  $('#ring').innerHTML = ringSvg(kleur) + `<div class="t"><b class="disp" id="secs" style="background:linear-gradient(180deg,#fff 30%,${kleur[0]});-webkit-background-clip:text;background-clip:text;color:transparent">${ui.tijd}</b><span>${tr('seconden','seconds')}</span></div>`;
   const soortNaam = CATS[ui.kaart.cat].naam + (ui.kaart.o ? ' · ' + ui.kaart.o : '');
-  let head = `<div class="who">${esc(tk.speler.naam)} tekent</div><div class="onderwerp" style="background:${catGrad(ui.kaart.cat)}">${catIc(ui.kaart.cat)} Onderwerp: ${soortNaam}</div>`;
-  if(alle && S.mode==='solo') head += `<div class="tn disp gtxt">Iedereen raadt!</div><div class="rules">Wie het eerst het goede woord roept: tik op zijn naam.<br>Raden = <b>2 punten</b>, binnen 30 s <b>3</b>. ${esc(tk.speler.naam)} krijgt <b>1 punt</b>.</div>`;
-  else if(alle) head += `<div class="tn disp gtxt">Iedereen raadt mee!</div><div class="rules">Wie het eerst het goede woord roept: tik dat team aan.${S.mode==='krabbel'?' Winnaar <b>+1 stap</b>, tekenaar-team ook <b>+1</b>.':' Dat team gooit en gaat verder.'}</div>`;
-  else if(stealing) head += `<div class="tn disp" style="background:linear-gradient(120deg,#FFE0A3,#FFC15C 40%,#FF8A4C);-webkit-background-clip:text;background-clip:text;color:transparent">Iedereen mag stelen!</div><div class="rules">Wie het eerst het goede woord roept: tik dat team aan. Stelen = <b>1 stap</b>.</div>`;
+  let head = `<div class="who">${esc(tk.speler.naam)}${tr(' tekent',' draws')}</div><div class="onderwerp" style="background:${catGrad(ui.kaart.cat)}">${catIc(ui.kaart.cat)} ${tr('Onderwerp: ','Topic: ')}${soortNaam}</div>`;
+  if(alle && S.mode==='solo') head += `<div class="tn disp gtxt">${tr('Iedereen raadt!','Everyone guesses!')}</div><div class="rules">${tr('Wie het eerst het goede woord roept: tik op zijn naam.<br>Raden = <b>2 punten</b>, binnen 30 s <b>3</b>. ','Tap whoever gets it first.<br>Score <b>2 points</b>, or <b>3</b> within 30 s. ')}${esc(tk.speler.naam)}${tr(' krijgt <b>1 punt</b>.',' scores <b>1 point</b>.')}</div>`;
+  else if(alle) head += `<div class="tn disp gtxt">${tr('Iedereen raadt mee!','All play!')}</div><div class="rules">${tr('Wie het eerst het goede woord roept: tik dat team aan.','Tap the first team to get it right.')}${S.mode==='krabbel'?tr(' Winnaar <b>+1 stap</b>, tekenaar-team ook <b>+1</b>.',' Winner <b>+1 step</b>, artist’s team <b>+1</b> too.'):tr(' Dat team gooit en gaat verder.',' That team rolls and plays on.')}</div>`;
+  else if(stealing) head += `<div class="tn disp" style="background:linear-gradient(120deg,#FFE0A3,#FFC15C 40%,#FF8A4C);-webkit-background-clip:text;background-clip:text;color:transparent">${tr('Iedereen mag stelen!','Anyone can steal!')}</div><div class="rules">${tr('Wie het eerst het goede woord roept: tik dat team aan.','Tap the first team to get it right.')}${tr(' Stelen = <b>1 stap</b>.',' Steal for <b>1 step</b>.')}</div>`;
   else {
-    head += `<div class="tn disp">${esc(tm.naam)} <span style="color:${kl.tekst}">raadt</span></div>`;
-    head += `<div class="mini" style="margin-top:14px">` + S.teams.map((t,i)=>`<div class="r"><i style="background:${TEAMKLEUR[t.kleur].c[1]};box-shadow:0 0 12px ${TEAMKLEUR[t.kleur].c[1]}"></i>${esc(t.naam)}<b>${Math.min(t.pos+1,S.L)}</b></div>`).join('') + `</div>`;
+    head += `<div class="tn disp">${esc(tm.naam)} <span style="color:${kl.tekst}">${tr('raadt','guesses')}</span></div>`;
+    head += `<div class="mini ${S.teams.length>5?'twee':''}" style="margin-top:14px">` + S.teams.map((t,i)=>`<div class="r"><i style="background:${TEAMKLEUR[t.kleur].c[1]};box-shadow:0 0 12px ${TEAMKLEUR[t.kleur].c[1]}"></i>${esc(t.naam)}<b>${Math.min(t.pos+1,S.L)}</b></div>`).join('') + `</div>`;
     if(S.mode==='krabbel'){
       const r = [];
-      if(S.opts.snel) r.push(`Binnen 30 s geraden = <b>${2+(S.pittigGok?1:0)} stappen</b>, daarna ${1+(S.pittigGok?1:0)}`); else r.push(`Geraden = <b>${1+(S.pittigGok?1:0)} ${S.pittigGok?'stappen':'stap'}</b>`);
-      if(S.opts.stelen) r.push('Laatste 15 s mag iedereen stelen');
+      if(S.opts.snel) r.push(`${tr('Binnen 30 s geraden = ','Within 30 s = ')}<b>${2+(S.pittigGok?1:0)}${tr(' stappen',' steps')}</b>${tr(', daarna ',', then ')}${1+(S.pittigGok?1:0)}`); else r.push(`${tr('Geraden = ','Got it = ')}<b>${1+(S.pittigGok?1:0)} ${S.pittigGok?tr('stappen','steps'):tr('stap','step')}</b>`);
+      if(S.opts.stelen) r.push(tr('Laatste 15 s mag iedereen stelen','Anyone can steal in the last 15 s'));
       head += `<div class="rules">${r.join('<br>')}</div>`;
-    } else head += `<div class="rules">Geraden = <b>dobbelsteen gooien</b> en meteen weer tekenen.</div>`;
+    } else head += `<div class="rules">${tr('Geraden = <b>dobbelsteen gooien</b> en meteen weer tekenen.','Got it? <b>Roll the die</b> and draw again.')}</div>`;
   }
   let knoppen = '';
   if(alle || stealing){
     const n = S.teams.length;
     const lijst = S.tiebreak ? S.tiebreak : S.teams.map((_,i)=>i).filter(i => S.mode!=='solo' || i!==tk.team);
-    knoppen = `<div class="steal n${n} ${lijst.length>4?'many':''}">` + lijst.map(i => { const t = S.teams[i], c = TEAMKLEUR[t.kleur]; const eigen = i===tk.team && stealing;
-      return `<button class="tb ${c.donker?'dark':''}" data-team="${i}" style="background:linear-gradient(140deg,${c.c[0]},${c.c[1]} 50%,${c.c[2]});box-shadow:0 20px 50px -14px ${c.c[1]},0 0 0 1px rgba(255,255,255,.3) inset"><small>${S.mode==='solo'?'Raadt het':eigen?'Eigen team':alle?'Raadt het':'Steelt'}</small><span>${esc(t.naam)}</span></button>`; }).join('')
-      + `<button class="tb glass" data-niemand><small style="color:var(--mute)">Niemand</small><span>Niet geraden</span></button></div>`
-      + `<div class="row"><button class="ghost glass" data-pauze>Pauze</button><button class="ghost glass" data-kijk>Woord</button></div>`;
+    knoppen = `<div class="steal n${n} ${lijst.length>4?'many':''} ${lijst.length>8?'veel':''}">` + lijst.map(i => { const t = S.teams[i], c = TEAMKLEUR[t.kleur]; const eigen = i===tk.team && stealing;
+      return `<button class="tb ${c.donker?'dark':''}" data-team="${i}" style="background:linear-gradient(140deg,${c.c[0]},${c.c[1]} 50%,${c.c[2]});box-shadow:0 20px 50px -14px ${c.c[1]},0 0 0 1px rgba(255,255,255,.3) inset"><small>${S.mode==='solo'?tr('Raadt het','Got it'):eigen?tr('Eigen team','Own team'):alle?tr('Raadt het','Got it'):tr('Steelt','Steals')}</small><span>${esc(t.naam)}</span></button>`; }).join('')
+      + `<button class="tb glass" data-niemand><small style="color:var(--mute)">${tr('Niemand','No one')}</small><span>${tr('Niet geraden','Missed it')}</span></button></div>`
+      + `<div class="row"><button class="ghost glass" data-pauze>${tr('Pauze','Pause')}</button><button class="ghost glass" data-kijk>${tr('Woord','Word')}</button></div>`;
   } else {
-    knoppen = `<button class="yes disp" data-geraden>✓ Geraden</button><div class="row"><button class="ghost glass" data-pauze>Pauze</button><button class="ghost glass" data-kijk>Woord</button><button class="ghost glass" data-mis>Niet gelukt</button></div>`;
+    knoppen = `<button class="yes disp" data-geraden>${tr('✓ Geraden','✓ Got it')}</button><div class="row"><button class="ghost glass" data-pauze>${tr('Pauze','Pause')}</button><button class="ghost glass" data-kijk>${tr('Woord','Word')}</button><button class="ghost glass" data-mis>${tr('Niet gelukt','Missed it')}</button></div>`;
   }
   $('#t-panel').innerHTML = `<div class="head glass">${head}</div>${knoppen}`;
 }
@@ -654,7 +712,7 @@ $('#t-panel').addEventListener('click', e => {
 });
 // woord nog even bekijken tijdens de klok (vasthouden)
 $('#t-panel').addEventListener('pointerdown', e => { const b = e.target.closest('[data-kijk]'); if(!b) return; b.textContent = ui.kaart.w; b.style.color = '#fff'; });
-['pointerup','pointercancel','pointerout'].forEach(ev => $('#t-panel').addEventListener(ev, e => { const b = e.target.closest && e.target.closest('[data-kijk]'); if(b) b.textContent = 'Woord'; }));
+['pointerup','pointercancel','pointerout'].forEach(ev => $('#t-panel').addEventListener(ev, e => { const b = e.target.closest && e.target.closest('[data-kijk]'); if(b) b.textContent = tr('Woord','Word'); }));
 $('#pauze-verder').addEventListener('click', () => { if(T){ T.start += performance.now() - T.pauzeVan; T.gepauzeerd = false; } modal('pauze', false); });
 $('#pauze-stop').addEventListener('click', () => { modal('pauze', false); stopKlok(); uitslag({type:'mis'}); });
 
@@ -666,9 +724,9 @@ function uitslag(r){
   const tk = tekenaar(), k = ui.kaart;
   ui.res = r;
   let titel, sub = '', kleur = '#fff', stappen = 0, wie = null;
-  if(r.type==='op' || r.type==='mis'){ titel = r.type==='op' ? 'Tijd is om' : 'Niet geraden'; sfeer('rood'); }
+  if(r.type==='op' || r.type==='mis'){ titel = r.type==='op' ? tr('Tijd is om','Time’s up') : tr('Niet geraden','Missed it'); sfeer('rood'); }
   else { wie = r.team; const tm = S.teams[wie]; kleur = TEAMKLEUR[tm.kleur].tekst; sfeer('mint');
-    titel = r.type==='steel' ? 'Gestolen!' : 'Geraden!';
+    titel = r.type==='steel' ? tr('Gestolen!','Stolen!') : tr('Geraden!','Got it!');
     sub = esc(tm.naam);
     if(r.type==='solo'){ const p = r.tijd<=30 ? 3 : 2; sub = `${esc(tm.naam)} +${p} <span style="color:var(--mute)">·</span> <span style="color:${TEAMKLEUR[S.teams[tk.team].kleur].tekst}">${esc(tk.speler.naam)} +1</span>`; }
   }
@@ -677,12 +735,12 @@ function uitslag(r){
   $('#r-big').className = 'res-big disp ' + (r.type==='op'||r.type==='mis' ? '' : 'gtxt');
   $('#r-steps').innerHTML = sub ? `<span style="color:${kleur}">${sub}</span>` : '';
   if(r.type==='solo') $('#r-steps').style.fontSize = '38px'; else $('#r-steps').style.fontSize = '';
-  $('#r-word').innerHTML = `Het woord was<b>${esc(k.w)}</b>`;
+  $('#r-word').innerHTML = `${tr('Het woord was','The word was')}<b>${esc(k.w)}</b>`;
   // achteraf toch geraden?
   let late = '';
   if(r.type==='op' || r.type==='mis'){
     const lijst = S.tiebreak || S.teams.map((_,i)=>i).filter(i => S.mode!=='solo' || i!==tk.team);
-    late = `<div class="late">Toch op tijd geraden? ${lijst.map(i => `<button data-laat="${i}" style="color:${TEAMKLEUR[S.teams[i].kleur].tekst}">${esc(S.teams[i].naam)}</button>`).join('')}</div>`;
+    late = `<div class="late">${tr('Toch op tijd geraden?','Got it in time?')} ${lijst.map(i => `<button data-laat="${i}" style="color:${TEAMKLEUR[S.teams[i].kleur].tekst}">${esc(S.teams[i].naam)}</button>`).join('')}</div>`;
   }
   $('#r-late').innerHTML = late;
 }
@@ -710,7 +768,7 @@ async function soloRegels(r, tk){
     toast(`${esc(g.naam)} +${p}`, r.team);
     await loop(r.team, g.pos, g.pos+p); await wacht(250);
     await loop(tekenTeam, S.teams[tekenTeam].pos, S.teams[tekenTeam].pos+1);
-  } else toast('Niemand had het');
+  } else toast(tr('Niemand had het','No one got it'));
   await wacht(300);
   S.beurtNr++;
   const volgende = (S.cur + 1) % S.teams.length;
@@ -728,17 +786,17 @@ async function klassiek(r, tk){
   const t = S.teams[S.cur];
   const opFinish = t.pos >= S.L-1;
   if(ui.soort==='iedereen'){
-    if(r.type==='mis' || r.type==='op'){ volgendeTeam(); toast('Niemand had het'); return bord(); }
+    if(r.type==='mis' || r.type==='op'){ volgendeTeam(); toast(tr('Niemand had het','No one got it')); return bord(); }
     // wie raadt, krijgt de beurt en gooit
     t.beurt++;
-    if(r.team!==S.cur){ S.cur = r.team; toast(`${esc(S.teams[r.team].naam)} pakt de beurt!`, r.team); }
-    else toast('Geraden!', r.team);
+    if(r.team!==S.cur){ S.cur = r.team; toast(`${esc(S.teams[r.team].naam)}${tr(' pakt de beurt!',' takes the turn!')}`, r.team); }
+    else toast(tr('Geraden!','Got it!'), r.team);
     if(S.finale && S.teams[S.cur].pos >= S.L-1) return winnaar(S.cur);
     S.fase = 'gooien'; return bord();
   }
   if(r.type==='goed'){
     if(opFinish && S.finale) return winnaar(S.cur);
-    S.fase = 'gooien'; toast('Geraden! Gooi de dobbelsteen', S.cur); return bord();
+    S.fase = 'gooien'; toast(tr('Geraden! Gooi de dobbelsteen','Got it! Roll the die'), S.cur); return bord();
   }
   // niet geraden
   t.beurt++; volgendeTeam(); bord();
@@ -758,7 +816,7 @@ async function krabbel(r, tk){
       toast(`${esc(S.teams[r.team].naam)} +1`, r.team);
       await loop(r.team, S.teams[r.team].pos, S.teams[r.team].pos+1);
       if(r.team!==tekenTeam){ await wacht(250); await loop(tekenTeam, S.teams[tekenTeam].pos, S.teams[tekenTeam].pos+1); }
-    } else toast('Niemand had het');
+    } else toast(tr('Niemand had het','No one got it'));
     S.iedereenBeurt = null;
     return eindeRonde();
   }
@@ -769,7 +827,7 @@ async function krabbel(r, tk){
     toast(`${esc(t.naam)} +${n}`, S.cur);
     await loop(S.cur, t.pos, t.pos+n);
   } else if(r.type==='steel'){
-    toast(`${esc(S.teams[r.team].naam)} steelt +1`, r.team);
+    toast(`${esc(S.teams[r.team].naam)}${tr(' steelt +1',' steals +1')}`, r.team);
     await loop(r.team, S.teams[r.team].pos, S.teams[r.team].pos+1);
   }
   await wacht(300);
@@ -788,12 +846,12 @@ function eindeRonde(){
     const max = Math.max(...fin.map(x=>x.t.pos));
     const top = fin.filter(x => x.t.pos===max).map(x=>x.i);
     if(top.length===1) return winnaar(top[0]);
-    S.tiebreak = top; toast('Gelijkspel! Beslissende kaart'); S.cur = top[0]; return bord();
+    S.tiebreak = top; toast(tr('Gelijkspel! Beslissende kaart','Tie! Deciding card')); S.cur = top[0]; return bord();
   }
   S.ronde++; S.cur = S.startTeam; bord();
 }
 async function verwerkTiebreak(r){
-  if(r.type==='mis' || r.type==='op'){ toast('Nog een keer!'); S.cur = S.tiebreak[(S.tiebreak.indexOf(S.cur)+1) % S.tiebreak.length]; S.teams[S.cur].beurt++; return bord(); }
+  if(r.type==='mis' || r.type==='op'){ toast(tr('Nog een keer!','Try again!')); S.cur = S.tiebreak[(S.tiebreak.indexOf(S.cur)+1) % S.tiebreak.length]; S.teams[S.cur].beurt++; return bord(); }
   winnaar(r.team);
 }
 
@@ -807,10 +865,10 @@ function winnaar(i){
   sfeer('goud'); show('winner'); SND.win();
   $('#w-trophy').style.cssText = orbStijl(t.kleur, 90);
   $('#w-trophy').innerHTML = `<svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6"/></svg>`;
-  $('#w-title').innerHTML = samen.length>1 ? samen.map(j => `<span style="color:${TEAMKLEUR[S.teams[j].kleur].tekst}">${esc(S.teams[j].naam)}</span>`).join(' &amp; ') + '<br>winnen samen!' : `<span style="color:${kl.tekst}">${esc(t.naam)}</span><br>wint!`;
+  $('#w-title').innerHTML = samen.length>1 ? samen.map(j => `<span style="color:${TEAMKLEUR[S.teams[j].kleur].tekst}">${esc(S.teams[j].naam)}</span>`).join(' &amp; ') + tr('<br>winnen samen!','<br>share the win!') : `<span style="color:${kl.tekst}">${esc(t.naam)}</span><br>${tr('wint!','wins!')}`;
   $('#w-title').style.fontSize = samen.length>1 ? '64px' : '';
   const volg = S.teams.map((t,j)=>({t,j})).sort((a,b)=> (b.j===i)-(a.j===i) || b.t.pos-a.t.pos);
-  $('#w-rank').innerHTML = volg.map((x,n) => `<div class="r"><b>${n+1}</b><span class="orb" style="${orbStijl(x.t.kleur,16)};width:24px;height:24px"></span>${esc(x.t.naam)}<em>${S.mode==='solo' ? x.t.pos+' punten' : 'vakje '+Math.min(x.t.pos+1,S.L)}</em></div>`).join('');
+  $('#w-rank').innerHTML = volg.map((x,n) => `<div class="r"><b>${n+1}</b><span class="orb" style="${orbStijl(x.t.kleur,16)};width:24px;height:24px"></span>${esc(x.t.naam)}<em>${S.mode==='solo' ? x.t.pos+tr(' punten',x.t.pos===1?' point':' points') : tr('vakje ','square ')+Math.min(x.t.pos+1,S.L)}</em></div>`).join('');
   confetti();
 }
 function confetti(){
@@ -828,7 +886,33 @@ $('#w-new').addEventListener('click', () => { S = null; bewaar(); SET.stap = 1; 
    MENU + REGELS
    ================================================================ */
 function regels(){
-  $('#rules-body').innerHTML = `
+  const opties = OPTIES.filter(([k]) => !S || S.mode!=='krabbel' || S.opts[k])
+    .map(([,naam,uitleg]) => `<li><b>${naam}</b>: ${uitleg}</li>`).join('');
+  const klassiek = S && S.variant==='klassiek';
+  $('#rules-body').innerHTML = SET.taal==='en' ? `
+  <div><h3>How to play a turn</h3><ol>
+    <li>Check <b>who’s drawing</b> and pass them the ${TOESTEL}.</li>
+    <li>Only the artist should look. <b>Hold the button</b> to see the word. Release to hide it.</li>
+    <li>Tap <b>Start timer</b> and go to the whiteboard. The timer starts after 3-2-1.</li>
+    <li>Draw without letters, numbers or talking. Your team <b>guesses out loud</b>.</li>
+    <li>Correct guess? Tap <b>Got it</b>. Check “Also accepted” for other answers that count.</li>
+    <li>Made a mistake? Tap <b>Undo</b> on the board to undo the last turn.</li>
+  </ol>
+  <h3 style="margin-top:22px">Cards</h3><ul>${BASIS.map(k=>`<li><b>${CATS[k].naam}</b>: ${({ding:'a thing',dier:'an animal, job or character',doen:'something you do',plek:'a place or building',pittig:'a difficult or abstract idea'})[k]}</li>`).join('')}<li><b>All play</b>: all teams guess together</li></ul></div>
+  <div><h3>Solo</h3><ul><li>3 to 10 players, no teams. Take turns drawing while <b>everyone else guesses</b>.</li><li>The first correct guess scores <b>2 points</b>, or <b>3</b> within 30 s. The artist scores <b>1 point</b>. Each point moves you one square.</li></ul>
+  <h3 style="margin-top:22px">Kids</h3><ul><li>Every word has a <b>picture</b> so kids who can’t read yet can play too.</li><li>Longer turns and rolls of 1 to 3. <b>Take turns</b> and pass to the next team after rolling. First to the finish wins. Swap one word per turn.</li></ul>
+  <h3 style="margin-top:22px">Parent &amp; child</h3><ul><li>Each team has kids and parents who take turns drawing. Teams take turns and roll 1 to 3.</li><li><b>Child draws</b> a word with a picture in 90 s. <b>Parent draws</b> a harder word in 60 s, still easy enough for a child to guess.</li></ul>
+  <h3 style="margin-top:22px">Classic</h3><ul>
+    <li>Your square sets the card type.</li>
+    <li><b>Got it</b>? Roll the die, move ahead and have a teammate draw again${klassiek && S.nogEens===false ? '. <b>In this game, take turns</b> and pass to the next team after rolling' : ''}.</li>
+    <li><b>Die</b>: choose 1 to 3 (small steps) or 1 to 6 (original rules) during setup${klassiek ? `. This game uses <b>1 – ${S.dobbel||6}</b>` : ''}.</li>
+    <li><b>Missed it</b>? The next team plays.</li>
+    <li><b>★ square</b>: all teams guess. The first team to get it right takes the turn and rolls.</li>
+    <li>At the <b>finish</b>, guess one more word to win.</li></ul>
+  <h3 style="margin-top:22px">Krabbel rules</h3><ul>
+    <li>Play without a die. Guess right to move ahead, then pass to the next team.</li>
+    ${opties}
+    <li>When a team reaches the finish, complete the round. The team furthest ahead wins. If tied, play a deciding card.</li></ul></div>` : `
   <div><h3>Zo werkt een beurt</h3><ol>
     <li>Het scherm zegt <b>wie er tekent</b>. Geef die speler de ${TOESTEL}.</li>
     <li>Alleen de tekenaar <b>houdt de knop vast</b> en ziet het woord. Loslaten = weg.</li>
@@ -838,18 +922,18 @@ function regels(){
     <li>Verkeerd getikt? <b>Herstel</b> op het bord zet de laatste beurt terug.</li>
   </ol>
   <h3 style="margin-top:22px">Kaarten</h3><ul>${BASIS.map(k=>`<li><b>${CATS[k].naam}</b>: ${({ding:'een voorwerp',dier:'een dier, beroep of figuur',doen:'iets wat je doet',plek:'een plek of gebouw',pittig:'lastig of abstract'})[k]}</li>`).join('')}<li><b>Iedereen raadt mee</b>: alle teams tegelijk</li></ul></div>
-  <div><h3>Ieder voor zich</h3><ul><li>3 tot 8 spelers zonder teams. Om de beurt tekent er één, <b>alle anderen raden</b>.</li><li>Wie het eerst raadt: <b>2 punten</b>, binnen 30 s <b>3</b>. De tekenaar krijgt <b>1 punt</b>. Punten zijn stappen op het bord.</li></ul>
+  <div><h3>Ieder voor zich</h3><ul><li>3 tot 10 spelers zonder teams. Om de beurt tekent er één, <b>alle anderen raden</b>.</li><li>Wie het eerst raadt: <b>2 punten</b>, binnen 30 s <b>3</b>. De tekenaar krijgt <b>1 punt</b>. Punten zijn stappen op het bord.</li></ul>
   <h3 style="margin-top:22px">Kinderen</h3><ul><li>Elk woord met een <b>plaatje</b>, ook voor kinderen die nog niet lezen.</li><li>Meer tijd, dobbelsteen van 1 tot 3, <b>om de beurt</b>: na het gooien is het volgende team. Wie het eerst bij de finish is wint. Eén keer per beurt een ander woord.</li></ul>
   <h3 style="margin-top:22px">Ouder &amp; kind</h3><ul><li>Elk team heeft kinderen én ouders. Om de beurt tekent een kind en een ouder. Dobbelsteen van 1 tot 3, teams om de beurt.</li><li><b>Kind tekent</b>: woord met plaatje, 90 s. <b>Ouder tekent</b>: iets lastiger woord, 60 s, maar wel te raden voor het kind.</li></ul>
   <h3 style="margin-top:22px">Klassiek</h3><ul>
     <li>Het vakje waar je pion staat bepaalt de soort kaart.</li>
-    <li><b>Geraden</b>: gooi de dobbelsteen, loop vooruit en teken meteen weer (een andere speler van je team)${S && S.variant==='klassiek' && S.nogEens===false ? '. <b>Dit spel: om de beurt</b>, na het gooien is het volgende team' : ''}.</li><li><b>Dobbelsteen</b>: 1 tot 3 (kleine stappen) of 1 tot 6 (zoals het origineel), te kiezen bij het instellen${S && S.variant==='klassiek' ? `. Dit spel: <b>1 – ${S.dobbel||6}</b>` : ''}.</li>
+    <li><b>Geraden</b>: gooi de dobbelsteen, loop vooruit en teken meteen weer (een andere speler van je team)${klassiek && S.nogEens===false ? '. <b>Dit spel: om de beurt</b>, na het gooien is het volgende team' : ''}.</li><li><b>Dobbelsteen</b>: 1 tot 3 (kleine stappen) of 1 tot 6 (zoals het origineel), te kiezen bij het instellen${klassiek ? `. Dit spel: <b>1 – ${S.dobbel||6}</b>` : ''}.</li>
     <li><b>Niet geraden</b>: het volgende team is aan de beurt.</li>
     <li><b>★-vakje</b>: alle teams raden. Wie het heeft, krijgt de beurt en gooit.</li>
     <li>Op de <b>finish</b> moet je nog één woord raden om te winnen.</li></ul>
   <h3 style="margin-top:22px">Krabbel-regels</h3><ul>
     <li>Geen dobbelsteen: geraden = vooruit, en het volgende team is aan de beurt.</li>
-    ${S && S.mode==='krabbel' ? OPTIES.filter(o=>S.opts[o[0]]).map(o=>`<li><b>${o[1]}</b>: ${o[2]}</li>`).join('') : OPTIES.map(o=>`<li><b>${o[1]}</b>: ${o[2]}</li>`).join('')}
+    ${opties}
     <li>Bereikt een team de finish, dan wordt de ronde afgemaakt. Wie dan het verst is, wint. Gelijk? Beslissende kaart.</li></ul></div>`;
   modal('menu', false); modal('rules');
 }
@@ -873,12 +957,35 @@ $('#home-verder').addEventListener('click', () => { audio(); wakker(); if(S.fase
 $('#home-regels').addEventListener('click', () => regels());
 
 /* ---------- start ---------- */
-if(TEL){
-  $('.home-sub').textContent = 'Tekenen op het whiteboard. Raden in teams. Je telefoon houdt alles bij.';
-  $('.home-foot').textContent = '2 tot 4 teams · whiteboard + stiften';
-  $('#rotate').innerHTML = $('#rotate').innerHTML.replace('Draai je iPad','Draai je telefoon').replace('Krabbel speel je liggend','Op de telefoon speel je Krabbel rechtop');
+const vasteTeksten = [...document.querySelectorAll('[data-en]')].map(el => [el, el.textContent]);
+function kiesTaal(taal){
+  SET.taal = taal;
+  document.documentElement.lang = taal;
+  document.title = tr('Krabbel','Krabbel – Draw and Guess');
+  TOESTEL = TEL ? tr('telefoon','phone') : 'iPad';
+  vertaalSpel();
+  for(const team of SET.teams){
+    if(team.naamIndex>=0) team.naam = namenVoor(taal)[team.naamIndex];
+  }
+  for(const [el, nl] of vasteTeksten) el.textContent = tr(nl, el.dataset.en);
+  if(TEL){
+    $('.home-sub').textContent = tr('Tekenen op het whiteboard. Raden in teams. Je telefoon houdt alles bij.','Draw on the whiteboard. Guess in teams. Your phone keeps score.');
+    $('.home-foot').textContent = tr('2 tot 10 teams · whiteboard + stiften','2 to 10 teams · whiteboard + markers');
+    $('#rotate b').textContent = tr('Draai je telefoon','Rotate your phone');
+    $('#rotate span').textContent = tr('Op de telefoon speel je Krabbel rechtop','Play Krabbel in portrait on your phone');
+  }
+  $('.taal').setAttribute('aria-label', tr('Taal','Language'));
+  document.querySelectorAll('[data-taal]').forEach(b => {
+    const actief = b.dataset.taal===taal;
+    b.classList.toggle('sel', actief);
+    b.setAttribute('aria-pressed', actief);
+  });
 }
-laad(); schaal(); home();
+$('.taal').addEventListener('click', e => {
+  const b = e.target.closest('[data-taal]');
+  if(b){ kiesTaal(b.dataset.taal); bewaar(); }
+});
+laad(); kiesTaal(SET.taal); schaal(); home();
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.__krabbel = { get S(){ return S; }, get SET(){ return SET; } };
 })();
