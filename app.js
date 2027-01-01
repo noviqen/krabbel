@@ -149,9 +149,12 @@ function schaal(){
   ui.telH = H;
   const pr = document.createElement('div'); pr.style.cssText = 'position:fixed;top:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';
   document.body.appendChild(pr); const cs = getComputedStyle(pr), sat = parseFloat(cs.paddingTop)/s || 0, sab = parseFloat(cs.paddingBottom)/s || 0; pr.remove();
+  // Safari (iOS 26) vervaagt de strook onder de statusbalk: knoppen daar net onder zetten. Als app op het beginscherm is dat niet nodig.
+  const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const rand = sat > 20 && !app ? 16 : 0;
   const bs = Math.min(398/880, (H*0.34)/700);                // bord: zo breed als kan, hooguit ruim een derde van de hoogte
   const ring = Math.max(220, Math.min(320, H*0.33));
-  st.style.cssText = `width:430px;height:${H}px;transform:translate(-50%,-50%) scale(${s});--sat:${Math.max(sat,10)}px;--sab:${Math.max(sab,0)}px;--bs:${bs};--bw:${880*bs}px;--bh:${700*bs}px;--ring:${ring}px`;
+  st.style.cssText = `width:430px;height:${H}px;transform:translate(-50%,-50%) scale(${s});--sat:${Math.max(sat+rand,10)}px;--sab:${Math.max(sab,0)}px;--bs:${bs};--bw:${880*bs}px;--bh:${700*bs}px;--ring:${ring}px`;
 }
 addEventListener('resize', schaal); addEventListener('orientationchange', () => setTimeout(schaal, 300));
 
