@@ -872,8 +872,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 /* ---------- MENU BEGINSCHERM + INSTALLEREN ---------- */
 #home .home-menu{position:absolute;top:var(--M);left:var(--M);z-index:3;width:64px;height:64px;padding:0;font-size:26px;color:#fff}
 .phone #home .home-menu{top:calc(var(--sat) + 8px);left:16px;width:44px;height:44px;font-size:19px}
-.mlist a.ghost{display:flex;align-items:center;text-decoration:none;color:#fff;padding:0 28px}
-.mlist .ghost[data-dicht]{justify-content:center;color:var(--mute)}
+/* menu als strakke lade van links */
+.modal.drawer{justify-content:flex-start;align-items:stretch;padding:0!important}
+.modal.drawer.on{animation:none}
+.dbox{width:520px;height:100%;display:flex;flex-direction:column;background:#0D0B18;border-right:1px solid var(--line);padding:var(--M) 44px;animation:lade .22s ease-out both}
+@keyframes lade{from{transform:translateX(-40px);opacity:0}}
+.dtop{display:flex;align-items:center;justify-content:space-between;height:64px}
+.dx{width:52px;height:52px;margin-right:-12px;font-size:34px;font-weight:300;color:var(--mute);background:none}
+.dlist{margin-top:56px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.dlist>*{display:flex;align-items:center;justify-content:space-between;width:100%;padding:26px 0;border-bottom:1px solid var(--line);background:none;color:#fff;text-decoration:none;text-align:left;font:600 24px Unbounded;letter-spacing:-.03em}
+.dlist>*::after{content:"→";font:500 22px Manrope;color:var(--dim);transition:transform .15s,color .15s}
+.dlist>*:active::after,.dlist>*:hover::after{transform:translateX(4px);color:#FFC15C}
+.dfoot{margin-top:auto;padding-bottom:6px}
+.dtaal{display:flex;gap:0;margin-top:12px;border:1px solid var(--line)}
+.dtaal button{flex:1;height:52px;background:none;color:var(--mute);font:700 16px Manrope}
+.dtaal button.sel{background:var(--g-main);color:#fff}
+.phone .dbox{width:86%;padding:calc(var(--sat) + 8px) 24px calc(var(--sab) + 20px)}
+.phone .dtop{height:44px}
+.phone .dlist{margin-top:36px}
+.phone .dlist>*{padding:20px 0;font-size:18px}
+.phone .dtaal button{height:46px;font-size:14px}
 .ibox{width:720px;max-height:92%;overflow-y:auto}
 .ibox .lead{margin-top:10px}
 #inst-body{margin-top:24px;display:flex;flex-direction:column;gap:10px}
@@ -895,3 +913,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .phone .inst ol{font-size:15px;padding:0 16px 16px 36px}
 .phone .mlist a.ghost{padding:0 18px;font-size:15px;height:58px}
 .mbox,.rbox{background:linear-gradient(160deg,#1E1838,#110E1D)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#home .home-menu{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;background:none;box-shadow:0 0 0 1px var(--line) inset}
+#home .home-menu i{display:block;width:26px;height:2px;background:#fff}
+.phone #home .home-menu{gap:5px}
+.phone #home .home-menu i{width:18px}

@@ -1008,8 +1008,7 @@ $('#hmenu').addEventListener('click', e => {
   if(e.target.id==='hmenu'){ modal('hmenu', false); return; }
   const b = e.target.closest('button'); if(!b) return; const d = b.dataset;
   if('dicht' in d) modal('hmenu', false);
-  else if('hsnel' in d){ modal('hmenu', false); $('#home-snel').click(); }
-  else if('hnieuw' in d){ modal('hmenu', false); $('#home-nieuw').click(); }
+  else if(d.htaal){ kiesTaal(d.htaal); bewaar(); }
   else if('hregels' in d){ modal('hmenu', false); regels(); }
   else if('hinstall' in d){ modal('hmenu', false); installUitleg(); }
 });
@@ -1068,6 +1067,7 @@ function kiesTaal(taal){
     $('#rotate span').textContent = tr('Op de telefoon speel je Doodle Panic rechtop','Play Doodle Panic in portrait on your phone');
   }
   $('.taal').setAttribute('aria-label', tr('Taal','Language'));
+  document.querySelectorAll('[data-htaal]').forEach(b => b.classList.toggle('sel', b.dataset.htaal===taal));
   document.querySelectorAll('[data-taal]').forEach(b => {
     const actief = b.dataset.taal===taal;
     b.classList.toggle('sel', actief);

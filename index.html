@@ -23,7 +23,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <div id="bgfx"><div class="aurora" id="aurora"></div><div class="gridfx"></div><div class="grain"></div></div>
@@ -33,7 +33,7 @@
 
   <!-- HOME -->
   <section class="scr" id="home">
-    <button class="ghost glass home-menu" id="home-menu" aria-label="Menu">☰</button>
+    <button class="home-menu" id="home-menu" aria-label="Menu"><i></i><i></i><i></i></button>
     <div class="count taal" role="group" aria-label="Taal">
       <button data-taal="nl" lang="nl" aria-label="Nederlands">NL</button>
       <button data-taal="en" lang="en" aria-label="English">EN</button>
@@ -136,17 +136,15 @@
       <button class="ghost glass" data-stop style="color:#FF8FB0" data-en="End game">Spel stoppen</button>
     </div>
   </div></div>
-  <div class="modal" id="hmenu"><div class="mbox glass">
-    <div class="h2 disp">Menu</div>
-    <div class="mlist">
-      <button class="ghost glass" data-hsnel data-en="▶ Quick start">▶ Snel starten</button>
-      <button class="ghost glass" data-hnieuw data-en="⚙ Choose settings">⚙ Zelf instellen</button>
-      <button class="ghost glass" data-hregels data-en="📖 Rules">📖 Spelregels</button>
-      <button class="ghost glass" data-hinstall data-en="📲 Add to home screen">📲 Op je beginscherm zetten</button>
-      <a class="ghost glass" href="privacy.html" data-en="🔒 Privacy">🔒 Privacy</a>
-      <button class="ghost glass" data-dicht data-en="Close">Sluiten</button>
+  <div class="modal drawer" id="hmenu"><nav class="dbox" aria-label="Menu">
+    <div class="dtop"><div class="logo disp"><div class="mark"></div><span>doodle <b>panic</b></span></div><button class="dx" data-dicht aria-label="Sluiten">×</button></div>
+    <div class="dlist">
+      <button data-hregels><span data-en="Rules">Spelregels</span></button>
+      <button data-hinstall><span data-en="Add to home screen">Op je beginscherm zetten</span></button>
+      <a href="privacy.html"><span data-en="Privacy">Privacy</span></a>
     </div>
-  </div></div>
+    <div class="dfoot"><span class="lab" data-en="Language">Taal</span><div class="dtaal"><button data-htaal="nl">Nederlands</button><button data-htaal="en">English</button></div></div>
+  </nav></div>
   <div class="modal" id="install"><div class="mbox glass ibox">
     <div class="h2 disp" data-en="Install as an app">Zet het op je beginscherm</div>
     <div class="lead" data-en="Opens full screen like an app, with one tap, and works without internet.">Dan opent het met één tik op volledig scherm, net als een app, en werkt het ook zonder internet.</div>
@@ -174,6 +172,6 @@
 
 <script src="woorden.js?v=5"></script>
 <script src="woorden-en.js?v=3"></script>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>
