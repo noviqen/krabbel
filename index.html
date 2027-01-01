@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <div id="bgfx"><div class="aurora" id="aurora"></div><div class="gridfx"></div><div class="grain"></div></div>
@@ -41,7 +41,8 @@
         <div class="hs hot"><b>03</b><span><i data-en="Panic">Paniek</i><small data-en="The clock is running!">De klok loopt!</small></span></div>
       </div>
       <div class="home-btns">
-        <button class="btn" id="home-nieuw" data-en="New game ▶">Nieuw spel ▶</button>
+        <button class="btn" id="home-snel" data-en="Quick start ▶">Snel starten ▶</button>
+        <button class="ghost glass" id="home-nieuw" style="height:96px" data-en="Choose settings">Zelf instellen</button>
         <button class="ghost glass" id="home-verder" style="height:96px" data-en="Resume">Verder spelen</button>
         <button class="ghost glass" id="home-regels" style="height:96px" data-en="Rules">Spelregels</button>
       </div>
@@ -102,7 +103,7 @@
       <div class="res-steps" id="r-steps"></div>
       <div class="res-word" id="r-word"></div>
       <div id="r-late"></div>
-      <div class="res-btns"><button class="btn" data-verder data-en="Back to board →">Naar het bord →</button></div>
+      <div class="res-btns"><button class="btn" id="r-verder" data-verder>Naar het bord →</button></div>
     </div>
   </section>
 
@@ -148,6 +149,6 @@
 
 <script src="woorden.js?v=5"></script>
 <script src="woorden-en.js?v=3"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

@@ -690,3 +690,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .phone .hs b{font-size:12px}
 .phone .home-btns{margin-top:20px!important}
 .phone .home-btns .btn{height:60px}
+
+/* ---------- AANBEVOLEN + SNEL STARTEN ---------- */
+.aanb{display:inline-block;margin-left:12px;padding:4px 10px;font:700 12px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#06060C;background:linear-gradient(120deg,#FFC15C,#FF8A4C);vertical-align:middle;transform:translateY(-2px)}
+.phone .aanb{margin-left:8px;padding:3px 7px;font-size:10px}
+.home-btns .ghost{padding:0 34px}
+.phone .home-btns{display:grid;grid-template-columns:1fr 1fr}
+.phone .home-btns .btn,.phone .home-btns #home-verder{grid-column:1/-1}
+.phone .home-btns .ghost{padding:0 10px}
