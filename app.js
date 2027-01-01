@@ -969,7 +969,6 @@ function kiesTaal(taal){
   }
   for(const [el, nl] of vasteTeksten) el.textContent = tr(nl, el.dataset.en);
   if(TEL){
-    $('.home-sub').textContent = tr('Tekenen op het whiteboard. Raden in teams. Je telefoon houdt alles bij.','Draw on the whiteboard. Guess in teams. Your phone keeps score.');
     $('.home-foot').textContent = tr('2 tot 10 teams · whiteboard + stiften','2 to 10 teams · whiteboard + markers');
     $('#rotate b').textContent = tr('Draai je telefoon','Rotate your phone');
     $('#rotate span').textContent = tr('Op de telefoon speel je Doodle Panic rechtop','Play Doodle Panic in portrait on your phone');

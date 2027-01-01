@@ -660,3 +660,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .phone .logo{font-size:19px}
 .phone .pills .pill:nth-child(3):not(:last-child){display:none}
 .home-sub{margin-top:30px}.phone .home-sub{margin-top:18px}
+
+/* beginscherm: hook + drie stappen */
+.home-hook{margin-top:30px;font:600 30px/1.25 Unbounded,sans-serif;letter-spacing:-.02em;color:#fff;max-width:900px}
+.home-hook em{font-style:normal;background:linear-gradient(120deg,#FF5C8A,#FF8A4C 50%,#FFC15C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-sub{margin-top:14px!important;font-size:21px;line-height:1.45;max-width:760px}
+.home-steps{display:flex;gap:12px;margin-top:30px}
+.hs{display:flex;align-items:center;gap:14px;padding:14px 22px 14px 16px;text-align:left;background:rgba(255,255,255,.04);box-shadow:0 0 0 1px var(--line) inset}
+.hs b{font:700 15px Unbounded;color:var(--dim)}
+.hs span{display:flex;flex-direction:column}
+.hs i{font:700 20px Unbounded;font-style:normal;letter-spacing:-.02em;color:#fff}
+.hs small{font-size:14px;color:var(--mute);margin-top:2px}
+.hs.hot{box-shadow:0 0 0 1px rgba(255,138,76,.55) inset,0 0 40px -14px #FF8A4C;background:linear-gradient(160deg,rgba(255,92,138,.14),rgba(255,193,92,.06))}
+.hs.hot i{background:linear-gradient(120deg,#FF5C8A,#FFC15C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hs.hot b{color:#FF8A4C}
+.home-btns{margin-top:36px!important}
+.home-title{font-size:112px;margin-top:22px}
+.home-mark{width:100px;height:100px}
+/* telefoon */
+.phone .home-mark{width:64px;height:64px}
+.phone .home-title{font-size:62px;margin-top:14px}
+.phone .home-hook{font-size:19px;margin-top:20px;max-width:360px}
+.phone .home-sub{font-size:14.5px;margin-top:10px!important;max-width:350px}
+.phone .home-steps{flex-direction:column;gap:6px;margin-top:18px;align-self:stretch}
+.phone .hs{padding:9px 14px;gap:12px}
+.phone .hs span{flex-direction:row;align-items:baseline;gap:10px}
+.phone .hs i{font-size:15px;min-width:62px}
+.phone .hs small{font-size:13px;margin-top:0}
+.phone .hs b{font-size:12px}
+.phone .home-btns{margin-top:20px!important}
+.phone .home-btns .btn{height:60px}
