@@ -193,6 +193,7 @@ function home(){
   stopKlok(); sfeer('paars'); show('home');
   $('#home-verder').style.display = (S && !S.klaar) ? '' : 'none';
   pasHome();
+  if(ui.updateCheck) setTimeout(ui.updateCheck, 400);
 }
 // telefoon: past het beginscherm niet, laat dan eerst de drie stapjes en daarna de uitleg weg
 function pasHome(){
@@ -1100,6 +1101,20 @@ $('.taal').addEventListener('click', e => {
   if(b){ kiesTaal(b.dataset.taal); bewaar(); }
 });
 laad(); kiesTaal(SET.taal); schaal(); home();
-if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---------- offline + updates ----------
+   Nieuwe versie binnen? Dan meteen laden, maar alleen op het beginscherm (nooit midden in een potje).
+   Een lopend spel staat in localStorage en blijft dus bewaard. */
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  const hadVersie = !!navigator.serviceWorker.controller;        // eerste bezoek: niet herladen
+  let nieuw = false;
+  window.__updateKlaar = () => nieuw && $('#home').classList.contains('on') && !document.querySelector('.modal.on');
+  const probeer = () => { if(window.__updateKlaar()) location.reload(); };
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if(hadVersie){ nieuw = true; probeer(); } });
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    // app kwam terug uit de achtergrond: even kijken of er iets nieuws is
+    document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible') reg.update().catch(()=>{}); });
+  }).catch(()=>{});
+  ui.updateCheck = probeer;
+}
 window.__krabbel = { get S(){ return S; }, get SET(){ return SET; } };
 })();
