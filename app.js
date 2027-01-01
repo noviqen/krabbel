@@ -123,7 +123,7 @@ const SND = {
   stap:  () => toon(520+Math.random()*80,.09,'triangle',.14,0,780),
   start: () => { toon(523,.14,'sine',.2); toon(784,.22,'sine',.2,.12); },
   goed:  () => [523,659,784,1047].forEach((f,i)=>toon(f,.28,'triangle',.18,i*.09)),
-  steel: () => { toon(440,.18,'sawtooth',.1,0,880); toon(440,.18,'sawtooth',.1,.22,880); },
+  steel: () => { [0,.28,.56].forEach(w => toon(1320,.16,'square',.2,w)); toon(1760,.35,'square',.2,.84); },
   op:    () => { toon(196,.9,'sine',.3); toon(147,1.1,'sine',.25,.05); },
   dobbel:() => { for(let i=0;i<9;i++) toon(300+Math.random()*500,.04,'square',.05,i*.08); },
   win:   () => [523,659,784,1047,784,1047,1319].forEach((f,i)=>toon(f,.35,'triangle',.18,i*.12)),
@@ -648,7 +648,7 @@ function bouwKlok(){
   const stealing = T.fase==='stelen', alle = T.fase==='alle';
   const kleur = (stealing||alle) ? ['#FFE6B0','#FFC15C','#FF5C8A'] : ['#B8FFE8','#3EF0B8','#5B9BFF'];
   ui.ringKleur = kleur;
-  $('#ring').innerHTML = ringSvg(kleur) + `<div class="t"><b class="disp" id="secs" style="background:linear-gradient(180deg,#fff 30%,${kleur[0]});-webkit-background-clip:text;background-clip:text;color:transparent">${ui.tijd}</b><span>${tr('seconden','seconds')}</span></div>`;
+  $('#ring').innerHTML = ringSvg(kleur) + `<div class="t"><b class="disp" id="secs" style="background:linear-gradient(180deg,#fff 30%,${kleur[0]});-webkit-background-clip:text;background-clip:text;color:transparent">${ui.tijd}</b><span style="${stealing?'color:#FFC15C':''}">${stealing?tr('stelen!','steal!'):tr('seconden','seconds')}</span></div>`;
   const soortNaam = CATS[ui.kaart.cat].naam + (ui.kaart.o ? ' · ' + ui.kaart.o : '');
   let head = `<div class="who">${esc(tekNaam(tk))}${tr(' tekent',' draws')}</div><div class="onderwerp" style="background:${catGrad(ui.kaart.cat)}">${catIc(ui.kaart.cat)} ${tr('Onderwerp: ','Topic: ')}${soortNaam}</div>`;
   if(alle && S.mode==='solo') head += `<div class="tn disp gtxt">${tr('Iedereen raadt!','Everyone guesses!')}</div><div class="rules">${tr('Wie het eerst het goede woord roept: tik op zijn naam.<br>Raden = <b>2 punten</b>, binnen 30 s <b>3</b>. ','Tap whoever gets it first.<br>Score <b>2 points</b>, or <b>3</b> within 30 s. ')}${esc(tk.speler.naam)}${tr(' krijgt <b>1 punt</b>.',' scores <b>1 point</b>.')}</div>`;
@@ -692,7 +692,7 @@ function tikKlok(){
   const rest = Math.max(0, T.tot - verstreken); T.rest = rest;
   const sec = Math.ceil(rest);
   // stelen-fase
-  if(T.fase==='eigen' && S.mode==='krabbel' && S.opts.stelen && rest <= 15 && S.teams.length>1){ T.fase='stelen'; SND.steel(); sfeer('goud'); bouwKlok(); }
+  if(T.fase==='eigen' && S.mode==='krabbel' && S.opts.stelen && rest <= 15 && S.teams.length>1){ T.fase='stelen'; SND.steel(); sfeer('goud'); bouwKlok(); const rg = $('#ring'); rg.classList.remove('flits'); void rg.offsetWidth; rg.classList.add('flits'); }
   const frac = rest / T.tot, L = 2*Math.PI*280;
   const arc = $('#arc'), arcB = $('#arcB'); if(!arc) return;
   arc.setAttribute('stroke-dasharray', `${L*frac} ${L}`); arcB.setAttribute('stroke-dasharray', `${L*frac} ${L}`);

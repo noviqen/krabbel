@@ -717,3 +717,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .phone .pzi{font-size:24px}
 .phone .pz b{font-size:15px}
 .phone .win-c .res-btns{margin-top:22px}
+
+/* ---------- STELEN: ring flitst ---------- */
+.ring.flits svg{animation:flits .35s ease-in-out 3}
+@keyframes flits{0%,100%{transform:scale(1);filter:none}50%{transform:scale(1.05);filter:brightness(1.8) drop-shadow(0 0 40px #FFC15C)}}
+@media (prefers-reduced-motion:reduce){.ring.flits svg{animation:none}}
