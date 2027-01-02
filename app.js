@@ -163,7 +163,22 @@ function schaal(){
   const ring = Math.max(220, Math.min(340, H - Math.max(top,10) - sab - 420));   // klok zo groot als past; knoppen vullen de rest
   st.style.cssText = `position:fixed;top:0;transform-origin:top center;width:430px;height:${H}px;transform:translateX(-50%) scale(${s});--sat:${Math.max(top,10)}px;--sab:${Math.max(sab,0)}px;--bs:${bs};--bw:${880*bs}px;--bh:${700*bs}px;--ring:${ring}px`;
 }
-addEventListener('resize', () => { schaal(); if($('#home').classList.contains('on')) pasHome(); }); addEventListener('orientationchange', () => setTimeout(schaal, 300));
+/* iOS (app op beginscherm): na het toetsenbord blijft het scherm soms korter, met een zwarte balk onderin.
+   Het hele beeld even uit- en aanzetten laat iOS de echte hoogte opnieuw meten. */
+let maxIH = innerHeight;
+function herstelHoogte(){
+  if(!TEL) return;
+  const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if(!app || innerWidth > innerHeight) return;
+  if(innerHeight >= maxIH - 4 && innerHeight >= screen.height - 4){ schaal(); return; }
+  const rol = [...document.querySelectorAll('#stage *')].filter(e => e.scrollTop > 0).map(e => [e, e.scrollTop]);
+  const b = document.body; b.style.display = 'none'; void b.offsetHeight; b.style.display = '';
+  rol.forEach(([e,t]) => e.scrollTop = t);
+  schaal(); if($('#home').classList.contains('on')) pasHome();
+}
+document.addEventListener('focusout', e => { if(e.target.tagName==='INPUT') setTimeout(herstelHoogte, 150); });
+document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible') setTimeout(herstelHoogte, 150); });
+addEventListener('resize', () => { maxIH = Math.max(maxIH, innerHeight); schaal(); if($('#home').classList.contains('on')) pasHome(); }); addEventListener('orientationchange', () => setTimeout(schaal, 300));
 
 /* ---------- achtergrond ---------- */
 const SFEER = {
