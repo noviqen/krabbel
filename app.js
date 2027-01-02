@@ -1,4 +1,4 @@
-/* Doodle Panic (voorheen Krabbel) — teken-en-raadspel voor whiteboard + iPad */
+/* Doodle Panic (voorheen Krabbel) — teken-en-raadspel voor whiteboard of papier + telefoon/iPad */
 (() => {
 'use strict';
 const $ = (q, el = document) => el.querySelector(q);
@@ -264,7 +264,7 @@ function setup(stap){
   const nav = [[tr('Spelvorm','Game mode'), V.naam], vm==='solo' ? [tr('Spelers','Players'), `${SET.solo.length} ${tr("spelers",SET.solo.length===1?"player":"players")}`] : ['Teams', `${SET.aantal} teams`], [isKidVar(vm)?tr('Speelduur','Game length'):tr('Niveau & tijd','Level & time'), s3]];
   $('#setup-nav').innerHTML = `<div class="lab" style="margin-bottom:8px">${tr('Nieuw spel','New game')}</div>` + nav.map((n,i) =>
     `<button class="step ${st===i+1?'on':''} ${st>i+1?'done':''}" data-stap="${i+1}"><span class="n">${st>i+1?'✓':i+1}</span><span><div class="t">${n[0]}</div><div class="d">${esc(n[1])}</div></span></button>`).join('')
-    + `<div style="margin-top:auto" class="lab">Tip</div><div style="font-size:15px;color:var(--mute);margin-top:8px;line-height:1.45">${TEL?tr('Leg de telefoon bij het whiteboard, met het geluid aan. Het scherm blijft aan.','Put the phone by the whiteboard with sound on. The screen stays on.'):PC?tr('Zet de laptop naast het whiteboard, met het geluid aan.','Put the laptop by the whiteboard with sound on.'):tr('Zet de iPad liggend op een standaard naast het whiteboard, met het geluid aan.','Place the iPad sideways on a stand by the whiteboard with sound on.')}</div>`;
+    + `<div style="margin-top:auto" class="lab">Tip</div><div style="font-size:15px;color:var(--mute);margin-top:8px;line-height:1.45">${TEL?tr('Leg de telefoon waar iedereen hem hoort, met het geluid aan. Het scherm blijft aan.','Put the phone where everyone can hear it, with sound on. The screen stays on.'):PC?tr('Zet de laptop waar iedereen hem hoort, met het geluid aan.','Put the laptop where everyone can hear it, with sound on.'):tr('Zet de iPad liggend op een standaard waar iedereen hem ziet, met het geluid aan.','Place the iPad sideways on a stand where everyone can see it, with sound on.')}</div>`;
 
   let h = '';
   if(st===1){
@@ -667,7 +667,7 @@ $('#sc-terug').addEventListener('click', () => bord());
    ================================================================ */
 async function aftellen(){
   show('count'); sfeer('paars');
-  for(const n of [3,2,1]){ $('#c3').innerHTML = `<b class="disp">${n}</b><small>${tr('Naar het whiteboard!','To the whiteboard!')}</small>`; SND.tak(); await wacht(900); }
+  for(const n of [3,2,1]){ $('#c3').innerHTML = `<b class="disp">${n}</b><small>${tr('Tekenen!','Draw!')}</small>`; SND.tak(); await wacht(900); }
   startKlok();
 }
 function stopKlok(){ if(T){ ui.verstreken = T.tot - T.rest; clearInterval(T.iv); T = null; } }
@@ -970,7 +970,7 @@ function regels(){
   <div><h3>How to play a turn</h3><ol>
     <li>Check <b>who’s drawing</b> and pass them the ${TOESTEL}.</li>
     <li>Only the artist should look. <b>Hold the button</b> to see the word. Release to hide it.</li>
-    <li>Tap <b>Start timer</b> and go to the whiteboard. The timer starts after 3-2-1.</li>
+    <li>Tap <b>Start timer</b> and grab a pen or marker. The timer starts after 3-2-1.</li>
     <li>Draw without letters, numbers or talking. Your team <b>guesses out loud</b>.</li>
     <li>Correct guess? Tap <b>Got it</b>. Check “Also accepted” for other answers that count.</li>
     <li>Made a mistake? Tap <b>Undo</b> on the board to undo the last turn.</li>
@@ -993,7 +993,7 @@ function regels(){
   <div><h3>Zo werkt een beurt</h3><ol>
     <li>Het scherm zegt <b>wie er tekent</b>. Geef die speler de ${TOESTEL}.</li>
     <li>Alleen de tekenaar <b>houdt de knop vast</b> en ziet het woord. Loslaten = weg.</li>
-    <li>Tik <b>Start de tijd</b>, loop naar het whiteboard. Na 3-2-1 loopt de klok.</li>
+    <li>Tik <b>Start de tijd</b>, pak een pen of stift. Na 3-2-1 loopt de klok.</li>
     <li>Tekenen zonder letters, cijfers of praten. Het team <b>raadt hardop</b>.</li>
     <li>Goed geraden? Tik op <b>Geraden</b>. Discussie? Bij "Ook goed" staan woorden die ook tellen.</li>
     <li>Verkeerd getikt? <b>Herstel</b> op het bord zet de laatste beurt terug.</li>
@@ -1108,14 +1108,14 @@ function kiesTaal(taal){
   document.documentElement.lang = taal;
   document.title = tr('Doodle Panic – teken en raad','Doodle Panic – Draw and Guess');
   TOESTEL = TEL ? tr('telefoon','phone') : PC ? 'laptop' : 'iPad';
-  if(PC && !TEL) $('.home-foot span').textContent = tr('2 tot 10 teams · whiteboard + stiften','2 to 10 teams · whiteboard + markers');
+  if(PC && !TEL) $('.home-foot span').textContent = tr('2 tot 10 teams · whiteboard of papier','2 to 10 teams · whiteboard or paper');
   vertaalSpel();
   for(const team of SET.teams){
     if(team.naamIndex>=0) team.naam = namenVoor(taal)[team.naamIndex];
   }
   for(const [el, nl] of vasteTeksten) el.textContent = tr(nl, el.dataset.en);
   if(TEL){
-    $('.home-foot span').textContent = tr('2 tot 10 teams · whiteboard + stiften','2 to 10 teams · whiteboard + markers');
+    $('.home-foot span').textContent = tr('2 tot 10 teams · whiteboard of papier','2 to 10 teams · whiteboard or paper');
     $('#rotate b').textContent = tr('Draai je telefoon','Rotate your phone');
     $('#rotate span').textContent = tr('Op de telefoon speel je Doodle Panic rechtop','Play Doodle Panic in portrait on your phone');
   }
